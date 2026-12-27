@@ -10,13 +10,16 @@
 // - a link to another trial becomes its page here; a link to any other file of
 //   the repository goes to that file on GitHub (REPO_URL); a link outside the
 //   repository keeps its text and loses the link;
-// - a screenshot is copied beside the article and shown with <ArticleImage>.
+// - a screenshot is copied beside the article and shown with <ArticleImage>;
+// - the trial's cover.png (scripts/covers.mjs), if any, becomes the article's `image`: its card's picture and share image.
 //
 // Run by hand: node scripts/sync-trials.mjs
 import { execFileSync } from "node:child_process";
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { basename, dirname, join, posix } from "node:path";
 import { fileURLToPath } from "node:url";
+
+import { coverAlt } from "./trial-covers.mjs";
 
 const SITE = fileURLToPath(new URL("..", import.meta.url));
 const REPO = join(SITE, "..");
@@ -180,11 +183,14 @@ export function syncTrials() {
       `summary: ${JSON.stringify(summary)}`,
       `order: ${Number(folder.slice(0, 2)) + 1}`,
       `date: ${dateOf(folder, markdown)}`,
+      // Its cover (`covers.mjs`): the picture on its card and its share image.
+      ...(existsSync(join(REPO, folder, "cover.png")) ? [`image: ./${folder}--cover.png`, `imageAlt: ${JSON.stringify(coverAlt(folder))}`] : []),
       "---",
       "",
     ];
-    const imports = images.map(({ id, name }) => `import ${id} from "./${name}";`);
+    const imports = images.filter(({ id }) => id !== undefined).map(({ id, name }) => `import ${id} from "./${name}";`);
     const text = [...frontmatter, ...(imports.length > 0 ? [...imports, ""] : []), body.trimEnd(), ""].join("\n");
+    if (existsSync(join(REPO, folder, "cover.png"))) images.push({ from: join(REPO, folder, "cover.png"), name: `${folder}--cover.png`, id: undefined });
     for (const { from, name } of images) {
       if (!existsSync(join(OUT, name)) || !readFileSync(join(OUT, name)).equals(readFileSync(from))) copyFileSync(from, join(OUT, name));
       written.add(name);

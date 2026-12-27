@@ -11,13 +11,16 @@ well. The trials are the content; `site/` publishes them as a website.
 | `NN-<slug>/README.md`    | One trial: question and short answer first, setup, commands, results, findings |
 | `NN-<slug>/raw/`         | Raw outputs (API responses, `claude -p --output-format json`)                |
 | `NN-<slug>/screenshots/` | Console screenshots, with the account's name painted over                    |
+| `NN-<slug>/cover.png`    | Its cover (1200 × 630): its card's picture and share image, drawn by `site/scripts/covers.mjs` |
 | `site/`                  | The website (react-mdx-blog template); its own `CLAUDE.md` explains it      |
 | `.github/workflows/`     | `pages.yml`: builds `site/` and deploys it to GitHub Pages on a push to `main` |
 
 A trial's README is the one source of its page: `site/scripts/sync-trials.mjs` turns it into the site's article.
 It starts with `<!-- date: YYYY-MM-DD -->` (the day it ran; GitHub hides the line) and its `# ` title. Each README:
 the question and the short answer first, then setup, the exact commands, a results table (tokens, time, cost),
-findings, spend, and what's next, with Mermaid diagrams where a flow helps. Then add its line to `README.md`.
+findings, spend, and what's next, with Mermaid diagrams where a flow helps. Then add its line to `README.md`, and its
+cover: its headline number, a caption and a group in `site/scripts/trial-covers.mjs` (numbers from the trial itself),
+then `node site/scripts/covers.mjs NN-<slug>` (needs a local Chrome) and look at the PNG before committing it.
 
 ## Rules
 

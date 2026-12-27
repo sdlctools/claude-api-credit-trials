@@ -14,6 +14,9 @@ copied from **react-mdx-blog** (`~/projects/react-mdx-blog`, https://github.com/
   `src/views/blog/articles/trials/NN-<slug>.mdx` (gitignored) whenever Vite loads its config (dev, build, Vitest).
   Edit the README, never the generated file. Hand-written: `start.mdx`, `index.mdx`, `trials/index.mdx`, and the
   template's `writing-an-article/` (kept: its guides and the draft fixture the dist check needs).
+- **Covers:** `scripts/trial-covers.mjs` (each trial's headline number, caption, group) → `scripts/covers.mjs` draws
+  `../NN-<slug>/cover.png` in headless Chrome (committed; the build needs no browser) → the generator makes it the
+  article's `image`, so it is the card's picture and the page's share image.
 - **English only** in the articles; the app's Hebrew interface stays and falls back to the English text.
 - **Deploy:** `../.github/workflows/pages.yml` on a push to `main` that touches the site or a trial's README. The
   template's release flow (`development`, `release/*`, Cut release) and its `.github/`, `HANDOFF.md` and
