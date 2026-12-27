@@ -10,7 +10,7 @@ const en = {
   app: {
     brandText: "Claude API credit trials",
     /** The site's description — every page's `<meta name="description">` with none of its own (`views/main/DocumentHead.tsx`). */
-    description: "Small, measured trials of what a Claude Max plan's monthly API credit pays for, and how to spend it well.",
+    description: "Small, measured trials of what the monthly API credit of Claude Max, Ultra and Team plans pays for, and how to spend it well.",
     /** The words of the site's share image (`src/assets/share/default.png`), for a link preview. */
     shareImageAlt: "The site's mark: a dark tile with a white open book.",
   },

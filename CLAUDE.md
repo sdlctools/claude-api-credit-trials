@@ -1,7 +1,7 @@
 # Claude API credit trials
 
-Small, measured trials of what a Claude Max plan's monthly API credit pays for, and how to spend it well. The trials
-are the content; `site/` publishes them as a website.
+Small, measured trials of what the monthly API credit of Claude Max, Ultra and Team plans pays for, and how to spend it
+well. The trials are the content; `site/` publishes them as a website.
 
 ## Layout
 

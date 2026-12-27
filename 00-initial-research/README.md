@@ -1,8 +1,8 @@
 <!-- date: 2026-12-05 -->
-# 00 — Initial research: Max plan API credits
+# 00 — Initial research: the plans' monthly API credit
 
-Date: 2026-12-05. Goal of the whole study: find out what we can do with the monthly API credits of the *other* Max
-subscription, and how to spend them efficiently. Each trial gets its own folder (`01-…`, `02-…`) with its findings,
+Date: 2026-12-05. Goal of the whole study: find out what we can do with the monthly API credit of a Max
+subscription, and how to spend it efficiently. Each trial gets its own folder (`01-…`, `02-…`) with its findings,
 screenshots and diagrams.
 
 ## 1. What the credits are (support article)

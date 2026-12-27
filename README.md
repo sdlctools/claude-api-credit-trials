@@ -1,9 +1,17 @@
-# Spending a Claude Max plan's API credit
+# Spending a Claude plan's monthly API credit
 
-A Claude Max subscription can come with a monthly API credit: in our case $100 a month, on a Claude Console
-organization of its own. These trials measure what that credit pays for and how to spend it well, one small
-experiment at a time: the API, the Batch API, headless Claude Code (`claude -p`), the Agent SDK, Managed Agents,
-web search, code execution, vision, caching, fast mode.
+Small, measured trials of what that credit pays for and how to spend it well, one experiment at a time: the API,
+the Batch API, headless Claude Code (`claude -p`), the Agent SDK, Managed Agents, web search, code execution,
+vision, caching, fast mode. Our trials spent a Max plan's $100 a month; the findings hold for any plan's credit.
+
+**Which credit.** Claude's Max, Ultra and Team plans include a monthly **API credit**: $100 a month on Max, $200 on
+Ultra, $20–100 per seat on Team ([Anthropic's support
+article](https://support.claude.com/en/articles/17154008-monthly-api-credits-for-max-ultra-and-team-plans)). It is
+neither the plan's own usage (claude.ai and Claude Code, which run on the plan's limits) nor credit you buy: it is a
+promotional credit, granted each month to one Claude Console organization linked to the plan, listed on that
+organization's Billing page under *Promotional credits*, and gone at the end of the billing cycle if unspent. It pays
+for the API, the Batch API, the Playground, Managed Agents, the Agent SDK and headless Claude Code (`claude -p`), but
+not for interactive Claude Code.
 
 Each folder is one trial. Its `README.md` opens with the question and the short answer, then the setup, the exact
 commands, a table of tokens, time and cost, the findings and what it spent; the scripts and raw outputs sit beside it.

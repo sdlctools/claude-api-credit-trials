@@ -8,7 +8,7 @@ const he: typeof en = {
   app: {
     /** The brand is a name, the same in every language. */
     brandText: "Claude API credit trials",
-    description: "ניסויים קטנים ומדודים במה שקרדיט ה-API החודשי של מנוי Claude Max מממן, ואיך לנצל אותו היטב.",
+    description: "ניסויים קטנים ומדודים במה שקרדיט ה-API החודשי של תוכניות Claude Max, Ultra ו-Team מממן, ואיך לנצל אותו היטב.",
     shareImageAlt: "הסמל של האתר: אריח כהה ועליו ספר פתוח לבן.",
   },
   nav: {

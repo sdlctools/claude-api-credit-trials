@@ -166,7 +166,7 @@ describe("under the breakpoint", () => {
 });
 
 describe("the home page", () => {
-  const START_TITLE = "Spending a Max plan's API credit";
+  const START_TITLE = "Spending a Claude plan's monthly API credit";
   it("is the start page (`articles/start.mdx`) as an article: its own h1 and sections, the docs alone in the sidebar", async () => {
     renderApp("/");
     expect(await screen.findByRole("heading", { level: 1, name: START_TITLE })).toBeInTheDocument();
