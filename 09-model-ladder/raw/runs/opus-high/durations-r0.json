@@ -1,0 +1,20 @@
+{
+ "model": "claude-opus-5-5",
+ "effort": "high",
+ "latency_s": 22.0,
+ "stop_reason": "end_turn",
+ "usage": {
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "input_tokens": 430,
+  "output_tokens": 2445
+ },
+ "cost_usd": 0.05062,
+ "text": "```python\n\"\"\"Parse compact duration strings such as ``\"1h30m\"`` or ``\"2d 4h 0.5m\"``.\n\nGrammar (whitespace means Unicode whitespace, as recognised by ``str.isspace``)::\n\n    duration  := ws* component (ws* component)* ws*\n    component := number unit\n    number    := [0-9]+ ( \".\" [0-9]+ )?\n    unit      := one of d h m s, case-insensitive\n\nUnits must appear in strictly descending order (d, h, m, s), each at most once.\nArithmetic is exact (``fractions.Fraction``), and the total must be a whole\nnumber of seconds.\n\"\"\"\n\nimport re\nfrom fractions import Fraction\n\n__all__ = [\"parse_duration\"]\n\n_SECONDS_PER_UNIT = {\"d\": 86400, \"h\": 3600, \"m\": 60, \"s\": 1}\n_UNIT_RANK = {\"d\": 0, \"h\": 1, \"m\": 2, \"s\": 3}\n\n# ASCII digits and an explicit unit character class are used on purpose:\n# ``\\d`` would accept non-ASCII digits, and ``re.IGNORECASE`` would accept\n# non-ASCII case variants (for example, U+212A KELVIN SIGN folds to \"k\").\n_COMPONENT = re.compile(r\"([0-9]+(?:\\.[0-9]+)?)([dhmsDHMS])\")\n_WHITESPACE = re.compile(r\"\\s*\")\n\n\ndef parse_duration(text):\n    \"\"\"Return the duration described by *text* as a whole number of seconds.\n\n    Raises ``TypeError`` if *text* is not a ``str``. Raises ``ValueError`` if\n    *text* is not a valid duration, which includes the empty string,\n    whitespace-only strings, out-of-order or repeated units, and totals that\n    are not a whole number of seconds.\n    \"\"\"\n    if not isinstance(text, str):\n        raise TypeError(\n            \"parse_duration() argument must be str, not %s\" % type(text).__name__\n        )\n\n    end = len(text)\n    pos = _WHITESPACE.match(text).end()\n    if pos == end:\n        raise ValueError(\"empty duration string\")\n\n    total = Fraction(0)\n    last_rank = -1\n\n    while pos < end:\n        match = _COMPONENT.match(text, pos)\n        if match is None:\n            raise ValueError(\n                \"invalid duration %r: unexpected input at position %d\" % (text, pos)\n            )\n\n        unit = match.group(2).lower()\n        rank = _UNIT_RANK[unit]\n        if rank <= last_rank:\n            raise ValueError(\n                \"invalid duration %r: unit %r is repeated or out of order \"\n                \"(units must appear as d, h, m, s, each at most once)\" % (text, unit)\n            )\n        last_rank = rank\n\n        total += Fraction(match.group(1)) * _SECONDS_PER_UNIT[unit]\n\n        # Skip optional whitespace after the component. A component may also\n        # be followed directly by the next one, as in \"1h30m\".\n        pos = _WHITESPACE.match(text, match.end()).end()\n\n    if total.denominator != 1:\n        raise ValueError(\n            \"invalid duration %r: total is not a whole number of seconds\" % (text,)\n        )\n\n    return int(total)\n```",
+ "id": "msg_011ChitDu9HskNki2hsdzsvZ",
+ "served_model": "claude-opus-5-5",
+ "stop_details": null,
+ "config": "opus-high",
+ "task": "durations",
+ "rep": 0
+}

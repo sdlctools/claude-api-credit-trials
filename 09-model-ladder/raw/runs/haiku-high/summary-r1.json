@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": "high",
+ "latency_s": 10.61,
+ "stop_reason": "end_turn",
+ "usage": {
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "input_tokens": 3608,
+  "output_tokens": 2776
+ },
+ "cost_usd": 0.001749,
+ "text": "The Agent SDK can run automated code fixes on the prepaid credit, and it was the cheapest of three approaches tested on one bug-fix task. Opus 5.5 cost $0.055, against $0.065 for Managed Agents and $0.072 for claude -p. Haiku 5.5 passed the same tests for $0.0015. Without the credit setting, runs fail with \"Not logged in\" rather than billing the Pro plan. Rules were enforced in code: tests ran only through a provided tool, a hook blocked edits to the test file, and output came back as typed JSON. Downsides: Opus needed more turns, Haiku merged two related bugs, and one task is thin evidence for the savings.",
+ "id": "msg_011ChisrPyGtk6pDSZxmKJ6C",
+ "served_model": "claude-haiku-5-5",
+ "config": "haiku-high",
+ "task": "summary",
+ "rep": 1
+}

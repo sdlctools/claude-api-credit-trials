@@ -1,0 +1,19 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": "low",
+ "latency_s": 6.89,
+ "stop_reason": "end_turn",
+ "usage": {
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "input_tokens": 2804,
+  "output_tokens": 752
+ },
+ "cost_usd": 0.013128,
+ "text": "{\"bugs\":[{\"function\":\"merge_intervals\",\"line\":12,\"problem\":\"Uses `s < out[-1][1]` so touching intervals like [1,2] and [2,3] are not merged, contradicting the docstring (should be `<=`).\"},{\"function\":\"TTLCache.set\",\"line\":39,\"problem\":\"Overwriting an existing key does not move it to the end, so setting does not count as a use and the recently set key may be evicted as LRU.\"},{\"function\":\"backoff_delays\",\"line\":64,\"problem\":\"Exponent starts at 1 so first delay is base*factor rather than base; range should be range(attempts) with i from 0.\"},{\"function\":\"chunk_text\",\"line\":77,\"problem\":\"Range stop of len(text)-overlap can skip the final characters or produce a redundant chunk: e.g. text length 5, size 3, overlap 0 gives range(0,5,3) fine, but with overlap, e.g. len 4 size 3 overlap 1 gives range(0,3,2) -> chunks 'abc','cd' ok, while len 5 size 3 overlap 2 gives range(0,3,1) yielding chunk 'cde' fully contained in prior coverage (redundant), and when len<=overlap... the stop should stop once a chunk reaches the end.\"},{\"function\":\"rolling_mean\",\"line\":98,\"problem\":\"Subtracts values[i - window] using index into values, which breaks for non-indexable iterables, but more importantly floating accumulation aside, it is correct; however window larger than len(values) returns [] which is fine.\"},{\"function\":\"find_slot\",\"line\":114,\"problem\":\"After a meeting ends earlier than t (overlapping or before day_start), `t = e` moves t backwards, so the result can be before day_start or overlap earlier meetings; should be t = max(t, e).\"},{\"function\":\"parse_kv\",\"line\":134,\"problem\":\"`part.split(\\\"=\\\")` raises ValueError when the value contains '=' (and when there is no '='), contradicting the docstring; should split with maxsplit 1.\"},{\"function\":\"Paginator.pages\",\"line\":158,\"problem\":\"Page count is len//per_page + 1, which gives an extra empty page when length is an exact multiple and 1 page for an empty list instead of 0; should be ceiling division.\"}]}",
+ "id": "msg_011ChiszppjF74DQYUrzAZSu",
+ "served_model": "claude-sonnet-5-5",
+ "config": "sonnet-low",
+ "task": "bughunt-hard",
+ "rep": 0
+}

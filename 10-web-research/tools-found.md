@@ -1,0 +1,45 @@
+# Open-source tools for Claude Code transcripts (found in trial 10, checked on GitHub 2026-12-05)
+
+| Repo | Found by | License (GitHub) | Last push | Description |
+|---|---|---|---|---|
+| [adewale/claude-history-explorer](https://github.com/adewale/claude-history-explorer) | 3 of 5 | none | 2026-11-05 | Python CLI tool to explore, search and visualise your Claude Code conversation history |
+| [azer1ghost/claude-sessions](https://github.com/azer1ghost/claude-sessions) | 1 of 5 | MIT | 2026-09-30 | Local browser for Claude Code sessions: read, search, clean up and resume transcripts from ~/.claude/projects |
+| [borball/claude-session-manager-tui](https://github.com/borball/claude-session-manager-tui) | 1 of 5 | none | 2026-04-01 | Terminal UI for browsing, searching, and resuming Claude Code sessions across projects |
+| [Brads3290/cclogviewer](https://github.com/Brads3290/cclogviewer) | 1 of 5 | MIT | 2025-08-08 | Review Claude Code .jsonl files with a nice HTML UI |
+| [ccusage/ccusage](https://github.com/ccusage/ccusage) | 2 of 5 | MIT | 2026-12-05 | npx ccusage |
+| [chad-loder/tx](https://github.com/chad-loder/tx) | 1 of 5 | MIT | 2026-09-18 | Claude Code conversation search |
+| [chiphuyen/sniffly](https://github.com/chiphuyen/sniffly) | 1 of 5 | MIT | 2025-08-08 | Claude Code dashboard with usage stats, error analysis, and sharable feature |
+| [d-kimuson/claude-code-viewer](https://github.com/d-kimuson/claude-code-viewer) | 2 of 5 | MIT | 2026-08-18 | A full-featured web-based Claude Code client that provides complete interactive functionality for managing Claude Code projects |
+| [daaain/claude-code-log](https://github.com/daaain/claude-code-log) | 5 of 5 | MIT | 2026-12-05 | A Python CLI tool that converts Claude Code transcript JSONL files into readable HTML / Markdown format. |
+| [Dicklesworthstone/coding_agent_session_search](https://github.com/Dicklesworthstone/coding_agent_session_search) | 1 of 5 | NOASSERTION | 2026-12-05 | Unified TUI and CLI to index and search your local coding agent session history across 30+ providers (Codex, Claude Code, Gemini, Cursor, Aider, Copilot, and more) into one searchable timeline. Hybrid search plus robot/JSON output for agents. |
+| [dogukannparlak/claude-session-archive](https://github.com/dogukannparlak/claude-session-archive) | 1 of 5 | MIT | 2026-11-29 | A local, read-only web viewer for your Claude Code session history: search, titles, source icons, active time. |
+| [drewburchfield/claude-code-chat-explorer](https://github.com/drewburchfield/claude-code-chat-explorer) | 3 of 5 | MIT | 2026-07-29 | Browse, search, and explore your Claude Code conversation history with a fast SQLite-powered web interface |
+| [fernandokarnagi/claude.sessions](https://github.com/fernandokarnagi/claude.sessions) | 2 of 5 | none | 2026-12-05 |  |
+| [hitmman55/claude-code-transcript-viewer](https://github.com/hitmman55/claude-code-transcript-viewer) | 4 of 5 | Unlicense | 2026-12-02 | Claude Code transcript viewer: open ~/.claude/projects/*.jsonl sessions in your browser — search, filters, diffs, subagent reports, export to Markdown with keys hidden. One offline HTML file, no install, nothing leaves your machine. 6 UI languages. |
+| [ivorpad/transcript-reader](https://github.com/ivorpad/transcript-reader) | 1 of 5 | none | 2026-09-09 | A local-first reader for Claude Code session transcripts |
+| [jdinkla/agent-history](https://github.com/jdinkla/agent-history) | 1 of 5 | Apache-2.0 | 2026-12-03 | Extract, browse, and reflect on your Claude Code and Codex session history (stdlib-only Python) |
+| [jhlee0409/omnilogue](https://github.com/jhlee0409/omnilogue) | 2 of 5 | MIT | 2026-12-02 | Desktop app and web server to browse, search and analyze your AI coding assistant history — Claude Code, Codex CLI, GitHub Copilot, Gemini CLI, Cursor, OpenCode and more. 100% offline. |
+| [juckele/transcript-viewer](https://github.com/juckele/transcript-viewer) | 2 of 5 | MIT | 2026-11-27 | Live local viewer for Claude Code session transcripts and token spend |
+| [Kirushanthan03/claude-code-chat-history-viewer](https://github.com/Kirushanthan03/claude-code-chat-history-viewer) | 1 of 5 | MIT | 2026-01-27 | A beautiful, human-readable viewer for your Claude Code  conversation history.  Claude Code stores your chat sessions in JSONL format at `~/.claude/` - which is not exactly easy to read. This tool converts those conversations into beautifully styled HTML pages that you can browse in your web browser. |
+| [kmizzi/claude-code-sessions](https://github.com/kmizzi/claude-code-sessions) | 2 of 5 | MIT | 2026-11-30 | Browse, search, and analyze your Claude Code conversation history |
+| [kxzongoing/lastword](https://github.com/kxzongoing/lastword) | 1 of 5 | MIT | 2026-11-29 | A permanent, browsable archive of your Claude Code session transcripts, before they're deleted. |
+| [ly4096x/ClaudeCodeTranscriptViewer](https://github.com/ly4096x/ClaudeCodeTranscriptViewer) | 1 of 5 | GPL-3.0 | 2026-09-15 | Visualize Claude Code JSONL transcript file in browser |
+| [m5d215/claude-history](https://github.com/m5d215/claude-history) | 1 of 5 | none | 2026-12-02 | CLI tool to search Claude Code conversation history — because humans remember everything, they just can't recall it. |
+| [materkey/ccfullsearch](https://github.com/materkey/ccfullsearch) | 1 of 5 | MIT | 2026-11-14 | TUI tool for searching and browsing Claude Code, Codex and OpenCode session history |
+| [matt1398/claude-devtools](https://github.com/matt1398/claude-devtools) | 1 of 5 | MIT | 2026-11-28 | The missing DevTools for Claude Code — inspect session logs, tool calls, token usage, subagents, and context window in a visual UI. Free, open source. |
+| [mgacy/cc-session-tool](https://github.com/mgacy/cc-session-tool) | 1 of 5 | none | 2026-11-23 | A CLI to allow agents to query Claude Code session transcripts. |
+| [mpankaj151/session-browser](https://github.com/mpankaj151/session-browser) | 1 of 5 | MIT | 2026-12-03 | Local, private browser for AI coding CLI sessions (Claude Code + Copilot + Codex) — unified search, usage/cost dashboard, resume-from-anywhere, cross-CLI bridge, reasoning trails, MCP server |
+| [nickbenes/claude-archive](https://github.com/nickbenes/claude-archive) | 1 of 5 | none | 2026-09-24 | Archive your Claude chat history (claude.ai web chats and Claude Code sessions) to local Markdown/JSON, sorted chronologically |
+| [phuryn/claude-usage](https://github.com/phuryn/claude-usage) | 1 of 5 | MIT | 2026-12-01 | A local dashboard for tracking your Claude Code token usage, costs, and session history. Pro and Max subscribers get a progress bar. This gives you the full picture. |
+| [raine/claude-history](https://github.com/raine/claude-history) | 3 of 5 | MIT | 2026-11-04 | Fuzzy-search Claude Code conversation history |
+| [S2thend/claude-code-history](https://github.com/S2thend/claude-code-history) | 3 of 5 | none | 2026-09-23 | A CLI tool and TypeScript library for browsing, searching, exporting, and managing your Claude Code conversation history. |
+| [sebseager/claude-readback](https://github.com/sebseager/claude-readback) | 1 of 5 | none | 2026-10-24 | Read Claude Code session transcripts like a conversation, fully in your browser. |
+| [simonw/claude-code-transcripts](https://github.com/simonw/claude-code-transcripts) | 4 of 5 | Apache-2.0 | 2026-02-12 | Tools for publishing transcripts for Claude Code sessions |
+| [skydiver/claude-code-archiver](https://github.com/skydiver/claude-code-archiver) | 1 of 5 | MIT | 2026-02-03 | A TUI app to archive old Claude Code conversations and free up disk space |
+| [softagram/cc-search](https://github.com/softagram/cc-search) | 1 of 5 | MIT | 2026-10-05 | Fast full-text search for Claude Code conversation history |
+| [sourceit/jsonlViewer](https://github.com/sourceit/jsonlViewer) | 1 of 5 | none | 2026-10-01 |  |
+| [tim0120/claude-code-history-mcp](https://github.com/tim0120/claude-code-history-mcp) | 1 of 5 | MIT | 2026-01-08 | MCP server for searching Claude Code conversation history with AI-powered summaries |
+| [Vvkmnn/claude-historian-mcp](https://github.com/Vvkmnn/claude-historian-mcp) | 1 of 5 | MIT | 2026-11-02 | 📜 An MCP server for conversation history search and retrieval in Claude Code |
+| [WiseeCarrot/claude-transcript-viewer](https://github.com/WiseeCarrot/claude-transcript-viewer) | 3 of 5 | MIT | 2026-08-16 | Read your Claude Code transcripts. A Tauri/Rust desktop app that turns the raw JSONL logs in ~/.claude/projects into a browsable timeline — tool calls paired with their output, markdown-rendered replies, and full-text search across every session. |
+| [yanicklandry/claude-code-history-viewer](https://github.com/yanicklandry/claude-code-history-viewer) | 1 of 5 | none | 2025-11-27 | Browse your Claude Code session history in a beautiful chat interface |
+| [ZeroSumQuant/claude-conversation-extractor](https://github.com/ZeroSumQuant/claude-conversation-extractor) | 2 of 5 | MIT | 2026-01-02 | Extract clean conversation logs from Claude Code's internal storage |

@@ -1,0 +1,20 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": "high",
+ "latency_s": 157.43,
+ "stop_reason": "end_turn",
+ "usage": {
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "input_tokens": 25751,
+  "output_tokens": 33929
+ },
+ "cost_usd": 0.01954,
+ "text": "{\"bugs\":[{\"file\":\"dream/check.py\",\"function\":\"ground\",\"line\":350,\"problem\":\"Support is 'repeated' whenever two sessions have valid evidence, whatever the kind of evidence. A candidate whose quotes are all tool output or web/README text, repeated across two sessions, gets TICKABLE and is pre-ticked by rank_and_tick. That defeats the human gate for exactly the hostile-text case the checks exist for, since 'repeated' counts as ticked without any of the human's own words.\"},{\"file\":\"dream/check.py\",\"function\":\"quote_problem\",\"line\":70,\"problem\":\"Only the first QUOTE_CHARS (80) characters of the longest ellipsis-separated piece are verified, and the other pieces are not verified at all. _proof_line still displays the whole quote (up to 600 chars, check_evidence line 114) with a checkmark, so a quote can carry text that is not in the record (for example an injected command appended after a genuine 80-character prefix) and be shown as verified evidence.\"},{\"file\":\"dream/check.py\",\"function\":\"validate\",\"line\":326,\"problem\":\"The secret and instruction-order checks run only over description, body, why and expires_when. recheck_when and scope are written into the note file (and scope into the index's context) but are never checked, so a secret or an injected order can pass through those fields into memory that sessions read.\"},{\"file\":\"dream/check.py\",\"function\":\"render_proposal\",\"line\":503,\"problem\":\"The note body is placed inside a fixed ```markdown fence. A body containing a line with ``` closes the fence early, and the rest of the note is rendered as markdown, where HTML comments or a </details> can hide text. The human then reviews something other than what apply writes, which violates the requirement that the reviewed text is the written text. The script block handles this case with a ~~~~ fallback, but the note block does not.\"},{\"file\":\"dream/check.py\",\"function\":\"check_result\",\"line\":404,\"problem\":\"change_problem validates each candidate alone against the folder, but apply writes all ticked candidates together. Ticked combinations are never validated together, so the limits on index lines, file count and bytes can be exceeded at apply time, despite the comment saying whatever is ticked can be applied.\"},{\"file\":\"dream/check.py\",\"function\":\"ground\",\"line\":348,\"problem\":\"c.sessions and therefore the 'repeated' count come from all valid evidence, including sessions outside the selected set. The selection check at line 342 only requires that some evidence be in the selected sessions, so evidence from outside the selection inflates the support and the sessions shown to the human.\"},{\"file\":\"dream/memory.py\",\"function\":\"read_dir\",\"line\":609,\"problem\":\"Files are read in text mode with universal newlines, so CRLF and lone CR are turned into LF. A script whose text contains CRLF or CR therefore hashes differently from the script_sha256 dream wrote, and snapshot and status report it as changed outside dream when nobody changed it.\"},{\"file\":\"dream/check.py\",\"function\":\"attach_script\",\"line\":286,\"problem\":\"For a retire, attach_script returns before recording anything, so script_change and script_dropped stay empty. The proposal line for the retire never says that apply will delete the note's script file (apply_changes removes it), so the reviewed text does not show everything the write does.\"},{\"file\":\"dream/check.py\",\"function\":\"rank_and_tick\",\"line\":362,\"problem\":\"Candidates beyond MAX_CANDIDATES are silently cut by the slice. They never reach the dropped list or the proposal, so the human is not told that proposals were discarded.\"}]}",
+ "id": "msg_011ChizuoEemH1ZY283vMTfC",
+ "served_model": "claude-haiku-5-5",
+ "stop_details": null,
+ "config": "haiku-high",
+ "target": "B",
+ "rep": 5
+}

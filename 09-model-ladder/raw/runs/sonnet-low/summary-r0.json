@@ -1,0 +1,19 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": "low",
+ "latency_s": 2.63,
+ "stop_reason": "end_turn",
+ "usage": {
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "input_tokens": 3608,
+  "output_tokens": 247
+ },
+ "cost_usd": 0.009686,
+ "text": "The Agent SDK is a good fit for automated code fixes. It bills the prepaid credit when `ANTHROPIC_PROFILE` is set, and an empty `CLAUDE_CONFIG_DIR` makes the run fail with \"Not logged in\" rather than fall back to the Pro login (tested). On the same fix, Opus 5.5 cost $0.055, against $0.065 on Managed Agents and $0.0715 with `claude -p`. Haiku 5.5 passed it for $0.0015. A hook blocked a forbidden test edit, and results came back as typed JSON. Caveats: this is one small task, Haiku merged two bugs into one entry, and the Opus run took 10 turns and was slower (17.5 s).",
+ "id": "msg_011ChiszhoJfvYRRnaKfdm25",
+ "served_model": "claude-sonnet-5-5",
+ "config": "sonnet-low",
+ "task": "summary",
+ "rep": 0
+}

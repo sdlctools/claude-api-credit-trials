@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": "high",
+ "latency_s": 16.58,
+ "stop_reason": "end_turn",
+ "usage": {
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "input_tokens": 2804,
+  "output_tokens": 3570
+ },
+ "cost_usd": 0.002065,
+ "text": "{\"bugs\":[{\"function\":\"merge_intervals\",\"line\":12,\"problem\":\"The merge test uses strict `s < out[-1][1]`, so touching intervals like [1,2) and [2,3) are not merged even though the docstring says touching intervals merge.\"},{\"function\":\"TTLCache.set\",\"line\":39,\"problem\":\"Setting an existing key does not call move_to_end, so a set does not count as a use as the docstring requires, and the key keeps its old LRU position.\"},{\"function\":\"TokenBucket.allow\",\"line\":54,\"problem\":\"Tokens are refilled from `self.last` on every call, but `self.last` is only updated when a request is allowed, so a denied call's refill is counted again on the next call and the bucket over-refills.\"},{\"function\":\"backoff_delays\",\"line\":64,\"problem\":\"The range starts at 1, so the delays are base*factor, base*factor**2, ... and the first retry delay is base*factor instead of the documented base.\"},{\"function\":\"find_slot\",\"line\":114,\"problem\":\"`t = e` can move t backwards when a meeting ends before the current t (for example a meeting nested inside an earlier one or lying before day_start), so the result can fall before day_start or inside a busy meeting; it should be `t = max(t, e)`.\"},{\"function\":\"parse_kv\",\"line\":134,\"problem\":\"`part.split(\\\"=\\\")` unpacked into two names raises ValueError when a value contains '=' (e.g. 'a=b=c'), although the docstring says values may contain '='; it should split with maxsplit=1.\"},{\"function\":\"Paginator.pages\",\"line\":158,\"problem\":\"The formula `len // per_page + 1` reports one page for an empty list, contrary to the docstring, and reports an extra empty page when the item count is an exact multiple of per_page.\"}]}",
+ "id": "msg_011ChisrWmJwrNQSYTd6QK5H",
+ "served_model": "claude-haiku-5-5",
+ "config": "haiku-high",
+ "task": "bughunt-hard",
+ "rep": 0
+}

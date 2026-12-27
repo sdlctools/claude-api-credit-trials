@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": "high",
+ "latency_s": 13.42,
+ "stop_reason": "end_turn",
+ "usage": {
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "input_tokens": 3608,
+  "output_tokens": 3481
+ },
+ "cost_usd": 0.002101,
+ "text": "The Agent SDK can run automated fixes on the prepaid Max credit. With the credit profile set, runs billed the credit, and billing fell by $0.06 in total. An empty config directory keeps the claude.ai Pro login out of reach: without the profile, the run failed with \"Not logged in\" instead of billing Pro. For trial 02's fix on Opus, the SDK cost $0.055, against $0.065 for Managed Agents and $0.0715 for `claude -p`. Haiku fixed the same task for $0.0015 and passed all tests. Code enforced the rules: a hook blocked an edit to the test file in one run, and results came back as typed JSON. Opus took more turns (10 versus 4). Worth trying when fixes resume.",
+ "id": "msg_011ChisrEm8u2GTXBAbu56Ue",
+ "served_model": "claude-haiku-5-5",
+ "config": "haiku-high",
+ "task": "summary",
+ "rep": 0
+}

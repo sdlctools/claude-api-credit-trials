@@ -1,0 +1,169 @@
+{
+ "job": "analyze",
+ "config": "haiku-high",
+ "model": "claude-haiku-5-5",
+ "effort": "high",
+ "wall_s": 13.5,
+ "requests": 1,
+ "stop_reason": "end_turn",
+ "container": "container_011xt4Ag9RRML52Gckhg73wq",
+ "usage": {
+  "input_tokens": 12,
+  "output_tokens": 2320,
+  "cache_creation_input_tokens": 15282,
+  "cache_read_input_tokens": 35009,
+  "code_execution_requests": 4
+ },
+ "cost_usd": 0.00342,
+ "files": [],
+ "text": "I computed all five values from the 156 rows with pandas. The file was clean: no duplicate rows, no stray whitespace, and empty scores only on the web-research rows.\n\n1. **cost_by_model:** Fable 3.6850, Haiku 0.3859, Opus 4.5015, Sonnet 1.3664. Summed across both trials.\n2. **best_review_config:** `opus-high` has mean score 1.000 on review-real in 09-model-ladder, the top score. It is the only config at 1.0, so no tie-break was needed. Its mean cost is 0.2045.\n3. **corr_output_latency:** Pearson r = 0.854 over the 148 ladder rows.\n4. **web_share:** The 8 web-research rows cost 2.4022 of the 9.9388 total, a share of 0.2417.\n5. **cheapest_per_point:** `haiku-low` has the lowest sum(cost)/sum(score) over graded ladder rows, at about 0.0020 per point. The next cheapest is `haiku-high` at about 0.0034.\n\n```json\n{\"cost_by_model\": {\"claude-fable-5-2\": 3.685, \"claude-haiku-5-5\": 0.3859, \"claude-opus-5-5\": 4.5015, \"claude-sonnet-5-5\": 1.3664}, \"best_review_config\": \"opus-high\", \"best_review_mean_cost\": 0.2045, \"corr_output_latency\": 0.854, \"web_share\": 0.2417, \"cheapest_per_point\": \"haiku-low\"}\n```",
+ "responses": [
+  {
+   "id": "msg_011ChiwT1yX4xs3M85P5Z8G1",
+   "container": {
+    "id": "container_011xt4Ag9RRML52Gckhg73wq",
+    "expires_at": "2026-12-05T18:02:53.968260Z",
+    "skills": null
+   },
+   "content": [
+    {
+     "signature": "CAQS/gQKEAgUGAI4AUIIdGhpbmtpbmcSDA+so/CJqWw8FKD6HBoMUWNnOU3Af0NKR3IYIjCRKhhT66AwvHTLtHGTbSLUGfNM6pAvFJEjGp0cmeS0X1TC/iUN1iAuIc9XqGe1omUqmwSkDHlFebDQewashZpFBg7vsP2mG0MDGAmpctOzVuWg2DLUKge7wuJWFbbcFQhMsSAuntrFbZ8rPdp0qJYfBL6LCfNQkzrUtjfXBzpeLXzMU8cwNPvdK6Sq1rc8Yc2NFDUwPf9Rs3Ijwh+0xjltndkaKXWxaLIMWDExAM1qwTJP9NBBxR+MMZZwfUEoo+uS/4wy/SsuGMBy9bWBJTHwFMNQVB3eRzwFcLsdD7Qhj8EhGOdfA2ezpbnzwwSJH2inFrPg/o19rd/PKCn/ZUu8h2iJE7CH3Pen2V8Tx6KRa/M5cfwL9uFnmZttSA6UWHg7305/Nd14X/JE9yzpDPGkAB2/UZXTA9TsOg8Qad2AbjKDF9ZKKMe3OvDHE2cUCu5bcoxxR9U3aJVYcro3vfftQIRDnTPsZ7tKth3tUKASCOz8CIwW4wxWEHMqdKVjN9TrPxgm8NaFuFZ0thh4jwWm/i/mTDd7A/g4gi6+J+TtCY3JOb+ct7cIVlxJKac/H2ByTLF6dGCa87CcMHTkPVZZtJH9RQACEGafjnnw+fS1bhSS/M50cEeeHCuk9PFGEup4tfugm2MO60wvJggaJoTzhBu6pkixG82yIq0XHGNEuVl5AzI1sz1bR47Tygt87SogX0YH1PL8e194JYmDB0EgXRF77MRQkM0VY7iipeLEGm3ez9nWwQnUQuJJ7N80aIjglzko5H04ykesVEcWVBgB",
+     "thinking": "",
+     "type": "thinking"
+    },
+    {
+     "id": "srvtoolu_01CVu2BxjhzrfhuCLyJKyraR",
+     "caller": null,
+     "input": {
+      "command": "cd \"$INPUT_DIR\" 2>/dev/null || cd .; pwd; ls -la; f=$(ls api-runs.csv 2>/dev/null || find / -name api-runs.csv 2>/dev/null | head -1); echo \"$f\"; head -5 \"$f\"; wc -l \"$f\""
+     },
+     "name": "bash_code_execution",
+     "type": "server_tool_use"
+    },
+    {
+     "content": {
+      "content": [],
+      "return_code": 0,
+      "stderr": "",
+      "stdout": "/files/input/8ae596b70fa7c4d2\ntotal 24\ndrwxr-xr-x 2 root root  4096 Dec  5 17:02 .\ndrwxr-xr-x 3 root root  4096 Dec  5 17:02 ..\n-rw-r--r-- 1 root root 14845 Dec  5 17:02 api-runs.csv\napi-runs.csv\ntrial,config,model,effort,task,rep,input_tokens,output_tokens,cache_write_tokens,cache_read_tokens,searches,latency_s,cost_usd,score\r\n09-model-ladder,fable-high,claude-fable-5-2,high,bughunt-hard,0,2804,2303,0,0,0,22.42,0.114552,1.0\r\n09-model-ladder,fable-high,claude-fable-5-2,high,bughunt,0,2299,1175,0,0,0,12.25,0.065392,1.0\r\n09-model-ladder,fable-high,claude-fable-5-2,high,count,0,284,1596,0,0,0,14.73,0.066112,1.0\r\n09-model-ladder,fable-high,claude-fable-5-2,high,cron,0,525,6542,0,0,0,61.6,0.26588,1.0\r\n157 api-runs.csv\n",
+      "type": "bash_code_execution_result"
+     },
+     "tool_use_id": "srvtoolu_01CVu2BxjhzrfhuCLyJKyraR",
+     "type": "bash_code_execution_tool_result"
+    },
+    {
+     "signature": "CAQS1gUKEAgUGAI4AUIIdGhpbmtpbmcSDMPok6XhhqtQ0876vhoMkTRckSaxPkpQzKOTIjA5t4ZHnbrmxYsSrpVTqlTGE8xEXc8B5x5PpQ7w6PO/DU4w+I9d3uAvPHvIbZS0kJcq8wTzm+QdyWQRgGP3TPdPINisuY2XQalEgNPS9XeuNwbQqip4ABGRyZvawF5DmcNvTsMzI/Ya5ZojqF9F0Y0oB50eCqjm96EtU+D6IvupdQZc+sKR1M0JRelTU42b0KkvWU1vxY05hXYbWx8Ct5EW4HFESntX1B7RPtWMFIJwBZUHr2yOS7wOCfXHzZ9EsMcIyBMqyqrLni1TfbFufvb0c2xZyvoEXyaz3bjn2s1zP0bewfcsLS4Fdu808Pii2ErBfLhBb1zfwY+SYs93J47gwwAQbQkhxDgItnFWuEUgv7IUTtwIWMIyhyv6RQrmwOvaYaGYzJt5Gbe8JFa22ETfI4CtlTSaqrk2+ZHS95c93/q0gARQsP0F6+cTrTkJNlchWqKbgtDsQO6fN9FD1qRdOvH88+OXeSFwM7fZKA7DWB4NqR1ssCokb9okUBLknYKvsnZWSD85bzbLaekXc5qfIuOfO+qMjtY4RxplOpTTKcCJvbxBtUGbihtsHQQB6DcofVRANalN7rj4zLe+OEUMVtWq7lxBV6hfzH0JY+aEN6j37JLytG6d0pDT1yZJggf+89ADDzi6mqKjRDOuDNkoZQnL/001mwpW/TB7fTm8CXuoungFJ7LV50KdqVUDeK6WAhi9zAJxcW4cTE0ZD9aM1URseqqE7PbqBqdLAmmzrOBHfDhBJRrJuqOYy5UjzrrZbMmmKlAd6SXUgwb8yMZ0l6IMNNh9pRmEP9dOu5IAe2xfrCFftpx5Js2Ub5+dFq9kby6n8Urjj+qnAM2/K+82o3PRJ7Y9RF5zQN/8gHQPQBe9U3GA2R1qhnERJw/XlvUo/5Yps4gYAQ==",
+     "thinking": "",
+     "type": "thinking"
+    },
+    {
+     "id": "srvtoolu_01BXHtrZXEaqLGvPFkStspte",
+     "caller": null,
+     "input": {
+      "command": "cd /files/input/8ae596b70fa7c4d2; cat api-runs.csv | cut -c1-200"
+     },
+     "name": "bash_code_execution",
+     "type": "server_tool_use"
+    },
+    {
+     "content": {
+      "content": [],
+      "return_code": 0,
+      "stderr": "",
+      "stdout": "trial,config,model,effort,task,rep,input_tokens,output_tokens,cache_write_tokens,cache_read_tokens,searches,latency_s,cost_usd,score\r\n09-model-ladder,fable-high,claude-fable-5-2,high,bughunt-hard,0,2804,2303,0,0,0,22.42,0.114552,1.0\r\n09-model-ladder,fable-high,claude-fable-5-2,high,bughunt,0,2299,1175,0,0,0,12.25,0.065392,1.0\r\n09-model-ladder,fable-high,claude-fable-5-2,high,count,0,284,1596,0,0,0,14.73,0.066112,1.0\r\n09-model-ladder,fable-high,claude-fable-5-2,high,cron,0,525,6542,0,0,0,61.6,0.26588,1.0\r\n09-model-ladder,fable-high,claude-fable-5-2,high,csv-hard,0,4632,8313,0,0,0,59.77,0.369576,1.0\r\n09-model-ladder,fable-high,claude-fable-5-2,high,csv,0,1820,1196,0,0,0,10.02,0.0624,1.0\r\n09-model-ladder,fable-high,claude-fable-5-2,high,durations,0,430,5106,0,0,0,51.21,0.20768,1.0\r\n09-model-ladder,fable-high,claude-fable-5-2,high,expr,0,605,7482,0,0,0,65.62,0.30412,1.0\r\n09-model-ladder,fable-high,claude-fable-5-2,high,extract,0,825,674,0,0,0,6.92,0.03356,1.0\r\n09-model-ladder,fable-high,claude-fable-5-2,high,fix-stats,0,524,640,0,0,0,6.76,0.029792,1.0\r\n09-model-ladder,fable-high,claude-fable-5-2,high,puzzle,0,755,578,0,0,0,6.0,0.02916,1.0\r\n09-model-ladder,fable-high,claude-fable-5-2,high,review-real,0,6519,13606,0,0,0,151.04,0.596392,0.8\r\n09-model-ladder,fable-high,claude-fable-5-2,high,review-real,1,6519,15069,0,0,0,166.07,0.654912,0.8\r\n09-model-ladder,fable-high,claude-fable-5-2,high,review-real,2,6519,18693,0,0,0,203.77,0.799872,1.0\r\n09-model-ladder,fable-high,claude-fable-5-2,high,summary,0,3608,1418,0,0,0,13.47,0.085584,1.0\r\n09-model-ladder,haiku-high,claude-haiku-5-5,high,bughunt-hard,0,2804,3570,0,0,0,16.58,0.002065,1.0\r\n09-model-ladder,haiku-high,claude-haiku-5-5,high,bughunt-hard,1,2804,3955,0,0,0,18.6,0.002258,1.0\r\n09-model-ladder,haiku-high,claude-haiku-5-5,high,bughunt,0,2299,1625,0,0,0,7.31,0.001042,1.0\r\n09-model-ladder,haiku-high,claude-haiku-5-5,high,bughunt,1,2299,1528,0,0,0,6.9,0.000994,1.0\r\n09-model-ladder,haiku-high,claude-haiku-5-5,high,count,0,284,3519,0,0,0,15.21,0.001788,1.0\r\n09-model-ladder,haiku-high,claude-haiku-5-5,high,count,1,284,5348,0,0,0,19.68,0.002702,1.0\r\n09-model-ladder,haiku-high,claude-haiku-5-5,high,cron,0,525,9707,0,0,0,38.85,0.004906,1.0\r\n09-model-ladder,haiku-high,claude-haiku-5-5,high,cron,1,525,10196,0,0,0,42.72,0.00515,1.0\r\n09-model-ladder,haiku-high,claude-haiku-5-5,high,csv-hard,0,4632,19421,0,0,0,60.64,0.010174,1.0\r\n09-model-ladder,haiku-high,claude-haiku-5-5,high,csv-hard,1,4632,17310,0,0,0,54.05,0.009118,1.0\r\n09-model-ladder,haiku-high,claude-haiku-5-5,high,csv,0,1820,2350,0,0,0,8.69,0.001357,1.0\r\n09-model-ladder,haiku-high,claude-haiku-5-5,high,csv,1,1820,2287,0,0,0,8.22,0.001326,1.0\r\n09-model-ladder,haiku-high,claude-haiku-5-5,high,durations,0,430,3027,0,0,0,12.75,0.001556,1.0\r\n09-model-ladder,haiku-high,claude-haiku-5-5,high,durations,1,430,3876,0,0,0,16.47,0.001981,1.0\r\n09-model-ladder,haiku-high,claude-haiku-5-5,high,expr,0,605,5177,0,0,0,20.21,0.002649,1.0\r\n09-model-ladder,haiku-high,claude-haiku-5-5,high,expr,1,605,5061,0,0,0,19.72,0.002591,1.0\r\n09-model-ladder,haiku-high,claude-haiku-5-5,high,extract,0,825,1218,0,0,0,5.22,0.000691,1.0\r\n09-model-ladder,haiku-high,claude-haiku-5-5,high,extract,1,825,879,0,0,0,4.06,0.000522,1.0\r\n09-model-ladder,haiku-high,claude-haiku-5-5,high,fix-stats,0,524,619,0,0,0,2.93,0.000362,1.0\r\n09-model-ladder,haiku-high,claude-haiku-5-5,high,fix-stats,1,524,741,0,0,0,3.32,0.000423,1.0\r\n09-model-ladder,haiku-high,claude-haiku-5-5,high,puzzle,0,755,1369,0,0,0,6.05,0.00076,1.0\r\n09-model-ladder,haiku-high,claude-haiku-5-5,high,puzzle,1,755,1325,0,0,0,6.03,0.000738,1.0\r\n09-model-ladder,haiku-high,claude-haiku-5-5,high,review-real,0,6519,16238,0,0,0,78.35,0.008771,0.8\r\n09-model-ladder,haiku-high,claude-haiku-5-5,high,review-real,1,6519,15268,0,0,0,72.18,0.008286,1.0\r\n09-model-ladder,haiku-high,claude-haiku-5-5,high,review-real,2,6519,15925,0,0,0,77.37,0.008614,0.8\r\n09-model-ladder,haiku-high,claude-haiku-5-5,high,review-real,3,6519,14291,0,0,0,68.52,0.007797,0.6\r\n09-model-ladder,haiku-high,claude-haiku-5-5,high,summary,0,3608,3481,0,0,0,13.42,0.002101,1.0\r\n09-model-ladder,haiku-high,claude-haiku-5-5,high,summary,1,3608,2776,0,0,0,10.61,0.001749,0.7142857142857143\r\n09-model-ladder,haiku-low,claude-haiku-5-5,low,bughunt-hard,0,2804,2579,0,0,0,13.39,0.00157,1.0\r\n09-model-ladder,haiku-low,claude-haiku-5-5,low,bughunt-hard,1,2804,2462,0,0,0,11.77,0.001511,1.0\r\n09-model-ladder,haiku-low,claude-haiku-5-5,low,bughunt,0,2299,1078,0,0,0,6.62,0.000769,1.0\r\n09-model-ladder,haiku-low,claude-haiku-5-5,low,bughunt,1,2299,1142,0,0,0,5.46,0.000801,1.0\r\n09-model-ladder,haiku-low,claude-haiku-5-5,low,count,0,284,2990,0,0,0,14.71,0.001523,1.0\r\n09-model-ladder,haiku-low,claude-haiku-5-5,low,count,1,284,4950,0,0,0,21.44,0.002503,1.0\r\n09-model-ladder,haiku-low,claude-haiku-5-5,low,cron,0,525,4096,0,0,0,17.15,0.0021,1.0\r\n09-model-ladder,haiku-low,claude-haiku-5-5,low,cron,1,525,6541,0,0,0,28.8,0.003323,1.0\r\n09-model-ladder,haiku-low,claude-haiku-5-5,low,csv-hard,0,4632,11922,0,0,0,40.43,0.006424,1.0\r\n09-model-ladder,haiku-low,claude-haiku-5-5,low,csv-hard,1,4632,10569,0,0,0,35.21,0.005748,1.0\r\n09-model-ladder,haiku-low,claude-haiku-5-5,low,csv,0,1820,1308,0,0,0,6.58,0.000836,1.0\r\n09-model-ladder,haiku-low,claude-haiku-5-5,low,csv,1,1820,1273,0,0,0,4.85,0.000819,1.0\r\n09-model-ladder,haiku-low,claude-haiku-5-5,low,durations,0,430,1472,0,0,0,6.52,0.000779,1.0\r\n09-model-ladder,haiku-low,claude-haiku-5-5,low,durations,1,430,1618,0,0,0,6.73,0.000852,1.0\r\n09-model-ladder,haiku-low,claude-haiku-5-5,low,expr,0,605,2761,0,0,0,10.46,0.001441,1.0\r\n09-model-ladder,haiku-low,claude-haiku-5-5,low,expr,1,605,2835,0,0,0,10.97,0.001478,1.0\r\n09-model-ladder,haiku-low,claude-haiku-5-5,low,extract,0,825,957,0,0,0,6.0,0.000561,1.0\r\n09-model-ladder,haiku-low,claude-haiku-5-5,low,extract,1,825,911,0,0,0,3.98,0.000538,1.0\r\n09-model-ladder,haiku-low,claude-haiku-5-5,low,fix-stats,0,524,448,0,0,0,2.23,0.000276,1.0\r\n09-model-ladder,haiku-low,claude-haiku-5-5,low,fix-stats,1,524,461,0,0,0,2.22,0.000283,1.0\r\n09-model-ladder,haiku-low,claude-haiku-5-5,low,puzzle,0,755,1143,0,0,0,8.49,0.000647,1.0\r\n09-model-ladder,haiku-low,claude-haiku-5-5,low,puzzle,1,755,1319,0,0,0,6.62,0.000735,1.0\r\n09-model-ladder,haiku-low,claude-haiku-5-5,low,review-real,0,6519,5166,0,0,0,27.32,0.003235,0.6\r\n09-model-ladder,haiku-low,claude-haiku-5-5,low,review-real,1,6519,6327,0,0,0,32.7,0.003815,0.6\r\n09-model-ladder,haiku-low,claude-haiku-5-5,low,review-real,2,6519,5726,0,0,0,29.13,0.003515,0.6\r\n09-model-ladder,haiku-low,claude-haiku-5-5,low,review-real,3,6519,5839,0,0,0,29.75,0.003571,0.8\r\n09-model-ladder,haiku-low,claude-haiku-5-5,low,summary,0,3608,1527,0,0,0,6.35,0.001124,0.8571428571428571\r\n09-model-ladder,haiku-low,claude-haiku-5-5,low,summary,1,3608,2015,0,0,0,7.81,0.001368,1.0\r\n09-model-ladder,opus-high,claude-opus-5-5,high,bughunt-hard,0,2804,1333,0,0,0,12.96,0.037876,1.0\r\n09-model-ladder,opus-high,claude-opus-5-5,high,bughunt,0,2299,877,0,0,0,9.0,0.026736,1.0\r\n09-model-ladder,opus-high,claude-opus-5-5,high,count,0,284,1576,0,0,0,13.26,0.032656,1.0\r\n09-model-ladder,opus-high,claude-opus-5-5,high,cron,0,525,4024,0,0,0,34.37,0.08258,1.0\r\n09-model-ladder,opus-high,claude-opus-5-5,high,csv-hard,0,4632,5872,0,0,0,40.42,0.135968,1.0\r\n09-model-ladder,opus-high,claude-opus-5-5,high,csv,0,1820,1015,0,0,0,8.19,0.02758,1.0\r\n09-model-ladder,opus-high,claude-opus-5-5,high,durations,0,430,2445,0,0,0,22.0,0.05062,1.0\r\n09-model-ladder,opus-high,claude-opus-5-5,high,expr,0,605,5923,0,0,0,50.64,0.12088,1.0\r\n09-model-ladder,opus-high,claude-opus-5-5,high,extract,0,825,605,0,0,0,8.92,0.0154,1.0\r\n09-model-ladder,opus-high,claude-opus-5-5,high,fix-stats,0,524,530,0,0,0,5.24,0.012696,1.0\r\n09-model-ladder,opus-high,claude-opus-5-5,high,puzzle,0,755,525,0,0,0,5.3,0.01352,1.0\r\n09-model-ladder,opus-high,claude-opus-5-5,high,review-real,0,6519,9004,0,0,0,94.55,0.206156,1.0\r\n09-model-ladder,opus-high,claude-opus-5-5,high,review-real,1,6519,8725,0,0,0,88.18,0.200576,1.0\r\n09-model-ladder,opus-high,claude-opus-5-5,high,review-real,2,6519,9032,0,0,0,93.12,0.206716,1.0\r\n09-model-ladder,opus-high,claude-opus-5-5,high,summary,0,3608,2256,0,0,0,17.92,0.059552,1.0\r\n09-model-ladder,opus-low,claude-opus-5-5,low,bughunt-hard,0,2804,560,0,0,0,5.87,0.022416,0.9285714285714286\r\n09-model-ladder,opus-low,claude-opus-5-5,low,bughunt,0,2299,399,0,0,0,4.68,0.017176,1.0\r\n09-model-ladder,opus-low,claude-opus-5-5,low,count,0,284,1313,0,0,0,11.73,0.027396,1.0\r\n09-model-ladder,opus-low,claude-opus-5-5,low,cron,0,525,1416,0,0,0,10.78,0.03042,1.0\r\n09-model-ladder,opus-low,claude-opus-5-5,low,csv-hard,0,4632,3853,0,0,0,29.82,0.095588,1.0\r\n09-model-ladder,opus-low,claude-opus-5-5,low,csv,0,1820,767,0,0,0,6.94,0.02262,1.0\r\n09-model-ladder,opus-low,claude-opus-5-5,low,durations,0,430,1356,0,0,0,13.13,0.02884,1.0\r\n09-model-ladder,opus-low,claude-opus-5-5,low,expr,0,605,1951,0,0,0,15.58,0.04144,1.0\r\n09-model-ladder,opus-low,claude-opus-5-5,low,extract,0,825,243,0,0,0,2.88,0.00816,1.0\r\n09-model-ladder,opus-low,claude-opus-5-5,low,fix-stats,0,524,270,0,0,0,2.75,0.007496,1.0\r\n09-model-ladder,opus-low,claude-opus-5-5,low,puzzle,0,755,482,0,0,0,5.67,0.01266,1.0\r\n09-model-ladder,opus-low,claude-opus-5-5,low,review-real,0,6519,1249,0,0,0,13.92,0.051056,0.6\r\n09-model-ladder,opus-low,claude-opus-5-5,low,review-real,1,6519,1191,0,0,0,14.0,0.049896,0.6\r\n09-model-ladder,opus-low,claude-opus-5-5,low,review-real,2,6519,1290,0,0,0,14.66,0.051876,0.6\r\n09-model-ladder,opus-low,claude-opus-5-5,low,summary,0,3608,274,0,0,0,3.91,0.019912,0.7142857142857143\r\n09-model-ladder,opus-medium,claude-opus-5-5,medium,bughunt-hard,0,2804,1274,0,0,0,12.41,0.036696,1.0\r\n09-model-ladder,opus-medium,claude-opus-5-5,medium,bughunt,0,2299,730,0,0,0,7.09,0.023796,1.0\r\n09-model-ladder,opus-medium,claude-opus-5-5,medium,count,0,284,1756,0,0,0,14.48,0.036256,1.0\r\n09-model-ladder,opus-medium,claude-opus-5-5,medium,cron,0,525,2644,0,0,0,22.48,0.05498,1.0\r\n09-model-ladder,opus-medium,claude-opus-5-5,medium,csv-hard,0,4632,5541,0,0,0,39.79,0.129348,1.0\r\n09-model-ladder,opus-medium,claude-opus-5-5,medium,csv,0,1820,1002,0,0,0,8.14,0.02732,1.0\r\n09-model-ladder,opus-medium,claude-opus-5-5,medium,durations,0,430,1679,0,0,0,16.77,0.0353,1.0\r\n09-model-ladder,opus-medium,claude-opus-5-5,medium,expr,0,605,2807,0,0,0,23.24,0.05856,1.0\r\n09-model-ladder,opus-medium,claude-opus-5-5,medium,extract,0,825,578,0,0,0,5.41,0.01486,1.0\r\n09-model-ladder,opus-medium,claude-opus-5-5,medium,fix-stats,0,524,372,0,0,0,3.38,0.009536,1.0\r\n09-model-ladder,opus-medium,claude-opus-5-5,medium,puzzle,0,755,589,0,0,0,5.52,0.0148,1.0\r\n09-model-ladder,opus-medium,claude-opus-5-5,medium,review-real,0,6519,7909,0,0,0,81.94,0.184256,1.0\r\n09-model-ladder,opus-medium,claude-opus-5-5,medium,review-real,1,6519,7018,0,0,0,73.68,0.166436,1.0\r\n09-model-ladder,opus-medium,claude-opus-5-5,medium,review-real,2,6519,7595,0,0,0,78.63,0.177976,0.8\r\n09-model-ladder,opus-medium,claude-opus-5-5,medium,summary,0,3608,2261,0,0,0,18.85,0.059652,1.0\r\n09-model-ladder,sonnet-high,claude-sonnet-5-5,high,bughunt-hard,0,2804,1597,0,0,0,13.05,0.021578,1.0\r\n09-model-ladder,sonnet-high,claude-sonnet-5-5,high,bughunt,0,2299,838,0,0,0,5.99,0.012978,1.0\r\n09-model-ladder,sonnet-high,claude-sonnet-5-5,high,count,0,284,1629,0,0,0,11.02,0.016858,1.0\r\n09-model-ladder,sonnet-high,claude-sonnet-5-5,high,cron,0,525,3919,0,0,0,28.45,0.04024,1.0\r\n09-model-ladder,sonnet-high,claude-sonnet-5-5,high,csv-hard,0,4632,7541,0,0,0,38.55,0.084674,1.0\r\n09-model-ladder,sonnet-high,claude-sonnet-5-5,high,csv,0,1820,1035,0,0,0,6.2,0.01399,1.0\r\n09-model-ladder,sonnet-high,claude-sonnet-5-5,high,durations,0,430,1655,0,0,0,12.73,0.01741,1.0\r\n09-model-ladder,sonnet-high,claude-sonnet-5-5,high,expr,0,605,3234,0,0,0,21.18,0.03355,1.0\r\n09-model-ladder,sonnet-high,claude-sonnet-5-5,high,extract,0,825,684,0,0,0,4.89,0.00849,1.0\r\n09-model-ladder,sonnet-high,claude-sonnet-5-5,high,fix-stats,0,524,485,0,0,0,3.39,0.005898,1.0\r\n09-model-ladder,sonnet-high,claude-sonnet-5-5,high,puzzle,0,755,733,0,0,0,5.14,0.00884,1.0\r\n09-model-ladder,sonnet-high,claude-sonnet-5-5,high,review-real,0,6519,12942,0,0,0,102.66,0.142458,1.0\r\n09-model-ladder,sonnet-high,claude-sonnet-5-5,high,review-real,1,6519,10135,0,0,0,85.22,0.114388,0.8\r\n09-model-ladder,sonnet-high,claude-sonnet-5-5,high,review-real,2,6519,10114,0,0,0,80.95,0.114178,0.8\r\n09-model-ladder,sonnet-high,claude-sonnet-5-5,high,summary,0,3608,1486,0,0,0,9.1,0.022076,1.0\r\n09-model-ladder,sonnet-low,claude-sonnet-5-5,low,bughunt-hard,0,2804,752,0,0,0,6.89,0.013128,0.7142857142857143\r\n09-model-ladder,sonnet-low,claude-sonnet-5-5,low,bughunt,0,2299,503,0,0,0,4.82,0.009628,0.9285714285714286\r\n09-model-ladder,sonnet-low,claude-sonnet-5-5,low,count,0,284,1409,0,0,0,10.14,0.014658,1.0\r\n09-model-ladder,sonnet-low,claude-sonnet-5-5,low,cron,0,525,2341,0,0,0,17.07,0.02446,1.0\r\n09-model-ladder,sonnet-low,claude-sonnet-5-5,low,csv-hard,0,4632,5136,0,0,0,30.83,0.060624,1.0\r\n09-model-ladder,sonnet-low,claude-sonnet-5-5,low,csv,0,1820,900,0,0,0,5.82,0.01264,1.0\r\n09-model-ladder,sonnet-low,claude-sonnet-5-5,low,durations,0,430,621,0,0,0,4.18,0.00707,1.0\r\n09-model-ladder,sonnet-low,claude-sonnet-5-5,low,expr,0,605,2250,0,0,0,14.22,0.02371,1.0\r\n09-model-ladder,sonnet-low,claude-sonnet-5-5,low,extract,0,825,633,0,0,0,5.04,0.00798,1.0\r\n09-model-ladder,sonnet-low,claude-sonnet-5-5,low,fix-stats,0,524,459,0,0,0,3.81,0.005638,1.0\r\n09-model-ladder,sonnet-low,claude-sonnet-5-5,low,puzzle,0,755,1018,0,0,0,8.94,0.01169,0.0\r\n09-model-ladder,sonnet-low,claude-sonnet-5-5,low,puzzle,1,755,126,0,0,0,2.25,0.00277,0.6\r\n09-model-ladder,sonnet-low,claude-sonnet-5-5,low,puzzle,2,755,775,0,0,0,7.03,0.00926,0.0\r\n09-model-ladder,sonnet-low,claude-sonnet-5-5,low,review-real,0,6519,1666,0,0,0,13.91,0.029698,0.8\r\n09-model-ladder,sonnet-low,claude-sonnet-5-5,low,review-real,1,6519,1829,0,0,0,16.49,0.031328,0.8\r\n09-model-ladder,sonnet-low,claude-sonnet-5-5,low,review-real,2,6519,1615,0,0,0,13.72,0.029188,0.8\r\n09-model-ladder,sonnet-low,claude-sonnet-5-5,low,summary,0,3608,247,0,0,0,2.63,0.009686,1.0\r\n10-web-research,haiku-low,claude-haiku-5-5,low,facts,0,6,1051,39487,8048,4,6.6,0.04554,\r\n10-web-research,opus-medium,claude-opus-5-5,medium,facts,0,12,1384,17586,42804,4,19.9,0.16422,\r\n10-web-research,sonnet-high,claude-sonnet-5-5,high,facts,0,12,1365,13144,38678,4,16.9,0.0904,\r\n10-web-research,haiku-high-nocache,claude-haiku-5-5,high,survey,0,337225,17655,0,0,8,107.1,0.12255,\r\n10-web-research,haiku-high,claude-haiku-5-5,high,survey,0,22,25482,55077,359650,5,116.1,0.07322,\r\n10-web-research,opus-medium-direct,claude-opus-5-5,medium,survey,0,14,7827,107244,258750,10,74.1,0.84457,\r\n10-web-research,opus-medium,claude-opus-5-5,medium,survey,0,54,15333,43553,609084,10,151.6,0.74646,\r\n10-web-research,sonnet-high,claude-sonnet-5-5,high,survey,0,32,9727,34781,309207,10,95.4,0.31521,\r\n",
+      "type": "bash_code_execution_result"
+     },
+     "tool_use_id": "srvtoolu_01BXHtrZXEaqLGvPFkStspte",
+     "type": "bash_code_execution_tool_result"
+    },
+    {
+     "signature": "CAQS/gcKEAgUGAI4AUIIdGhpbmtpbmcSDDUD6pvLx5+Q0XtgnhoM6wQuwXH9NGALKpsUIjCYZJ6fp2X439jjCH7T9Cjo+0djE98/B0a2qgzc/s2kpDXwYDQlKdsT5CUqGlXJUBEqmweOpSZgQlfArGNcoCGpmjX8Aw2Y/y3rYxw8GZye+K4dBvIf1DcfNyf5ai6s4EXg4XEg/nncoFjApRT2cTfhDYz0q6uAg8JizJZQvSlWDaj44mmlkUjlzksF1THGWRz6RmEfIIuW2SUlAbD0aRuLeEkNZ+nsN58cnhjDhgfnhLF1nbQL3/Kyt9Hn0Ibnrcn62qwrDvapHe7BzTJvpbOfbGCPayU5bxwIOweZLHvKuLQUMb+oIo6HsgyIxOVOfmuUvgLVxcXr+yXaM0Qwq7f64RAv/gmILEKu1D9xF+Y6t+OMWZhMTDDbcSjX8icyiYFvnFdYbQpm3cdvj/CEolck54HvZqMU0CLeeKBxbW6WSHXVowWRyjs/Vzh5jXrm8m7jIwr0ZCK7HIEhMAG/ymDrOKE7PIPN6Omp6JGFuxHKIaFwfQNmYiXl+LxjaIopzD6UX6yw3/6S+CadpWv1d8T8kQAJCxmWmZdktQbqAv/L6KYAyRFszbYAVl6jRKzizQvxbekhePmrS3H9Sm0ELSR1xiC0Cq54Nfc+FLFiiRgF6/a7RqGnCoW6UAX7KUaCODrIGWfw9wpJlX5IowVBG4/81pALMqqWz6UvAfTtErHknE2Dh1Yt1+urkzust072AATS1RCG3VhBBdot/28osgnpP/EfGF+Pe5KOEjKvn4Iwm85bJqWnmXLAwzcLj0NKcdBkhUKIIQRzzg5aOAzPXf8JQPCv7ddM2FkCbXByZg9gbyWS7SWroXHPSOWHPgveI4X8lzIEpqN/leUzNrfgDRgSlyclaRGRUyoofCczKJCqnCfnJAZ2C0lzhwDmLE+K9WgjAxLw+IFWRNH/Pxnjp6rgbOY+iWQAz2x7EXaQEoua5w6RCg6N+bJg4rSW9vSGyfrStd12504clyKQ/kGj4H66tXC1VYJg4A9YuE6twNN78WSdwJGCI0haogbviToI860EdNe/VzCyiWqF5qB6O+h58As5DWEpEfrkUNBFCtA5kBLlrKBJ5Y+lYPaWpbd6r2Wm15opFRTptiLIBYCStf4niZtajX4qwysIjRZw59NX16eASEVodPffYVu9gJsL1neHs7SfJPh/9hnGxz9OdYEh0Ts064UP75q/B94hWlYnqVxguo8h+cGjuayV1GMvcs+dzmLxtJzyuHPMancLIUJag0Gzq2BTOfy+CViufx82UD1U87pOzSW54ZncZL2iSvSfVi/tS4BArrFQNjmluBgB",
+     "thinking": "",
+     "type": "thinking"
+    },
+    {
+     "id": "srvtoolu_01BDQHPjhiAtyXwkFFK2a7S8",
+     "caller": null,
+     "input": {
+      "command": "cd /files/input/8ae596b70fa7c4d2; cat > /tmp/a.py <<'EOF'\nimport pandas as pd, numpy as np\ndf = pd.read_csv(\"api-runs.csv\", dtype=str, keep_default_na=False)\nprint(df.shape)\nfor c in df.columns: \n    if c not in ('score',): print(c, df[c].str.strip().ne(df[c]).sum(), df[c].nunique())\nprint(df.trial.value_counts(), df.model.value_counts())\nprint(\"dup rows:\", df.duplicated(['trial','config','task','rep']).sum())\nnum = ['input_tokens','output_tokens','cache_write_tokens','cache_read_tokens','searches','latency_s','cost_usd']\nfor c in num: df[c]=pd.to_numeric(df[c])\ndf['score']=pd.to_numeric(df['score'].replace('',np.nan))\nprint(\"cost by model:\\n\", df.groupby('model').cost_usd.sum().round(4))\nprint(\"total cost\", df.cost_usd.sum())\nladder = df[df.trial=='09-model-ladder']\nrr = ladder[ladder.task=='review-real']\ng = rr.groupby('config').agg(ms=('score','mean'), mc=('cost_usd','mean'), n=('score','size'))\nprint(g.sort_values(['ms','mc'], ascending=[False,True]))\nprint(\"corr\", ladder[['output_tokens','latency_s']].corr().iloc[0,1], np.corrcoef(ladder.output_tokens, ladder.latency_s)[0,1])\nweb = df[df.trial=='10-web-research']\nprint(\"web share\", web.cost_usd.sum()/df.cost_usd.sum(), web.cost_usd.sum(), df.cost_usd.sum())\ngr = ladder[ladder.score.notna()].groupby('config').agg(c=('cost_usd','sum'), s=('score','sum'), n=('score','size'))\ngr['cpp']=gr.c/gr.s\nprint(gr.sort_values('cpp'))\nEOF\npython3 /tmp/a.py"
+     },
+     "name": "bash_code_execution",
+     "type": "server_tool_use"
+    },
+    {
+     "content": {
+      "content": [],
+      "return_code": 0,
+      "stderr": "",
+      "stdout": "(156, 14)\ntrial 0 2\nconfig 0 10\nmodel 0 4\neffort 0 3\ntask 0 15\nrep 0 4\ninput_tokens 0 20\noutput_tokens 0 155\ncache_write_tokens 0 8\ncache_read_tokens 0 8\nsearches 0 5\nlatency_s 0 154\ncost_usd 0 156\ntrial\n09-model-ladder    148\n10-web-research      8\nName: count, dtype: int64 model\nclaude-haiku-5-5     59\nclaude-opus-5-5      48\nclaude-sonnet-5-5    34\nclaude-fable-5-2     15\nName: count, dtype: int64\ndup rows: 0\ncost by model:\n model\nclaude-fable-5-2     3.6850\nclaude-haiku-5-5     0.3859\nclaude-opus-5-5      4.5015\nclaude-sonnet-5-5    1.3664\nName: cost_usd, dtype: float64\ntotal cost 9.938768\n                   ms        mc  n\nconfig                            \nopus-high    1.000000  0.204483  3\nopus-medium  0.933333  0.176223  3\nsonnet-high  0.866667  0.123675  3\nfable-high   0.866667  0.683725  3\nsonnet-low   0.800000  0.030071  3\nhaiku-high   0.800000  0.008367  4\nhaiku-low    0.650000  0.003534  4\nopus-low     0.600000  0.050943  3\ncorr 0.8541155093228212 0.8541155093228212\nweb share 0.24169695881823583 2.40217 9.938768\n                    c          s   n       cpp\nconfig                                        \nhaiku-low    0.052145  26.457143  28  0.001971\nhaiku-high   0.092471  26.914286  28  0.003436\nsonnet-low   0.303156  13.642857  17  0.022221\nopus-low     0.486952  13.442857  15  0.036224\nsonnet-high  0.657606  14.600000  15  0.045042\nopus-medium  1.029772  14.800000  15  0.069579\nopus-high    1.229512  15.000000  15  0.081967\nfable-high   3.684984  14.600000  15  0.252396\n",
+      "type": "bash_code_execution_result"
+     },
+     "tool_use_id": "srvtoolu_01BDQHPjhiAtyXwkFFK2a7S8",
+     "type": "bash_code_execution_tool_result"
+    },
+    {
+     "signature": "CAQSngoKEAgUGAI4AUIIdGhpbmtpbmcSDFfR+r90VJNNgBxm3RoMDk3HoTwF/NS4tphOIjCyVT9c13jocwgZXBw0KV4LfHnwGnIFxHc2o1EMPHFmJzF/czwJddu02SKQlz3XRtAquwmqBrMLtn2kD8bCrTGdYA6lPDAyRH5qigFEcowSTLjrLhNHGNxeUSlzl6Enxl3678+woDu86JF3JNu4b496NaCDnA9k18Oxmghdb8vAnqAPrhYeiUBrHEN+2lv2tHVkqqn5wKQIFDLdvRNpHJJl0c+sajYTto7mZCyuFU2bcuDcg5UjBKTZKTcOk4ypu06hoBhXz+BIUjgVZ7X0OvZXisnbeGKbOd3W4SazohK71vgnBKYOquunrJfPzJAn9Gsr3W3GZC6vS+2uGuy8BBc+XR31sLc2QeKCgpqZwTZ3IYb0iw7vHziDuA3wc/PB6rcI7v1hk9gaa/ltgvNRhXty2LDqHEpuYrv9EebxvW7arkVSv+hWqk6Cog2fSCRW+lKK9Wl5dORcRj7jkRoYKv0zj1LPMlbqALDJj96+tMMSXaOg/dxlYrOLXRgyHqRWHTacyCmAEm8xDPy/rZn++cB0UcKWPhsJSCQRHCIboEo3Ox/HMTWm0G6MC6Dxkf0D2abXKKobraP8fmX08QCJdr1I39JmLB0y/qoLqtxum8sKvaHolrA9RLKKIXmnIVMDkumfipHfuWyTfMUFdPXKR4gd6sR/R4+U7BBjWb2/3OZxW6EQCpn5v0oWOeg9FgtImmheRjsHkuvO01w0WJGIB9lsIBIyydF5aVwC4Ux7hK1LB27G4whAJDwl7oY2rCW6ymWORL6PbDYx8/hujsfrbc38Wc5SfM6PoQo/ph0RWNrguKye/7RkyvQgPMIx3vmuYKCOi3LNjMFZ1zc3f7q1Lac4GWA3BBb4L3womnrndLH2GorBKg+wwJLn0EBxv8Zjise1Pfq0n1BVXgk0ApR87BpnMfieEmAfZeq+gX8mxC2r7xJJLfr+9XbAI2Hny3CpyN9kByTMGxbhU7Ue3UHFngDsZJJJroLq1BNpjhICKRNBVh1CtSkeBEpPt2CvGLyAEu0LHfHPY3MWu5l5hwhuTeQwfigyqQ3juGPUL46DNA9eHD/63mkfH4ekhgOERckzNNSepk5J1uVOM5sWzRWAesddSPTYbg+f+44mQOmLX2sBBkmJzDWODHcJkH3pnsek7U6HwTXsTJwnhYL1Vl5s1hzEBoWR4ZF9cph/uE/t+YDMt4h8LgcHcVyBFISUa52Zgb8oSpNIr5xLiIu0sbxez/D8zYcqAPpr+xhZJvdHqly8fJcX6yesS3PuuqBoJt3EA23vCw40gi6eA+JyeUzx4XBsEqiie6MiE9y72vS3dhk4b8Dy1ksD0shr2tmq3A9KK3GSxjrb0bZ/zX+wWXlUGLfZatwDT06dCttKdfBdSBqju2suGMorZPD8hX8rlrVceKu1+FC6yy2VTgmlfdnEufEgSmra8hWGe98JRTAaK2lsirW/Pq/jDn8NmzQkkKp+9xN+ouGcHPL8rMra0pMapDY1g15CE5izyzGKOqRvgdoRcTt6eB72Kb8VEC/QVrn2KLwlOmFOsAMrw8haAfIo5FTI00IVS/AXwR6e8RQfE6D6peqM/11SMvouhyWG/ZdCN9OGYA75fMnbsK8qx1jJBMr3ioEtP4HyG1z7IoJChv8f2OAFNlKHNRlRkYFFf8sbPI4H+0AtO6+z3UtORKjn6BgB",
+     "thinking": "",
+     "type": "thinking"
+    },
+    {
+     "id": "srvtoolu_01RGsyk26G64dUULrfNa9FR4",
+     "caller": null,
+     "input": {
+      "command": "cd /files/input/8ae596b70fa7c4d2; python3 -c \"\nimport pandas as pd\ndf=pd.read_csv('api-runs.csv')\nprint(df.groupby('model').cost_usd.sum().map(lambda x: f'{x:.8f}'))\nr=df[(df.trial=='09-model-ladder')&(df.task=='review-real')&(df.config=='opus-high')]\nprint(r.cost_usd.mean())\n\""
+     },
+     "name": "bash_code_execution",
+     "type": "server_tool_use"
+    },
+    {
+     "content": {
+      "content": [],
+      "return_code": 0,
+      "stderr": "",
+      "stdout": "model\nclaude-fable-5-2     3.68498400\nclaude-haiku-5-5     0.38592600\nclaude-opus-5-5      4.50148600\nclaude-sonnet-5-5    1.36637200\nName: cost_usd, dtype: object\n0.20448266666666667\n",
+      "type": "bash_code_execution_result"
+     },
+     "tool_use_id": "srvtoolu_01RGsyk26G64dUULrfNa9FR4",
+     "type": "bash_code_execution_tool_result"
+    },
+    {
+     "signature": "CAQS0AcKEAgUGAI4AUIIdGhpbmtpbmcSDPOlWzy8FwPmrtr+zRoMlCu4Fd53tMAcJ1lmIjD4KpK9W9I20KHMbmiPbojO568PO01BU0knOwdL+uD5tDBjngrgoHqvB+MABHUJX/Eq7Qa+SA/MvC5VISYiYuFvRcd3nPY3Cc68qkPJWCfG4bKEWjURlbRUdqtVtG8VKVdKV0vkN3UMNQnxjgF/k+v0lLp+6JbFY7A6WO4mdBuGQ89p8ORrHVmdegzUqMb33EG+3LXCx/FxoTXCpfLlcZI4kiyPOR2PjrBACOGOLbpk7IqBhjraf9e9KBiUkzUcH56b9c/JNVkhh2R4eM8E024A4bjRzW66lV+E2OIDWrv+Nf3ecycsZ9upqRIvBrtYU1wLssut8W6BZNfT3Xo1oSKAJYvw6CBy3ULJANEje4/J4RShPOUW555ZdIXlJFwFq1YKFpPW7fclBuxOB0Jr5ABPM7RruZ0l6HHPt8xN394tmZ0hhJj7KgkumsuIW1OCvMnWzshFRHVy9F2kfaYUm4tqWFPZ7zA+eJSImfJtEdgUKTmeMZnFXrh0AiM7Jqsfb9KSMsnnq6WwhY9mUhlqdydus4YIUBwwVUqL0dH7BiWOdagk5QqDr5kBgGYN0FK42vbyznNch1OsF0/Qah/St1j6lm38AGDoqLI60AV+B/XKh7gu+wNc5JdpD6W3WCQ5s81wlgADI+u6FPo7D4AoLrnvpbMKuX/5gM+5FVgTm2RBabe90uM3oUZrOkiaxAyJUnmE2pxuKhwrejiiZK0qLCNgL77YnHPCYzQkYpr5xSxjZYEbxkTCJOPXm7LWXbSkkh3SPZ2yaLcVeV2XwzUWMa5EZMhhbfaHc5QNtgoHTRgAG5RJmKH6fbxSVvzbQ/98tT/xywnhJ2lheQfhduO0clyxAMVzKp3JWvwFv43SIDlcu1BhLda+stCn3CqUmSUqS2ZQnxtU5Mt3lZ/Y6zI5Znacgr8x03uofSlFINRmEt9euGBExf9YHuG3qcgndNnGIkrO1dpfAvAnZxxXdweEF7sWuir/M9rGt8wx20YFytXIkcX4UuBc894Gyd+JTiz8O2TeJMTXgVl+mHXV+isTxqeAaSBREF2jPUJmt7oyMUJzCxmvavzIhYgSw9WKwMuTTaJtOh5ebAFctXI5MAzNDvDic7m625vD90tMMenoNkESv4ErQnZpW18rIUz0g3xncFYPQ177kSJS73YpOBfMYIuz2h64+P7oOgQS8RMADjNhMW9AWBlL8vAdcdctXXEc0W/mVqn1Q8zji3r2Mgs8b2gPGAE=",
+     "thinking": "",
+     "type": "thinking"
+    },
+    {
+     "citations": null,
+     "text": "I computed all five values from the 156 rows with pandas. The file was clean: no duplicate rows, no stray whitespace, and empty scores only on the web-research rows.\n\n1. **cost_by_model:** Fable 3.6850, Haiku 0.3859, Opus 4.5015, Sonnet 1.3664. Summed across both trials.\n2. **best_review_config:** `opus-high` has mean score 1.000 on review-real in 09-model-ladder, the top score. It is the only config at 1.0, so no tie-break was needed. Its mean cost is 0.2045.\n3. **corr_output_latency:** Pearson r = 0.854 over the 148 ladder rows.\n4. **web_share:** The 8 web-research rows cost 2.4022 of the 9.9388 total, a share of 0.2417.\n5. **cheapest_per_point:** `haiku-low` has the lowest sum(cost)/sum(score) over graded ladder rows, at about 0.0020 per point. The next cheapest is `haiku-high` at about 0.0034.\n\n```json\n{\"cost_by_model\": {\"claude-fable-5-2\": 3.685, \"claude-haiku-5-5\": 0.3859, \"claude-opus-5-5\": 4.5015, \"claude-sonnet-5-5\": 1.3664}, \"best_review_config\": \"opus-high\", \"best_review_mean_cost\": 0.2045, \"corr_output_latency\": 0.854, \"web_share\": 0.2417, \"cheapest_per_point\": \"haiku-low\"}\n```",
+     "type": "text"
+    }
+   ],
+   "diagnostics": null,
+   "model": "claude-haiku-5-5",
+   "role": "assistant",
+   "stop_details": null,
+   "stop_reason": "end_turn",
+   "stop_sequence": null,
+   "type": "message",
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 3329
+    },
+    "cache_creation_input_tokens": 15282,
+    "cache_read_input_tokens": 35009,
+    "inference_geo": "global",
+    "input_tokens": 12,
+    "output_tokens": 2320,
+    "output_tokens_details": {
+     "thinking_tokens": 595
+    },
+    "server_tool_use": {
+     "web_fetch_requests": 0,
+     "web_search_requests": 0
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   }
+  }
+ ]
+}

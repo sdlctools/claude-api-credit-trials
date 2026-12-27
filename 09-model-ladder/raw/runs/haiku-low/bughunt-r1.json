@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": "low",
+ "latency_s": 5.46,
+ "stop_reason": "end_turn",
+ "usage": {
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "input_tokens": 2299,
+  "output_tokens": 1142
+ },
+ "cost_usd": 0.000801,
+ "text": "{\"bugs\":[{\"function\":\"Cart.remove\",\"line\":33,\"problem\":\"The check is `it.qty < 0`, so a line whose quantity reaches exactly zero stays in the cart, contrary to the docstring which says it leaves the cart.\"},{\"function\":\"apply_discount\",\"line\":46,\"problem\":\"Floor division `//` truncates instead of rounding to the nearest cent as the docstring promises.\"},{\"function\":\"order_total\",\"line\":71,\"problem\":\"Tax is computed on the undiscounted `sub` rather than the discounted subtotal, contradicting the docstring's 'VAT on the discounted subtotal'.\"},{\"function\":\"shipping_cents\",\"line\":53,\"problem\":\"The comparison `> 5000` makes a subtotal of exactly 50.00 pay shipping, though the docstring says 50.00 or more ships free.\"},{\"function\":\"Stock.reserve\",\"line\":88,\"problem\":\"It checks qty against total on-hand `levels` instead of `available` (levels minus reserved), so it can over-reserve and the docstring's 'fewer than qty units are available' rule is violated.\"},{\"function\":\"daily_totals\",\"line\":122,\"problem\":\"`out[day] = total` overwrites earlier orders on the same date instead of summing them, contrary to 'sum of totals' in the docstring.\"},{\"function\":\"top_skus\",\"line\":131,\"problem\":\"Using `reverse=True` on the key tuple also reverses the sku tiebreak, so ties come out Z to A instead of the documented A to Z.\"}]}",
+ "id": "msg_011ChisngcXXVLQxNVnQ2JkS",
+ "served_model": "claude-haiku-5-5",
+ "config": "haiku-low",
+ "task": "bughunt",
+ "rep": 1
+}

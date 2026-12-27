@@ -1,0 +1,20 @@
+{
+ "model": "claude-opus-5-5",
+ "effort": "low",
+ "latency_s": 13.13,
+ "stop_reason": "end_turn",
+ "usage": {
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "input_tokens": 430,
+  "output_tokens": 1356
+ },
+ "cost_usd": 0.02884,
+ "text": "```python\n\"\"\"Parse human-readable durations such as \"1h 30m\" or \"2d4h\" into whole seconds.\"\"\"\n\nfrom fractions import Fraction\nimport re\n\n__all__ = [\"parse_duration\"]\n\n# Seconds per unit, listed in the required (strictly descending) order.\n_UNITS = ((\"d\", 86400), (\"h\", 3600), (\"m\", 60), (\"s\", 1))\n_UNIT_INDEX = {u: i for i, (u, _) in enumerate(_UNITS)}\n_UNIT_SECONDS = dict(_UNITS)\n\n# A component: digits, an optional fractional part, then a unit letter with no space.\n# ASCII digits only, so non-ASCII digit characters are rejected.\n_COMPONENT = re.compile(r\"([0-9]+(?:\\.[0-9]+)?)([dhmsDHMS])\")\n\n# Optional whitespace between components and at either end of the input.\n_WHITESPACE = re.compile(r\"\\s*\")\n\n\ndef parse_duration(text) -> int:\n    \"\"\"Return the duration described by ``text`` in whole seconds.\n\n    Raises TypeError if ``text`` is not a str, and ValueError if the\n    input is malformed or the total is not a whole number of seconds.\n    \"\"\"\n    if not isinstance(text, str):\n        raise TypeError(\n            f\"parse_duration() argument must be str, not {type(text).__name__}\"\n        )\n\n    pos = 0\n    end = len(text)\n    total = Fraction(0)\n    last_index = -1\n    count = 0\n\n    while True:\n        pos = _WHITESPACE.match(text, pos).end()\n        if pos == end:\n            break\n\n        match = _COMPONENT.match(text, pos)\n        if match is None:\n            raise ValueError(f\"invalid duration {text!r}: unexpected input at position {pos}\")\n\n        number, unit = match.group(1), match.group(2).lower()\n        index = _UNIT_INDEX[unit]\n        if index <= last_index:\n            raise ValueError(\n                f\"invalid duration {text!r}: unit {unit!r} is repeated or out of order\"\n            )\n        last_index = index\n\n        # Fraction keeps the arithmetic exact, so 0.1m is exactly 6 seconds.\n        total += Fraction(number) * _UNIT_SECONDS[unit]\n        count += 1\n        pos = match.end()\n\n    if count == 0:\n        raise ValueError(f\"invalid duration {text!r}: no components\")\n\n    if total.denominator != 1:\n        raise ValueError(f\"invalid duration {text!r}: not a whole number of seconds\")\n\n    return int(total)\n```",
+ "id": "msg_011ChitBSKByUqG5Z6zPWrUb",
+ "served_model": "claude-opus-5-5",
+ "stop_details": null,
+ "config": "opus-low",
+ "task": "durations",
+ "rep": 0
+}

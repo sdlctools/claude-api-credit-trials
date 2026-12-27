@@ -1,0 +1,314 @@
+{
+ "haiku-high": {
+  "billing": [
+   {
+    "rep": "1",
+    "right": 72,
+    "checked": 72,
+    "cost": 0.00291,
+    "in": 12603,
+    "out": 3293,
+    "latency": 18.9
+   },
+   {
+    "rep": "2",
+    "right": 71,
+    "checked": 72,
+    "cost": 0.00297,
+    "in": 12603,
+    "out": 3430,
+    "latency": 20.3
+   }
+  ],
+  "trace": [
+   {
+    "rep": "1",
+    "right": 15,
+    "checked": 15,
+    "cost": 0.00066,
+    "in": 2300,
+    "out": 852,
+    "latency": 4.4
+   },
+   {
+    "rep": "2",
+    "right": 15,
+    "checked": 15,
+    "cost": 0.0006,
+    "in": 2300,
+    "out": 739,
+    "latency": 4.0
+   }
+  ],
+  "chart": [
+   {
+    "rep": "1",
+    "right": 8,
+    "checked": 8,
+    "cost": 0.00032,
+    "in": 1119,
+    "out": 424,
+    "latency": 2.5
+   },
+   {
+    "rep": "2",
+    "right": 8,
+    "checked": 8,
+    "cost": 0.00033,
+    "in": 1119,
+    "out": 438,
+    "latency": 3.6
+   }
+  ],
+  "table": [
+   {
+    "rep": "1",
+    "right": 288,
+    "checked": 288,
+    "cost": 0.00086,
+    "in": 1666,
+    "out": 1385,
+    "latency": 5.0
+   },
+   {
+    "rep": "2",
+    "right": 288,
+    "checked": 288,
+    "cost": 0.00147,
+    "in": 1666,
+    "out": 2607,
+    "latency": 8.8
+   }
+  ],
+  "deck-text": [
+   {
+    "rep": "1",
+    "right": 53,
+    "checked": 53,
+    "cost": 0.00158,
+    "in": 11107,
+    "out": 947,
+    "latency": 3.9
+   },
+   {
+    "rep": "2",
+    "right": 53,
+    "checked": 53,
+    "cost": 0.00159,
+    "in": 11107,
+    "out": 950,
+    "latency": 3.9
+   }
+  ],
+  "deck-scan": [
+   {
+    "rep": "1",
+    "right": 53,
+    "checked": 53,
+    "cost": 0.00149,
+    "in": 10170,
+    "out": 945,
+    "latency": 3.9
+   },
+   {
+    "rep": "2",
+    "right": 53,
+    "checked": 53,
+    "cost": 0.00149,
+    "in": 10170,
+    "out": 941,
+    "latency": 4.0
+   }
+  ]
+ },
+ "haiku-low": {
+  "billing": [
+   {
+    "rep": "1",
+    "right": 70,
+    "checked": 72,
+    "cost": 0.00188,
+    "in": 12603,
+    "out": 1245,
+    "latency": 11.8
+   },
+   {
+    "rep": "2",
+    "right": 70,
+    "checked": 72,
+    "cost": 0.00188,
+    "in": 12603,
+    "out": 1249,
+    "latency": 12.5
+   }
+  ],
+  "trace": [
+   {
+    "rep": "1",
+    "right": 14,
+    "checked": 15,
+    "cost": 0.00033,
+    "in": 2300,
+    "out": 209,
+    "latency": 2.1
+   },
+   {
+    "rep": "2",
+    "right": 15,
+    "checked": 15,
+    "cost": 0.00033,
+    "in": 2300,
+    "out": 206,
+    "latency": 2.0
+   }
+  ],
+  "chart": [
+   {
+    "rep": "1",
+    "right": 8,
+    "checked": 8,
+    "cost": 0.00018,
+    "in": 1119,
+    "out": 145,
+    "latency": 3.5
+   },
+   {
+    "rep": "2",
+    "right": 8,
+    "checked": 8,
+    "cost": 0.00018,
+    "in": 1119,
+    "out": 145,
+    "latency": 2.0
+   }
+  ],
+  "table": [
+   {
+    "rep": "1",
+    "right": 288,
+    "checked": 288,
+    "cost": 0.00075,
+    "in": 1666,
+    "out": 1164,
+    "latency": 5.4
+   },
+   {
+    "rep": "2",
+    "right": 288,
+    "checked": 288,
+    "cost": 0.00075,
+    "in": 1666,
+    "out": 1164,
+    "latency": 4.2
+   }
+  ],
+  "deck-text": [
+   {
+    "rep": "1",
+    "right": 53,
+    "checked": 53,
+    "cost": 0.00133,
+    "in": 11107,
+    "out": 442,
+    "latency": 2.4
+   },
+   {
+    "rep": "2",
+    "right": 53,
+    "checked": 53,
+    "cost": 0.00133,
+    "in": 11107,
+    "out": 442,
+    "latency": 2.4
+   }
+  ],
+  "deck-scan": [
+   {
+    "rep": "1",
+    "right": 53,
+    "checked": 53,
+    "cost": 0.00124,
+    "in": 10170,
+    "out": 442,
+    "latency": 2.5
+   },
+   {
+    "rep": "2",
+    "right": 53,
+    "checked": 53,
+    "cost": 0.00124,
+    "in": 10170,
+    "out": 442,
+    "latency": 2.5
+   }
+  ]
+ },
+ "opus-medium": {
+  "billing": [
+   {
+    "rep": "1",
+    "right": 72,
+    "checked": 72,
+    "cost": 0.07683,
+    "in": 12603,
+    "out": 1321,
+    "latency": 19.8
+   }
+  ],
+  "trace": [
+   {
+    "rep": "1",
+    "right": 15,
+    "checked": 15,
+    "cost": 0.01332,
+    "in": 2300,
+    "out": 206,
+    "latency": 3.1
+   }
+  ],
+  "chart": [
+   {
+    "rep": "1",
+    "right": 8,
+    "checked": 8,
+    "cost": 0.00738,
+    "in": 1119,
+    "out": 145,
+    "latency": 2.1
+   }
+  ],
+  "table": [
+   {
+    "rep": "1",
+    "right": 288,
+    "checked": 288,
+    "cost": 0.02994,
+    "in": 1666,
+    "out": 1164,
+    "latency": 8.7
+   }
+  ],
+  "deck-text": [
+   {
+    "rep": "1",
+    "right": 53,
+    "checked": 53,
+    "cost": 0.05327,
+    "in": 11107,
+    "out": 442,
+    "latency": 4.5
+   }
+  ],
+  "deck-scan": [
+   {
+    "rep": "1",
+    "right": 53,
+    "checked": 53,
+    "cost": 0.04952,
+    "in": 10170,
+    "out": 442,
+    "latency": 5.7
+   }
+  ]
+ }
+}

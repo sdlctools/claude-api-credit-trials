@@ -1,0 +1,20 @@
+{
+ "model": "claude-fable-5-2",
+ "effort": "high",
+ "latency_s": 14.73,
+ "stop_reason": "end_turn",
+ "usage": {
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "input_tokens": 284,
+  "output_tokens": 1596
+ },
+ "cost_usd": 0.066112,
+ "text": "{\"count\":8201}",
+ "id": "msg_011ChitPrx7NnpgQVQmWRgjA",
+ "served_model": "claude-fable-5-2",
+ "stop_details": null,
+ "config": "fable-high",
+ "task": "count",
+ "rep": 0
+}

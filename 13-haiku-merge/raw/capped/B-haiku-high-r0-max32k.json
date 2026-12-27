@@ -1,0 +1,20 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": "high",
+ "latency_s": 152.02,
+ "stop_reason": "max_tokens",
+ "usage": {
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "input_tokens": 25751,
+  "output_tokens": 32000
+ },
+ "cost_usd": 0.018575,
+ "text": "{\"bugs\":[{\"file\":\"dream/check.py\",\"function\":\"ground\",\"line\":350,\"problem\":\"Support 'repeated' is granted to any valid evidence in two or more sessions, whatever its signal. A candidate backed only by tool output or assistant text (e.g. a README a tool read, quoted in two sessions) is 'repeated', hence TICKABLE, and is pre-ticked in proposal.md. Hostile transcript text can thus be pre-ticked, which undercuts the rule that nothing becomes memory without the human's own tick.\"},{\"file\":\"dream/check.py\",\"function\":\"render_proposal\",\"line\":503,\"problem\":\"The note as it would be written is placed in a fixed ``` fence with no check on its content. A body line containing a fence, or a closing </details>, ends the block early, so the rest of the note renders as ordinary markdown. The human ",
+ "id": "msg_011ChizPYBwcX57GvavEk8Fa",
+ "served_model": "claude-haiku-5-5",
+ "stop_details": null,
+ "config": "haiku-high",
+ "target": "B",
+ "rep": 0
+}

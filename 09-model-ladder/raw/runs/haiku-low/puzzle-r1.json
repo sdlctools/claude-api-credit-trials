@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": "low",
+ "latency_s": 6.62,
+ "stop_reason": "end_turn",
+ "usage": {
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "input_tokens": 755,
+  "output_tokens": 1319
+ },
+ "cost_usd": 0.000735,
+ "text": "{\"assignments\":[{\"person\":\"Ana\",\"time\":11,\"drink\":\"tea\"},{\"person\":\"Ben\",\"time\":9,\"drink\":\"water\"},{\"person\":\"Chen\",\"time\":14,\"drink\":\"coffee\"},{\"person\":\"Dara\",\"time\":10,\"drink\":\"cocoa\"},{\"person\":\"Eli\",\"time\":13,\"drink\":\"juice\"}]}",
+ "id": "msg_011ChisngbXz3FZb4Rpkpj9D",
+ "served_model": "claude-haiku-5-5",
+ "config": "haiku-low",
+ "task": "puzzle",
+ "rep": 1
+}

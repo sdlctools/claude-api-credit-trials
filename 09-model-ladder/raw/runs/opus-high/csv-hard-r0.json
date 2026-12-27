@@ -1,0 +1,20 @@
+{
+ "model": "claude-opus-5-5",
+ "effort": "high",
+ "latency_s": 40.42,
+ "stop_reason": "end_turn",
+ "usage": {
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "input_tokens": 4632,
+  "output_tokens": 5872
+ },
+ "cost_usd": 0.135968,
+ "text": "{\"shipped_revenue_cents\":670691,\"top_net_region\":\"East\",\"orders_over_10000_cents\":39,\"customers_all_five_products\":3,\"median_cable_unit_price_cents\":671,\"june_shipped_sensor_qty\":13}",
+ "id": "msg_011ChitFXDEbyNVj8MGgx2yG",
+ "served_model": "claude-opus-5-5",
+ "stop_details": null,
+ "config": "opus-high",
+ "task": "csv-hard",
+ "rep": 0
+}

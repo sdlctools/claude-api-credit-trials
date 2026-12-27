@@ -1,0 +1,19 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": "high",
+ "latency_s": 5.99,
+ "stop_reason": "end_turn",
+ "usage": {
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "input_tokens": 2299,
+  "output_tokens": 838
+ },
+ "cost_usd": 0.012978,
+ "text": "{\"bugs\":[{\"function\":\"Cart.remove\",\"line\":33,\"problem\":\"The line is removed only when quantity goes below zero (`< 0`), so a line that reaches exactly zero stays in the cart instead of leaving it.\"},{\"function\":\"apply_discount\",\"line\":46,\"problem\":\"Floor division truncates the result instead of rounding to the nearest cent, so for example 999 cents at 5% off gives 949 rather than 950.\"},{\"function\":\"shipping_cents\",\"line\":53,\"problem\":\"The condition `> 5000` charges shipping on a subtotal of exactly 50.00, although the docstring says 50.00 or more ships free.\"},{\"function\":\"order_total\",\"line\":71,\"problem\":\"VAT is computed on the undiscounted subtotal `sub` instead of on `discounted`, contradicting the docstring.\"},{\"function\":\"Stock.reserve\",\"line\":88,\"problem\":\"It compares qty against total on-hand levels instead of available (levels minus reserved), so it can over-reserve and does not raise ValueError when fewer than qty units are available.\"},{\"function\":\"daily_totals\",\"line\":122,\"problem\":\"It assigns `out[day] = total` instead of adding, so multiple orders on the same day overwrite each other rather than being summed.\"},{\"function\":\"top_skus\",\"line\":131,\"problem\":\"Using reverse=True on the (qty, sku) key also sorts tied skus Z to A, whereas the docstring requires ties ordered A to Z.\"}]}",
+ "id": "msg_011Chit1eQByzAvbBaJZAFoe",
+ "served_model": "claude-sonnet-5-5",
+ "config": "sonnet-high",
+ "task": "bughunt",
+ "rep": 0
+}

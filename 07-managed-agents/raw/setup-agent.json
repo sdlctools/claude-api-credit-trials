@@ -1,0 +1,62 @@
+{
+ "id": "agent_01TYnYTC22B6VsenwpmscT2A",
+ "archived_at": null,
+ "created_at": "2026-12-05T15:17:27.014123Z",
+ "description": null,
+ "execution_identity": {
+  "type": "service_account"
+ },
+ "mcp_servers": [],
+ "metadata": {},
+ "model": {
+  "id": "claude-opus-5-5",
+  "effort": {
+   "type": "medium"
+  },
+  "inference_geo": null,
+  "speed": "standard"
+ },
+ "multiagent": null,
+ "name": "usingapi-t07-bugfixer",
+ "skills": [],
+ "system": "You fix small Python bugs in the sandbox. Be brief.",
+ "tools": [
+  {
+   "configs": [
+    {
+     "enabled": false,
+     "name": "web_fetch",
+     "permission_policy": {
+      "type": "always_allow"
+     },
+     "type": "web_fetch",
+     "url_sources": null,
+     "allowed_domains": null,
+     "blocked_domains": null,
+     "max_content_tokens": null
+    },
+    {
+     "enabled": false,
+     "name": "web_search",
+     "permission_policy": {
+      "type": "always_allow"
+     },
+     "type": "web_search",
+     "allowed_domains": null,
+     "blocked_domains": null,
+     "user_location": null
+    }
+   ],
+   "default_config": {
+    "enabled": true,
+    "permission_policy": {
+     "type": "always_allow"
+    }
+   },
+   "type": "agent_toolset_20260401"
+  }
+ ],
+ "type": "agent",
+ "updated_at": "2026-12-05T15:17:27.014123Z",
+ "version": 1
+}

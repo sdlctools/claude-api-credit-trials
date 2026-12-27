@@ -1,0 +1,46 @@
+Traceback (most recent call last):
+  File "/home/user/.cache/uv/archive-v0/-utEC39eteu98i_q/lib/python3.14/site-packages/claude_agent_sdk/_internal/query.py", line 445, in _read_messages
+    async for message in self.transport.read_messages():
+    ...<114 lines>...
+        await self._message_send.send(message)
+  File "/home/user/.cache/uv/archive-v0/-utEC39eteu98i_q/lib/python3.14/site-packages/claude_agent_sdk/_internal/transport/subprocess_cli.py", line 1209, in _read_messages_impl
+    raise self._exit_error
+claude_agent_sdk._errors.ProcessError: Command failed with exit code 1 (exit code: 1)
+Error output: Check stderr output for details
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/user/claude-api-credit-trials/08-agent-sdk/agent.py", line 142, in <module>
+    sys.exit(__doc__) if fn is None else asyncio.run(fn(*args))
+                                         ~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/user/.local/share/uv/python/cpython-3.14.10-linux-x86_64-gnu/lib/python3.14/asyncio/runners.py", line 205, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "/home/user/.local/share/uv/python/cpython-3.14.10-linux-x86_64-gnu/lib/python3.14/asyncio/runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/home/user/.local/share/uv/python/cpython-3.14.10-linux-x86_64-gnu/lib/python3.14/asyncio/base_events.py", line 720, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "/home/user/claude-api-credit-trials/08-agent-sdk/agent.py", line 70, in probe
+    init, result, wall = await run("Reply with exactly the word: ok", opts, "probe")
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/claude-api-credit-trials/08-agent-sdk/agent.py", line 36, in run
+    async for msg in query(prompt=prompt, options=options):
+    ...<9 lines>...
+            result = msg
+  File "/home/user/.cache/uv/archive-v0/-utEC39eteu98i_q/lib/python3.14/site-packages/claude_agent_sdk/query.py", line 129, in query
+    async for message in client.process_query(
+    ...<2 lines>...
+        yield message
+  File "/home/user/.cache/uv/archive-v0/-utEC39eteu98i_q/lib/python3.14/site-packages/claude_agent_sdk/_internal/client.py", line 56, in process_query
+    async for msg in inner:
+        yield msg
+  File "/home/user/.cache/uv/archive-v0/-utEC39eteu98i_q/lib/python3.14/site-packages/claude_agent_sdk/_internal/client.py", line 204, in _process_query_inner
+    async for data in query.receive_messages():
+    ...<2 lines>...
+            yield message
+  File "/home/user/.cache/uv/archive-v0/-utEC39eteu98i_q/lib/python3.14/site-packages/claude_agent_sdk/_internal/query.py", line 1199, in receive_messages
+    raise exc
+claude_agent_sdk._errors.ResultError: Claude Code returned an error result: Not logged in · Please run /login (exit code: 1)

@@ -1,0 +1,24 @@
+
+## Review A
+haiku-high  single runs: 4  recall [0.8, 1.0, 0.8, 0.6] mean 0.80  mean cost $0.0084  patterns ['.xxxx', 'xxxxx', '.xxxx', '.x.xx']
+opus-high   single runs: 3  recall [1.0, 1.0, 1.0] mean 1.00  mean cost $0.2045  patterns ['xxxxx', 'xxxxx', 'xxxxx']
+  union of 1 Haiku runs: mean recall 0.80, all found in 25% of 4 subsets, cost $0.0084
+  union of 2 Haiku runs: mean recall 0.90, all found in 50% of 6 subsets, cost $0.0167
+  union of 3 Haiku runs: mean recall 0.95, all found in 75% of 4 subsets, cost $0.0251
+  union of 4 Haiku runs: mean recall 1.00, all found in 100% of 1 subsets, cost $0.0335
+  merged by haiku-high : recall 1.00 xxxxx items 17 matched 5  merge $0.0050, pipeline $0.0385
+  merged by opus-medium: recall 1.00 xxxxx items 14 matched 5  merge $0.1368, pipeline $0.1703
+  judge cost $0.1414
+
+## Review B
+haiku-high  single runs: 6  recall [0.78, 0.67, 0.56, 0.56, 0.56, 0.56] mean 0.61  mean cost $0.0240  patterns ['xxxxx.xx.', 'xxx.xxx..', '.xx.x.x.x', 'x.x.x.x.x', 'xxx.x.x..', '.xx.x.xx.']
+opus-high   single runs: 2  recall [0.78, 0.89] mean 0.83  mean cost $0.4856  patterns ['xxx.xxx.x', 'xxxxx.xxx']
+  union of 1 Haiku runs: mean recall 0.61, all found in 0% of 6 subsets, cost $0.0240
+  union of 2 Haiku runs: mean recall 0.76, all found in 0% of 15 subsets, cost $0.0480
+  union of 3 Haiku runs: mean recall 0.84, all found in 10% of 20 subsets, cost $0.0720
+  union of 4 Haiku runs: mean recall 0.91, all found in 33% of 15 subsets, cost $0.0960
+  union of 5 Haiku runs: mean recall 0.96, all found in 67% of 6 subsets, cost $0.1200
+  union of 6 Haiku runs: mean recall 1.00, all found in 100% of 1 subsets, cost $0.1440
+  merged by haiku-high : recall 1.00 xxxxxxxxx items 21 matched 9  merge $0.0081, pipeline $0.1521
+  merged by opus-medium: recall 1.00 xxxxxxxxx items 21 matched 9  merge $0.2339, pipeline $0.3778
+  judge cost $0.2154

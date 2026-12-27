@@ -1,0 +1,92 @@
+# Builds the trials site (site/) as static pages and deploys it to GitHub Pages.
+#
+# The site's articles are generated from the trials' READMEs (site/scripts/sync-trials.mjs) when Vite loads its
+# config, so a change to any trial's README redeploys the site. The full history is checked out because each
+# article's date is its README's first commit (git log --follow).
+#
+# PRECONDITIONS (repository settings): the repository is public (the org's free plan serves Pages from public
+# repositories only), and Settings -> Pages -> Build and deployment -> Source is "GitHub Actions". Until then,
+# configure-pages fails with "Get Pages site failed".
+name: Deploy the site to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "site/**"
+      - "[0-9][0-9]-*/README.md"
+      - "[0-9][0-9]-*/screenshots/**"
+      - "README.md"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+# Serialize deploys without cancelling one in flight: a half-deployed site is worse than a slightly stale one.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+defaults:
+  run:
+    working-directory: site
+
+jobs:
+  build:
+    name: Build the static site
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Configure Pages
+        id: pages
+        uses: actions/configure-pages@v6
+
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: yarn
+          cache-dependency-path: site/yarn.lock
+
+      - name: Install dependencies
+        run: yarn install --frozen-lockfile
+
+      # tsc -b, the browser bundle, the server bundle and the pre-render: every page in every language as its own
+      # index.html, with the sitemap, robots.txt, 404.html and .nojekyll.
+      - name: Build and pre-render
+        run: yarn build:static
+        env:
+          DEPLOY_TARGET: gh
+          VITE_SITE_URL: ${{ steps.pages.outputs.origin }}
+          # configure-pages gives "/<repo>" (or "" at a domain's root); Vite's base wants the trailing slash.
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}/
+
+      - name: Check the build
+        run: |
+          yarn check:blog-build
+          yarn check:static-build
+          yarn -s diagrams:check src/views/blog/articles
+
+      - name: Upload the site as the Pages artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: site/dist
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v5

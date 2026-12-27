@@ -1,0 +1,20 @@
+{
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "latency_s": 7.09,
+ "stop_reason": "end_turn",
+ "usage": {
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "input_tokens": 2299,
+  "output_tokens": 730
+ },
+ "cost_usd": 0.023796,
+ "text": "{\"bugs\":[{\"function\":\"Cart.remove\",\"line\":33,\"problem\":\"The check uses `< 0` instead of `<= 0`, so a line whose quantity reaches exactly zero stays in the cart.\"},{\"function\":\"apply_discount\",\"line\":46,\"problem\":\"Floor division truncates down instead of rounding to the nearest cent (e.g. 199 at 50% gives 99 instead of 100).\"},{\"function\":\"shipping_cents\",\"line\":53,\"problem\":\"Uses `> 5000` instead of `>= 5000`, so a subtotal of exactly 50.00 is wrongly charged 4.99 shipping.\"},{\"function\":\"order_total\",\"line\":71,\"problem\":\"VAT is computed on the undiscounted subtotal `sub` instead of the discounted subtotal.\"},{\"function\":\"Stock.reserve\",\"line\":88,\"problem\":\"Compares qty against total on-hand levels instead of `available()`, so already-reserved units can be reserved again.\"},{\"function\":\"daily_totals\",\"line\":122,\"problem\":\"Assigns `out[day] = total` instead of adding, so multiple orders on the same day overwrite each other instead of being summed.\"},{\"function\":\"top_skus\",\"line\":131,\"problem\":\"`reverse=True` also reverses the sku tiebreak, so ties are ordered Z to A instead of A to Z.\"}]}",
+ "id": "msg_011ChitCPqtcWDUSXX814PQE",
+ "served_model": "claude-opus-5-5",
+ "stop_details": null,
+ "config": "opus-medium",
+ "task": "bughunt",
+ "rep": 0
+}

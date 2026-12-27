@@ -1,0 +1,20 @@
+{
+ "model": "claude-opus-5-5",
+ "effort": "low",
+ "latency_s": 6.94,
+ "stop_reason": "end_turn",
+ "usage": {
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "input_tokens": 1820,
+  "output_tokens": 767
+ },
+ "cost_usd": 0.02262,
+ "text": "{\"march_shipped_revenue_cents\":51478,\"north_march_shipped_revenue_cents\":6475,\"most_refunded_product\":\"Gadget\",\"customers_with_more_than_2_orders\":9,\"avg_widget_unit_price_cents\":1353.21}",
+ "id": "msg_011ChitBSHx98ztsENv8QXGQ",
+ "served_model": "claude-opus-5-5",
+ "stop_details": null,
+ "config": "opus-low",
+ "task": "csv",
+ "rep": 0
+}

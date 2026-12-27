@@ -1,0 +1,19 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": "low",
+ "latency_s": 17.07,
+ "stop_reason": "end_turn",
+ "usage": {
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "input_tokens": 525,
+  "output_tokens": 2341
+ },
+ "cost_usd": 0.02446,
+ "text": "```python\nfrom datetime import datetime, timedelta\n\n_BOUNDS = [(0, 59), (0, 23), (1, 31), (1, 12), (0, 7)]\n\n\ndef _num(s, lo, hi):\n    if not (s and s.isascii() and s.isdigit()):\n        raise ValueError(f\"invalid number: {s!r}\")\n    v = int(s)\n    if v < lo or v > hi:\n        raise ValueError(f\"value {v} out of range {lo}-{hi}\")\n    return v\n\n\ndef _parse_field(field, lo, hi):\n    values = set()\n    for item in field.split(\",\"):\n        if item == \"\":\n            raise ValueError(\"empty item\")\n        step = None\n        base = item\n        if \"/\" in item:\n            base, _, step_s = item.partition(\"/\")\n            step = _num(step_s, 1, 10**9)\n            if step < 1:\n                raise ValueError(\"step must be >= 1\")\n        if base == \"*\":\n            a, b = lo, hi\n        elif \"-\" in base:\n            a_s, _, b_s = base.partition(\"-\")\n            a = _num(a_s, lo, hi)\n            b = _num(b_s, lo, hi)\n            if a > b:\n                raise ValueError(\"reversed range\")\n        else:\n            if step is not None:\n                raise ValueError(\"step requires * or a range\")\n            a = b = _num(base, lo, hi)\n        values.update(range(a, b + 1, step or 1))\n    return values\n\n\ndef _parse(expr):\n    if not isinstance(expr, str):\n        raise ValueError(\"expression must be a string\")\n    parts = expr.split()\n    if len(parts) != 5:\n        raise ValueError(\"expected exactly 5 fields\")\n    sets = [_parse_field(p, lo, hi) for p, (lo, hi) in zip(parts, _BOUNDS)]\n    sets[4] = {v % 7 for v in sets[4]}\n    dom_restricted = parts[2] != \"*\"\n    dow_restricted = parts[4] != \"*\"\n    return sets, dom_restricted, dow_restricted\n\n\ndef next_fire(expr, after):\n    (minutes, hours, doms, months, dows), dom_r, dow_r = _parse(expr)\n    minutes = sorted(minutes)\n    hours = sorted(hours)\n\n    try:\n        limit = after.replace(year=after.year + 5)\n    except ValueError:  # Feb 29 -> Feb 28 five years later\n        limit = after.replace(year=after.year + 5, day=28)\n    except OverflowError:\n        limit = datetime.max\n\n    try:\n        t = after.replace(second=0, microsecond=0) + timedelta(minutes=1)\n    except OverflowError:\n        raise ValueError(\"no matching time\")\n\n    day = t.date()\n    first = True\n    while datetime.combine(day, datetime.min.time()) <= limit:\n        if day.month in months:\n            dom_ok = day.day in doms\n            dow_ok = ((day.weekday() + 1) % 7) in dows\n            if dom_r and dow_r:\n                ok = dom_ok or dow_ok\n            else:\n                ok = dom_ok and dow_ok\n            if ok:\n                for h in hours:\n                    if first and h < t.hour:\n                        continue\n                    for m in minutes:\n                        if first and h == t.hour and m < t.minute:\n                            continue\n                        cand = datetime(day.year, day.month, day.day, h, m)\n                        if cand > limit:\n                            raise ValueError(\"no match within 5 years\")\n                        return cand\n        first = False\n        try:\n            day = day + timedelta(days=1)\n        except OverflowError:\n            break\n    raise ValueError(\"no match within 5 years\")\n```",
+ "id": "msg_011ChiszkW2LJSV8Wj2SafGE",
+ "served_model": "claude-sonnet-5-5",
+ "config": "sonnet-low",
+ "task": "cron",
+ "rep": 0
+}

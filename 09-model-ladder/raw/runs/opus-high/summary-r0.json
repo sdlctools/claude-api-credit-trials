@@ -1,0 +1,20 @@
+{
+ "model": "claude-opus-5-5",
+ "effort": "high",
+ "latency_s": 17.92,
+ "stop_reason": "end_turn",
+ "usage": {
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "input_tokens": 3608,
+  "output_tokens": 2256
+ },
+ "cost_usd": 0.059552,
+ "text": "The Claude Agent SDK looks promising for automated code fixes. With the maxcredits profile it billed the prepaid Max credit, and an empty config folder kept the machine's Pro login unreachable: without the profile it failed with \"Not logged in\" instead of charging Pro. On one small fix task, Opus 5.5 cost $0.055, below Managed Agents ($0.065) and claude -p ($0.0715), though slower (17.5 s versus 10.6 s and 13 s). Haiku 5.5 also passed all 5 tests for $0.0015. Rules were enforced in code: a hook blocked an edit to the tests even when the prompt requested it, and results came back as typed JSON. The note recommends trying the SDK for dream-cli's fixes when they resume.",
+ "id": "msg_011ChitEcH49d2YRtzFcme8Z",
+ "served_model": "claude-opus-5-5",
+ "stop_details": null,
+ "config": "opus-high",
+ "task": "summary",
+ "rep": 0
+}

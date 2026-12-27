@@ -1,0 +1,114 @@
+{
+ "job": "analyze",
+ "config": "opus-medium",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "wall_s": 16.6,
+ "requests": 1,
+ "stop_reason": "end_turn",
+ "container": "container_0185r4xYn5vF5QQ5WVAP69vb",
+ "usage": {
+  "input_tokens": 8,
+  "output_tokens": 1313,
+  "cache_creation_input_tokens": 5848,
+  "cache_read_input_tokens": 7553,
+  "code_execution_requests": 2
+ },
+ "cost_usd": 0.05704,
+ "files": [],
+ "text": "Data looks clean on types; let me check for whitespace/case issues and duplicates, then compute.I computed all five answers from the 156 rows in `api-runs.csv` (148 from 09-model-ladder, 8 from 10-web-research). The data needed no cleaning: there were no duplicate rows, no stray spaces or case variants, and the numbers parsed correctly. The only missing scores are the 8 web-research rows, so every 09-model-ladder row has a score.\n\n1. **Total cost by model:**\n   - opus: $4.5015\n   - fable: $3.6850\n   - sonnet: $1.3664\n   - haiku: $0.3859\n2. **Best config on review-real:** opus-high had a mean score of 1.000, so the tie-break wasn't needed. Its mean cost on that task is $0.2045. Second was opus-medium at 0.933. Most configs have 3 runs on this task; the two haiku configs have 4.\n3. **Output tokens vs. latency:** the correlation across 09-model-ladder is 0.854, so longer outputs go strongly with longer latency.\n4. **Web-research share of cost:** 10-web-research accounts for 0.2417 (about 24%) of total cost, from only 8 rows.\n5. **Cheapest per point of score:** haiku-low, at about $0.0020 per point. Next is haiku-high at about $0.0034, and fable-high is the most expensive at about $0.25.\n\n{\"cost_by_model\": {\"claude-fable-5-2\": 3.685, \"claude-haiku-5-5\": 0.3859, \"claude-opus-5-5\": 4.5015, \"claude-sonnet-5-5\": 1.3664}, \"best_review_config\": \"opus-high\", \"best_review_mean_cost\": 0.2045, \"corr_output_latency\": 0.854, \"web_share\": 0.2417, \"cheapest_per_point\": \"haiku-low\"}",
+ "responses": [
+  {
+   "id": "msg_011ChiwVEG1Rx6ec72TytWoM",
+   "container": {
+    "id": "container_0185r4xYn5vF5QQ5WVAP69vb",
+    "expires_at": "2026-12-05T18:03:24.487964Z",
+    "skills": null
+   },
+   "content": [
+    {
+     "id": "srvtoolu_013jcy5T8HYgx8FyHFDSdv2M",
+     "caller": null,
+     "input": {
+      "command": "cd $INPUT_DIR; head -5 api-runs.csv; wc -l api-runs.csv; python3 -c \"\nimport pandas as pd;d=pd.read_csv('api-runs.csv');print(d.dtypes);print(d.isna().sum());print(d.trial.value_counts());print(d.model.value_counts());print(d.config.value_counts())\""
+     },
+     "name": "bash_code_execution",
+     "type": "server_tool_use"
+    },
+    {
+     "content": {
+      "content": [],
+      "return_code": 0,
+      "stderr": "",
+      "stdout": "trial,config,model,effort,task,rep,input_tokens,output_tokens,cache_write_tokens,cache_read_tokens,searches,latency_s,cost_usd,score\r\n09-model-ladder,fable-high,claude-fable-5-2,high,bughunt-hard,0,2804,2303,0,0,0,22.42,0.114552,1.0\r\n09-model-ladder,fable-high,claude-fable-5-2,high,bughunt,0,2299,1175,0,0,0,12.25,0.065392,1.0\r\n09-model-ladder,fable-high,claude-fable-5-2,high,count,0,284,1596,0,0,0,14.73,0.066112,1.0\r\n09-model-ladder,fable-high,claude-fable-5-2,high,cron,0,525,6542,0,0,0,61.6,0.26588,1.0\r\n157 api-runs.csv\ntrial                  object\nconfig                 object\nmodel                  object\neffort                 object\ntask                   object\nrep                     int64\ninput_tokens            int64\noutput_tokens           int64\ncache_write_tokens      int64\ncache_read_tokens       int64\nsearches                int64\nlatency_s             float64\ncost_usd              float64\nscore                 float64\ndtype: object\ntrial                 0\nconfig                0\nmodel                 0\neffort                0\ntask                  0\nrep                   0\ninput_tokens          0\noutput_tokens         0\ncache_write_tokens    0\ncache_read_tokens     0\nsearches              0\nlatency_s             0\ncost_usd              0\nscore                 8\ndtype: int64\ntrial\n09-model-ladder    148\n10-web-research      8\nName: count, dtype: int64\nmodel\nclaude-haiku-5-5     59\nclaude-opus-5-5      48\nclaude-sonnet-5-5    34\nclaude-fable-5-2     15\nName: count, dtype: int64\nconfig\nhaiku-high            29\nhaiku-low             29\nsonnet-low            17\nopus-medium           17\nsonnet-high           17\nfable-high            15\nopus-low              15\nopus-high             15\nhaiku-high-nocache     1\nopus-medium-direct     1\nName: count, dtype: int64\n",
+      "type": "bash_code_execution_result"
+     },
+     "tool_use_id": "srvtoolu_013jcy5T8HYgx8FyHFDSdv2M",
+     "type": "bash_code_execution_tool_result"
+    },
+    {
+     "citations": null,
+     "text": "Data looks clean on types; let me check for whitespace/case issues and duplicates, then compute.",
+     "type": "text"
+    },
+    {
+     "id": "srvtoolu_01S9TdxTmBZRfvsktigKWFUd",
+     "caller": null,
+     "input": {
+      "command": "cd $INPUT_DIR; python3 -c \"\nimport pandas as pd;d=pd.read_csv('api-runs.csv')\nfor c in ['trial','config','model','task']: print(c, sorted(d[c].unique()))\nprint(d.duplicated().sum(), d.duplicated(['trial','config','task','rep']).sum())\nprint(d[d.score.isna()][['trial','config','task']])\nprint(d.describe().T)\nl=d[d.trial=='09-model-ladder']\nr=l[l.task=='review-real'].groupby('config').agg(m=('score','mean'),c=('cost_usd','mean'),n=('score','size'));print(r.sort_values(['m','c'],ascending=[False,True]))\nprint(d.groupby('model').cost_usd.sum().round(4).to_dict())\nprint(round(l.output_tokens.corr(l.latency_s),3))\nprint(round(d[d.trial=='10-web-research'].cost_usd.sum()/d.cost_usd.sum(),4))\ng=l[l.score.notna()].groupby('config').agg(c=('cost_usd','sum'),s=('score','sum'));g['r']=g.c/g.s;print(g.sort_values('r'))\n\""
+     },
+     "name": "bash_code_execution",
+     "type": "server_tool_use"
+    },
+    {
+     "content": {
+      "content": [],
+      "return_code": 0,
+      "stderr": "",
+      "stdout": "trial ['09-model-ladder', '10-web-research']\nconfig ['fable-high', 'haiku-high', 'haiku-high-nocache', 'haiku-low', 'opus-high', 'opus-low', 'opus-medium', 'opus-medium-direct', 'sonnet-high', 'sonnet-low']\nmodel ['claude-fable-5-2', 'claude-haiku-5-5', 'claude-opus-5-5', 'claude-sonnet-5-5']\ntask ['bughunt', 'bughunt-hard', 'count', 'cron', 'csv', 'csv-hard', 'durations', 'expr', 'extract', 'facts', 'fix-stats', 'puzzle', 'review-real', 'summary', 'survey']\n0 0\n               trial              config    task\n148  10-web-research           haiku-low   facts\n149  10-web-research         opus-medium   facts\n150  10-web-research         sonnet-high   facts\n151  10-web-research  haiku-high-nocache  survey\n152  10-web-research          haiku-high  survey\n153  10-web-research  opus-medium-direct  survey\n154  10-web-research         opus-medium  survey\n155  10-web-research         sonnet-high  survey\n                    count          mean  ...          75%           max\nrep                 156.0      0.365385  ...     1.000000       3.00000\ninput_tokens        156.0   4483.916667  ...  3608.000000  337225.00000\noutput_tokens       156.0   3988.173077  ...  5219.750000   25482.00000\ncache_write_tokens  156.0   1992.769231  ...     0.000000  107244.00000\ncache_read_tokens   156.0  10424.493590  ...     0.000000  609084.00000\nsearches            156.0      0.352564  ...     0.000000      10.00000\nlatency_s           156.0     27.091090  ...    29.767500     203.77000\ncost_usd            156.0      0.063710  ...     0.052652       0.84457\nscore               148.0      0.942278  ...     1.000000       1.00000\n\n[9 rows x 8 columns]\n                    m         c  n\nconfig                            \nopus-high    1.000000  0.204483  3\nopus-medium  0.933333  0.176223  3\nsonnet-high  0.866667  0.123675  3\nfable-high   0.866667  0.683725  3\nsonnet-low   0.800000  0.030071  3\nhaiku-high   0.800000  0.008367  4\nhaiku-low    0.650000  0.003534  4\nopus-low     0.600000  0.050943  3\n{'claude-fable-5-2': 3.685, 'claude-haiku-5-5': 0.3859, 'claude-opus-5-5': 4.5015, 'claude-sonnet-5-5': 1.3664}\n0.854\n0.2417\n                    c          s         r\nconfig                                    \nhaiku-low    0.052145  26.457143  0.001971\nhaiku-high   0.092471  26.914286  0.003436\nsonnet-low   0.303156  13.642857  0.022221\nopus-low     0.486952  13.442857  0.036224\nsonnet-high  0.657606  14.600000  0.045042\nopus-medium  1.029772  14.800000  0.069579\nopus-high    1.229512  15.000000  0.081967\nfable-high   3.684984  14.600000  0.252396\n",
+      "type": "bash_code_execution_result"
+     },
+     "tool_use_id": "srvtoolu_01S9TdxTmBZRfvsktigKWFUd",
+     "type": "bash_code_execution_tool_result"
+    },
+    {
+     "signature": "CAQSvwUKEAgUGAI4AUIIdGhpbmtpbmcSDNx0P6N13DwLbXH5uBoMu+0a9OXl3sooq2U/IjAtxOGRN0BJ7+1PjAeCqNOvwDWib299koTNP/Su+aGLX9/WUhJCw/dbW0As1nn62kcq3AROK1dDrfOvfYpmYnk60+GGuXS1aN9cbFEIa9iX5Ih9FBzrOcrg+NLPRyI6p/F8PA66VtnGZQMjNBe0Hgz9lkw0k9fHjCkBo/TZm1iVEwNMqEoWYhgieUr4kEsnafG/W10v6hwrdd02jcW6aqZCnYM3txZuijyzpv3/cXpgt9EdIaoue7eWDPXMR3TXw6hG7EO/MG5cKWL0uXPf7AbgTy1FKo6i+ztpN7ybkdCvtAkmH1FnJwMOaMrKLdqT9dY7hTovLwdRR35fjrXYWwozKcMTgaX8LJrsQ1WJE/mLa4YfCA1CESEbTuteF3pORfI5mcGOnaNGmAPpRdHTeyJb3WdXzBX6N2YVM67PKnlf4KKGRaQnxx8iRQCVXA3J5GrNd82n7yIbpJ/YezWe+8ves/X0YvXfH/CZ+GQVYtOJDUwgqPt1nyHQjfH7Kk7im2QeQKg2qYJhqWK7EM1/5IIrwEmR9TF8KN1LYYIJo75//TXwrAV044gIuUgiQ4Kq8UqI3ldfF80zvMJDqMfOTbnQljxm/I8WPuY0NugsPxjyFbuyHVVn27DywPvrTgyT8fvrTPknzjGG9c5TEXFSrQeRGqfP97ONrAxZtdBTxPhtUYX71J+Xdfr4vE5vdxhN5zC4UZjs7AHChrpZ2L5uhnl0s5LPGQocv7tdRtXn+VufWghHJ5BF07+DtNT41wWIRj9hsVzmQ5ds563sh7wqg3O/jNq6uCvgCHRVPY1B1Z0mcGeyRcvpFZ+6xJ4oN4P5pDJ9xfGqcawOSOnzuX36Mz9Qrx3FlIBnj78o5wHuLKHlGAE=",
+     "thinking": "",
+     "type": "thinking"
+    },
+    {
+     "citations": null,
+     "text": "I computed all five answers from the 156 rows in `api-runs.csv` (148 from 09-model-ladder, 8 from 10-web-research). The data needed no cleaning: there were no duplicate rows, no stray spaces or case variants, and the numbers parsed correctly. The only missing scores are the 8 web-research rows, so every 09-model-ladder row has a score.\n\n1. **Total cost by model:**\n   - opus: $4.5015\n   - fable: $3.6850\n   - sonnet: $1.3664\n   - haiku: $0.3859\n2. **Best config on review-real:** opus-high had a mean score of 1.000, so the tie-break wasn't needed. Its mean cost on that task is $0.2045. Second was opus-medium at 0.933. Most configs have 3 runs on this task; the two haiku configs have 4.\n3. **Output tokens vs. latency:** the correlation across 09-model-ladder is 0.854, so longer outputs go strongly with longer latency.\n4. **Web-research share of cost:** 10-web-research accounts for 0.2417 (about 24%) of total cost, from only 8 rows.\n5. **Cheapest per point of score:** haiku-low, at about $0.0020 per point. Next is haiku-high at about $0.0034, and fable-high is the most expensive at about $0.25.\n\n{\"cost_by_model\": {\"claude-fable-5-2\": 3.685, \"claude-haiku-5-5\": 0.3859, \"claude-opus-5-5\": 4.5015, \"claude-sonnet-5-5\": 1.3664}, \"best_review_config\": \"opus-high\", \"best_review_mean_cost\": 0.2045, \"corr_output_latency\": 0.854, \"web_share\": 0.2417, \"cheapest_per_point\": \"haiku-low\"}",
+     "type": "text"
+    }
+   ],
+   "diagnostics": null,
+   "model": "claude-opus-5-5",
+   "role": "assistant",
+   "stop_details": null,
+   "stop_reason": "end_turn",
+   "stop_sequence": null,
+   "type": "message",
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 3329
+    },
+    "cache_creation_input_tokens": 5848,
+    "cache_read_input_tokens": 7553,
+    "inference_geo": "global",
+    "input_tokens": 8,
+    "output_tokens": 1313,
+    "output_tokens_details": {
+     "thinking_tokens": 45
+    },
+    "server_tool_use": {
+     "web_fetch_requests": 0,
+     "web_search_requests": 0
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   }
+  }
+ ]
+}

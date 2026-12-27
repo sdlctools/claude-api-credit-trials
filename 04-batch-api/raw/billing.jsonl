@@ -1,0 +1,3 @@
+{"at":"2026-12-05T13:37:44Z","billing_remaining":"99.41","header":"99.42","when":"before sync"}
+{"at":"2026-12-05T13:38:35Z","billing_remaining":"99.08","header":"99.09","when":"after sync, before batch"}
+{"at":"2026-12-05T13:40:55Z","billing_remaining":"98.92","header":"98.93","when":"after batch"}

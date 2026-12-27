@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": "low",
+ "latency_s": 11.77,
+ "stop_reason": "end_turn",
+ "usage": {
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "input_tokens": 2804,
+  "output_tokens": 2462
+ },
+ "cost_usd": 0.001511,
+ "text": "{\"bugs\":[{\"function\":\"merge_intervals\",\"line\":12,\"problem\":\"The condition uses strict `<`, so touching intervals like [1,2) and [2,3) are not merged even though the docstring says touching intervals should merge.\"},{\"function\":\"TTLCache.set\",\"line\":39,\"problem\":\"Assigning to an existing key does not move it to the end of the OrderedDict, so re-setting a key does not count as a use and it can be evicted as least recently used despite the docstring.\"},{\"function\":\"TokenBucket.allow\",\"line\":54,\"problem\":\"Tokens are refilled and stored even when the request is denied, but `self.last` is only advanced on success, so the same elapsed time is credited again on the next call and the rate is exceeded.\"},{\"function\":\"backoff_delays\",\"line\":64,\"problem\":\"The exponent `i` runs from 1, so the delays are base*factor, base*factor**2, ... and omit the base delay, contrary to the docstring's base, base*factor, base*factor**2 sequence.\"},{\"function\":\"find_slot\",\"line\":114,\"problem\":\"`t = e` can move t backwards when a meeting ends before the current t (e.g., a meeting before day_start), so the returned slot can start before day_start, violating the docstring.\"},{\"function\":\"parse_kv\",\"line\":134,\"problem\":\"`part.split(\\\"=\\\")` unpacks into exactly two parts, so any value containing '=' raises ValueError even though the docstring says values may contain '='; it should split on the first '=' only.\"},{\"function\":\"Paginator.pages\",\"line\":158,\"problem\":\"The formula `len // per_page + 1` gives one page for an empty list and an extra empty page when len is an exact multiple of per_page, contrary to the docstring saying an empty list has no pages.\"}]}",
+ "id": "msg_011Chiso8rbyZ2a89DdVdKkp",
+ "served_model": "claude-haiku-5-5",
+ "config": "haiku-low",
+ "task": "bughunt-hard",
+ "rep": 1
+}

@@ -1,0 +1,20 @@
+{
+ "model": "claude-fable-5-2",
+ "effort": "high",
+ "latency_s": 22.42,
+ "stop_reason": "end_turn",
+ "usage": {
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "input_tokens": 2804,
+  "output_tokens": 2303
+ },
+ "cost_usd": 0.114552,
+ "text": "{\"bugs\":[{\"function\":\"merge_intervals\",\"line\":12,\"problem\":\"The strict `s < out[-1][1]` comparison means touching intervals such as [1,2) and [2,3) are not merged, though the docstring says they should be; it should be `<=`.\"},{\"function\":\"TTLCache.set\",\"line\":39,\"problem\":\"Assigning to an existing key in an OrderedDict does not move it to the end, so re-setting a key does not count as a use and a freshly set entry can be evicted as least recently used.\"},{\"function\":\"TokenBucket.allow\",\"line\":57,\"problem\":\"`self.last` is only updated when a request is allowed although tokens are always refilled on line 54, so after a denied call the same elapsed time is credited again and the bucket allows more than `rate` requests per second.\"},{\"function\":\"backoff_delays\",\"line\":64,\"problem\":\"The exponent runs over range(1, attempts + 1), so the first delay is base*factor rather than base and every delay is one factor too large; it should be range(attempts).\"},{\"function\":\"find_slot\",\"line\":114,\"problem\":\"`t = e` can move t backwards when a meeting ends before the current t (a nested/overlapping meeting or one ending before day_start), so the returned slot can overlap a meeting or start before day_start; it should be `t = max(t, e)`.\"},{\"function\":\"parse_kv\",\"line\":134,\"problem\":\"`part.split(\\\"=\\\")` raises ValueError on unpacking when a value contains '=', which the docstring allows; it should be `split(\\\"=\\\", 1)`.\"},{\"function\":\"Paginator.pages\",\"line\":158,\"problem\":\"`len // per_page + 1` reports one page too many when the length is an exact multiple of per_page, including 1 page for an empty list, so page() returns an empty page instead of raising IndexError.\"}]}",
+ "id": "msg_011ChitPdeAHYrKmbgAvsK7P",
+ "served_model": "claude-fable-5-2",
+ "stop_details": null,
+ "config": "fable-high",
+ "task": "bughunt-hard",
+ "rep": 0
+}

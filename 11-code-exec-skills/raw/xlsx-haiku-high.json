@@ -1,0 +1,550 @@
+{
+ "job": "xlsx",
+ "config": "haiku-high",
+ "model": "claude-haiku-5-5",
+ "effort": "high",
+ "wall_s": 89.7,
+ "requests": 1,
+ "stop_reason": "end_turn",
+ "container": "container_01U1bWjZaBKrStxpcDEK1UCV",
+ "usage": {
+  "input_tokens": 42,
+  "output_tokens": 18666,
+  "cache_creation_input_tokens": 36707,
+  "cache_read_input_tokens": 468307,
+  "code_execution_requests": 19
+ },
+ "cost_usd": 0.01861,
+ "files": [
+  {
+   "file_id": "file_015fs58NkThYwx2NAezgZsX8",
+   "name": "credit-runs.xlsx",
+   "bytes": 22488
+  }
+ ],
+ "text": "The data is clear: 156 rows, 148 in `09-model-ladder` across 8 configs, 8 in `10-web-research`, and the 8 web-research scores are blank. Now I'll build the workbook.Recalc is clean. Next I'll check the cached values against an independent pandas calculation, and confirm the chart and table survived the recalc step.All values match the independent pandas figures. Now I'll render the sheets to check the chart and layout visually.I can't view the rendered image directly, so I'll verify the chart structure in the XML instead.The chart has 8 series wired to the summary cells, with the axis, legend and title flags set. Last step: confirm the formulas are present, then save to the requested path.The workbook is saved at `/mnt/user-data/outputs/credit-runs.xlsx`. It has exactly three sheets (`Runs`, `By config`, `Web`), was recalculated with cached values present, and has zero formula errors. I also checked every summary figure against an independent pandas calculation and they match.\n\n**Runs**: all 156 rows as an Excel table (`RunsTable`), header frozen, cost shown as `$0.0000`, tokens with thousands separators. The 8 blank web-research scores are left blank, not zeroed.\n\n**By config** (trial `09-model-ladder`, 148 runs, 8 configs): runs, total cost, mean cost, mean score and mean latency, all as COUNTIFS/SUMIFS/AVERAGEIFS over `Runs`. The trial name sits in a single input cell (B2). A scatter chart plots mean score against mean cost, with one series per config so the legend identifies each point.\n\n| Config | Runs | Total cost | Mean cost | Mean score | Mean latency (s) |\n|---|---|---|---|---|---|\n| fable-high | 15 | $3.6850 | $0.2457 | 0.97 | 56.8 |\n| opus-high | 15 | $1.2295 | $0.0820 | 1.00 | 33.6 |\n| opus-medium | 15 | $1.0298 | $0.0687 | 0.99 | 27.5 |\n| sonnet-high | 15 | $0.6576 | $0.0438 | 0.97 | 28.6 |\n| opus-low | 15 | $0.4870 | $0.0325 | 0.90 | 10.4 |\n| sonnet-low | 17 | $0.3032 | $0.0178 | 0.80 | 9.9 |\n| haiku-high | 28 | $0.0925 | $0.0033 | 0.96 | 25.5 |\n| haiku-low | 28 | $0.0521 | $0.0019 | 0.94 | 14.4 |\n\n**Web** (trial `10-web-research`, 8 runs): one row per config and task with runs, total cost, total searches and mean latency, all as formulas, plus a totals row.\n\nThings you should know:\n- **Web scores are all blank** in the CSV, so the Web sheet summarises cost, searches and latency only, as you asked, and a note says so.\n- **Task mix differs by config.** Haiku has two reps per task, and `review-real` has 3\u20134 reps for some configs and 1 for others. The means are simple per-run averages, so treat the cross-config comparison with care.\n- **Two configs only appear in the web trial:** `haiku-high-nocache` and `opus-medium-direct`. They are not in the `By config` table because it covers trial 09 only.\n- **Chart rendering:** I verified the chart's structure and cell references in the file XML, but I could not view the rendered image, so give the chart a quick look in Excel.",
+ "responses": [
+  {
+   "id": "msg_011ChiwVE1NT4kbPuafK4ssP",
+   "container": {
+    "id": "container_01U1bWjZaBKrStxpcDEK1UCV",
+    "expires_at": "2026-12-05T18:04:39.225752Z",
+    "skills": [
+     {
+      "skill_id": "xlsx",
+      "type": "anthropic",
+      "version": "20261204"
+     }
+    ]
+   },
+   "content": [
+    {
+     "signature": "CAQSkgUKEAgUGAI4AUIIdGhpbmtpbmcSDBnt4K1JK4ijbLdp4xoM0DYJ7U1eZp/IuQGXIjCQLfHWyKVEAjbgKvnCZWcl5tlc8TfWnpmcz3vzwe5gVGiak7MPSoo4G/Afe/+Xvd4qrwReP/eGyi9dlaPNQNkn+NM4oiPiUfq9n8NvTn+28TOS24UWpx70KPEi5D+Ll76hz6B7CrIoKUn+krOJHYIJjzlwTao3TaOdSoJhLDtsEKFkX/Fd9kDyx+hCmaUv0uA2amCCKkkVpi5dAHT/R7OgW0J2NcfPqzisEMMs7Xv10XMGCSGjTndaoYuCyk205stDdU/bZt4w5utKz33kwuL3NSqUHD/vFCKT6HTtGmXsjYRVNeGUlH8AbOLFXVj8PA7SyyUzGICTo03YUWPSYF9+R9UOzoznryMTgDLAyMRhURRUEeVyuzlZczyNwTig9Cy/R7NbwajYvZxSp+5fXm6ocFz9CLOwO2WBo31hrCumcL82GR6sZdEHckrqY7IrQllvDHc14KMm7gQ5ki7PILmmXKy6NoRx1sMTaCGrYp3DD0f8AorcjwhVTjlV18nzkerujjVjKRpP1xPSMahqZk3wbPiuR9yp0uIzqmMDqoJEyCqnA1M11gsBqvPuIDXYlUWjLWHiGiVYzdvrdOc7t6Mw8LqXEj+6XL4VCnsPCXwnoJCT+PxG/mwihrHgedAxMLKPUwduI9ovIH187x43mObAt+L6DcO06ZAtR7ONSBiYSgDplrtHtUK4aVE9A2yC02CXnoZ3zBQqySVqfVAIiOLfZ6dPNuaZLLA7E4YPpoV/vT3p55z4qoj/nvbS0jGRt5Dmrvewz9PQQGBsDdOUyg1/SSBs4OqwhZ2JcyuxEEy1peNhGAE=",
+     "thinking": "",
+     "type": "thinking"
+    },
+    {
+     "id": "srvtoolu_01YCe5m8Vw8GdyWmQ9KJJSr1",
+     "caller": null,
+     "input": {
+      "command": "cat /skills/xlsx/SKILL.md; echo ---; ls -la /skills/xlsx; echo ---; echo $INPUT_DIR; ls -la $INPUT_DIR; find / -name \"api-runs.csv\" 2>/dev/null"
+     },
+     "name": "bash_code_execution",
+     "type": "server_tool_use"
+    },
+    {
+     "content": {
+      "content": [],
+      "return_code": 1,
+      "stderr": "",
+      "stdout": "---\nname: xlsx\ndescription: \"Use this skill any time a spreadsheet file is the primary input or output. This means any task where the user wants to: open, read, edit, or fix an existing .xlsx, .xlsm, .xltx, .csv, or .tsv file (e.g., adding columns, computing formulas, formatting, charting, cleaning messy data); create a new spreadsheet from scratch or from other data sources; or convert between tabular file formats. Trigger especially when the user references a spreadsheet file by name or path \u2014 even casually (like \\\"the xlsx in my downloads\\\") \u2014 and wants something done to it or produced from it. Also trigger for cleaning or restructuring messy tabular data files (malformed rows, misplaced headers, junk data) into proper spreadsheets. The deliverable must be a spreadsheet file. Do NOT trigger when the primary deliverable is a Word document, HTML report, standalone Python script, database pipeline, or Google Sheets API integration, even if tabular data is involved.\"\nlicense: Complete terms in LICENSE.txt\n---\n\n# XLSX creation, editing, and analysis\n\n| Task | Approach |\n|---|---|\n| **Create** or **edit** with formulas/formatting | `openpyxl` \u2014 see gotchas below |\n| **Bulk data** in or out | `pandas` (`read_excel`, `to_excel`) |\n| **Quick look** at a sheet | `markitdown file.xlsx` \u2014 `## SheetName` per sheet; reads `.xlsm` too. No cell coordinates, so don't plan edits from it |\n| **Read** a model (formulas *and* values) | two `load_workbook` passes \u2014 see gotchas |\n\n> `openpyxl`, `pandas`, and `markitdown` are preinstalled \u2014 do not run `pip install` first; write the script and import directly. Only if an import fails (or the `markitdown` command is missing): `pip install` the missing package.\n\n> Script paths below are relative to this skill's directory.\n\n## Requirements for every output\n\n- **Professional font** (Arial, Times New Roman) throughout, unless the user says otherwise.\n- **Zero formula errors.** Never ship while `recalc.py` reports `errors_found`; the one exception is under `not_computed` below. If you think an error predates you, prove it: load the *original* with `data_only=True` and look at that cell. An error you introduced looks exactly like one you inherited.\n- **Use formulas, never hardcoded results.** Write `sheet['B10'] = '=SUM(B2:B9)'`, not the Python-computed total. The sheet must recalculate when its inputs change.\n- **Follow the user's spec literally.** Exact tab names, exact column headers, and the formula they spelled out. A redesign that computes something else fails, however elegant.\n- **Document every assumption and hardcoded number** where the reader will see it \u2014 a cell comment, or an adjacent cell at a table's end. Cite a real source when one exists (`Source: Company 10-K, FY2024, Page 45, Revenue Note, [SEC EDGAR URL]`); when the number came from the user, say so plainly.\n- **A workbook *you create* for someone to fill in** needs a short legend naming which cells to edit, and one example row of realistic values showing the expected format. Never add such a row to a file you were asked to edit.\n- **Editing an existing file: match its conventions exactly.** They override every guideline here. Find its designated input cells first \u2014 a distinct font color, fill, or shading marks them \u2014 write only there, and leave every existing formula untouched.\n\n## Recalculate (mandatory whenever the file contains formulas)\n\nopenpyxl writes formulas as strings with **no cached values**. Until you recalculate, every\nformula cell reads back as `None` to anything reading cached values \u2014 `pandas`,\n`load_workbook(data_only=True)`, and most previewers.\n\n```bash\npython scripts/recalc.py output.xlsx [timeout_seconds]   # default 30\n```\n\nLibreOffice computes the formulas **on a copy**, only their values go into your file, and you get JSON:\n`status` (`success` | `errors_found`), `total_formulas`, `total_errors`, and an\n`error_summary` naming up to 100 cells per error type (`locations_truncated` says how many it\nwithheld \u2014 trust `total_errors`, not the length of the list). Fix what it names and run it\nagain. **JSON with an `error` key instead of a `status` means nothing was recalculated**, and\nonly that case exits non-zero \u2014 `errors_found` exits 0, so never treat a clean exit as a clean\nworkbook.\n\n**A green recalc proves your formulas *evaluate*, not that they are *right*.** An off-by-one\nrange or a reference to the wrong row yields a clean, error-free file with wrong numbers.\nWrite 2\u20133 formulas first and check they pull the values you expect, before building out a grid.\n\n**`not_computed` lists formulas LibreOffice cannot evaluate, even on `success`**: a function it lacks\n(`_xlfn.XLOOKUP`, `_xlfn.LET`\u2026) or a link to another workbook (`='[1]Returns Analysis'!$B$2`). They\nkeep what they held: after an openpyxl save, nothing until Excel opens it. For their numbers sooner,\nread the original with `data_only=True`; keep the formulas. A sound formula depending on a listed one,\ndirectly or not, reports `#NAME?` too: leave it and tell the user. A cell that tests one\n(`IFERROR(B1,0)`) gets LibreOffice's fallback, and a kept value may be stale: say so. After editing\nsheet XML, delete each changed formula's `<v>`: a mistake that keeps its value is listed, not reported.\n\n## Choosing formulas that survive verification\n\nLibreOffice implements fewer functions than Excel, and a formula it cannot evaluate has no value\nuntil Excel opens the file.\n\n- **Prefer Excel-2007-era functions** \u2014 `SUMIFS`, `INDEX`, `MATCH`, `IFERROR`, `SUMPRODUCT` \u2014 which need no prefix.\n- **Six post-2007 functions work, but only with an `_xlfn.` prefix**, because openpyxl writes your formula into the XML verbatim and Excel stores post-2007 names prefixed (its UI hides the prefix): `_xlfn.TEXTJOIN`, `_xlfn.CONCAT`, `_xlfn.IFS`, `_xlfn.SWITCH`, `_xlfn.MAXIFS`, `_xlfn.MINIFS`. Written bare, each yields `#NAME?`.\n- **Never use `XLOOKUP`, `XMATCH`, `SORT`, `FILTER`, `UNIQUE`, or `SEQUENCE`.** The runtime's LibreOffice cannot evaluate them, and one that can fills only the top-left cell of their result, since an openpyxl-written file has no spill metadata. Use `INDEX`/`MATCH` for lookups, and sort, filter, and de-duplicate in Python before writing the cells.\n- A missing `)` is reported as `unbalanced brackets`. Too few arguments (`=ROUND(A1)`) is not: LibreOffice returns a value, and Excel may offer to repair the file.\n\n## openpyxl gotchas\n\n- **Reading a model takes two loads.** `data_only=True` yields cached values with the formulas gone; the default yields formula strings with no values. One pass cannot give you both.\n- **`data_only=True` is destructive if you save.** That workbook has no formulas left, so saving replaces every one with a literal \u2014 permanently.\n- **`data_only=True` on a file openpyxl just wrote returns `None` everywhere** \u2014 run `recalc.py` first. (A formula whose result is `\"\"` also reads back as `None`.)\n- **Merged cells: write the top-left anchor only.** Every other cell in the range is a `MergedCell` whose `.value` is read-only.\n- **`.xlsm` loses its macros unless you pass `keep_vba=True`** to `load_workbook`.\n- **A sheet name containing a space must be quoted** in a cross-sheet reference: `='Assumptions Inputs'!$B$5`. Unquoted, it evaluates to `#VALUE!`.\n- **Saving an upload drops its text boxes, shapes and slicers.** First search `xl/drawings/` for `<xdr:sp ` (with the space) and look for an `xl/slicers/` part; if found, tell the user or edit the sheet XML directly.\n- **Nothing mends a malformed workbook**: an unclosed quote in a number format (`'0.00 \"USD'`), a defined name starting with `=`, or duplicate or empty table headers are saved as written, and Excel may offer to repair the file.\n- **Partly bold or italic cell text is flattened** unless `load_workbook(rich_text=True)`; such a `.value` is then a `CellRichText`, not a `str`.\n- **Symbol and Wingdings text reads as the letter stored, not the sign shown**: \"250 \u00b5g\" reads `250 mg` and a tick reads `\u00fc` in `markitdown`, `pandas` and `openpyxl`. Before you quote units or save an upload, run `python scripts/symbol_rows.py file.xlsx`. It prints the affected rows, with Greek letters as drawn and other signs marked (`[Wingdings font: \u00fc]`). Take their text from there, read unlisted rows as stored, and load with `rich_text=True` if you will save, or the file itself will show mg. If it finds none, don't mention it.\n- **Every new formula needs its own `number_format`** (date, %, currency): nothing infers it, so a date shows as `45337` and 30% as `0.3`.\n- **On every new chart set `chart.roundedCorners = False`, `.overlay = False` on its legend and on each title you gave it (`chart.legend`, `chart.title`, `chart.x_axis.title`\u2026), and, if it has axes (not pie or doughnut), `chart.x_axis.delete = False` and `chart.y_axis.delete = False`**, or Excel may draw the title or legend over the plot, round the frame, or draw no axes.\n- **With a `DateAxis`, set `chart.y_axis.crossAx = 500`**, or Excel may offer to repair the file.\n- **Saving an upload also drops EMF and WMF pictures and reduces threaded and formatted comments to plain notes**; `rich_text=True` covers cells only. First look for `.emf` or `.wmf` under `xl/media/`, an `xl/threadedComments/` part, or `<b/>` or `<i/>` in `xl/comments*.xml`; if found, tell the user or edit the XML directly.\n\n## Financial models\n\nUnless the user says otherwise, or the existing file already does something else.\n\n**Color:** blue text (`0,0,255`) for hardcoded inputs and scenario levers \u00b7 black for formulas \u00b7\ngreen (`0,128,0`) for links to another sheet \u00b7 red (`255,0,0`) for links to another file \u00b7\nyellow fill (`255,255,0`) for key assumptions and cells the user should fill in.\n\n**Numbers:** currency `$#,##0`, with the unit named in the header (`Revenue ($mm)`) \u00b7 zeros\nrender as `-`, including in percentages (`$#,##0;($#,##0);-`) \u00b7 negatives in parentheses \u00b7\npercentages `0.0%`, **stored as fractions** (`0.15` renders `15.0%`; storing `15` renders\n`1500.0%`) \u00b7 valuation multiples `0.0x` \u00b7 years as text (`\"2024\"`, never `2,024`).\n\n**Structure:** every assumption in its own labeled cell, referenced by the formulas that use it\n(`=B5*(1+$B$6)`, never `=B5*1.05`) \u00b7 formulas consistent across every projection period, since a\nlone edited cell mid-row is the commonest silent error \u00b7 guard denominators that can be zero.\n\n## Dependencies\n\n`openpyxl`, `pandas`, `markitdown` (pip, preinstalled \u2014 install only if an import fails or the command is missing) \u00b7 LibreOffice (`soffice`, auto-configured for sandboxed environments via `scripts/office/soffice.py`)\n---\ntotal 36\ndrwxr-xr-x 3 root root  4096 Dec  5 17:03 .\ndrwxrwxrwx 3 root root  4096 Dec  5 17:03 ..\n-rw-r--r-- 1 root root 11357 Dec  4 23:10 LICENSE.txt\n-rw-r--r-- 1 root root 10637 Dec  4 23:10 SKILL.md\ndrwxr-xr-x 3 root root  4096 Dec  5 17:03 scripts\n---\n/files/input/cf86a9730037c27d\ntotal 24\ndrwxr-xr-x 2 root root  4096 Dec  5 17:03 .\ndrwxr-xr-x 3 root root  4096 Dec  5 17:03 ..\n-rw-r--r-- 1 root root 14845 Dec  5 17:03 api-runs.csv\n/files/input/cf86a9730037c27d/api-runs.csv\n",
+      "type": "bash_code_execution_result"
+     },
+     "tool_use_id": "srvtoolu_01YCe5m8Vw8GdyWmQ9KJJSr1",
+     "type": "bash_code_execution_tool_result"
+    },
+    {
+     "id": "srvtoolu_01WWrzEFiKQXKWneRbEof2ch",
+     "caller": null,
+     "input": {
+      "command": "cd $INPUT_DIR; wc -l api-runs.csv; head -c 3000 api-runs.csv; echo; echo ...; ls /skills/xlsx/scripts; ls -la /mnt/user-data 2>/dev/null"
+     },
+     "name": "bash_code_execution",
+     "type": "server_tool_use"
+    },
+    {
+     "content": {
+      "content": [],
+      "return_code": 2,
+      "stderr": "",
+      "stdout": "157 api-runs.csv\ntrial,config,model,effort,task,rep,input_tokens,output_tokens,cache_write_tokens,cache_read_tokens,searches,latency_s,cost_usd,score\r\n09-model-ladder,fable-high,claude-fable-5-2,high,bughunt-hard,0,2804,2303,0,0,0,22.42,0.114552,1.0\r\n09-model-ladder,fable-high,claude-fable-5-2,high,bughunt,0,2299,1175,0,0,0,12.25,0.065392,1.0\r\n09-model-ladder,fable-high,claude-fable-5-2,high,count,0,284,1596,0,0,0,14.73,0.066112,1.0\r\n09-model-ladder,fable-high,claude-fable-5-2,high,cron,0,525,6542,0,0,0,61.6,0.26588,1.0\r\n09-model-ladder,fable-high,claude-fable-5-2,high,csv-hard,0,4632,8313,0,0,0,59.77,0.369576,1.0\r\n09-model-ladder,fable-high,claude-fable-5-2,high,csv,0,1820,1196,0,0,0,10.02,0.0624,1.0\r\n09-model-ladder,fable-high,claude-fable-5-2,high,durations,0,430,5106,0,0,0,51.21,0.20768,1.0\r\n09-model-ladder,fable-high,claude-fable-5-2,high,expr,0,605,7482,0,0,0,65.62,0.30412,1.0\r\n09-model-ladder,fable-high,claude-fable-5-2,high,extract,0,825,674,0,0,0,6.92,0.03356,1.0\r\n09-model-ladder,fable-high,claude-fable-5-2,high,fix-stats,0,524,640,0,0,0,6.76,0.029792,1.0\r\n09-model-ladder,fable-high,claude-fable-5-2,high,puzzle,0,755,578,0,0,0,6.0,0.02916,1.0\r\n09-model-ladder,fable-high,claude-fable-5-2,high,review-real,0,6519,13606,0,0,0,151.04,0.596392,0.8\r\n09-model-ladder,fable-high,claude-fable-5-2,high,review-real,1,6519,15069,0,0,0,166.07,0.654912,0.8\r\n09-model-ladder,fable-high,claude-fable-5-2,high,review-real,2,6519,18693,0,0,0,203.77,0.799872,1.0\r\n09-model-ladder,fable-high,claude-fable-5-2,high,summary,0,3608,1418,0,0,0,13.47,0.085584,1.0\r\n09-model-ladder,haiku-high,claude-haiku-5-5,high,bughunt-hard,0,2804,3570,0,0,0,16.58,0.002065,1.0\r\n09-model-ladder,haiku-high,claude-haiku-5-5,high,bughunt-hard,1,2804,3955,0,0,0,18.6,0.002258,1.0\r\n09-model-ladder,haiku-high,claude-haiku-5-5,high,bughunt,0,2299,1625,0,0,0,7.31,0.001042,1.0\r\n09-model-ladder,haiku-high,claude-haiku-5-5,high,bughunt,1,2299,1528,0,0,0,6.9,0.000994,1.0\r\n09-model-ladder,haiku-high,claude-haiku-5-5,high,count,0,284,3519,0,0,0,15.21,0.001788,1.0\r\n09-model-ladder,haiku-high,claude-haiku-5-5,high,count,1,284,5348,0,0,0,19.68,0.002702,1.0\r\n09-model-ladder,haiku-high,claude-haiku-5-5,high,cron,0,525,9707,0,0,0,38.85,0.004906,1.0\r\n09-model-ladder,haiku-high,claude-haiku-5-5,high,cron,1,525,10196,0,0,0,42.72,0.00515,1.0\r\n09-model-ladder,haiku-high,claude-haiku-5-5,high,csv-hard,0,4632,19421,0,0,0,60.64,0.010174,1.0\r\n09-model-ladder,haiku-high,claude-haiku-5-5,high,csv-hard,1,4632,17310,0,0,0,54.05,0.009118,1.0\r\n09-model-ladder,haiku-high,claude-haiku-5-5,high,csv,0,1820,2350,0,0,0,8.69,0.001357,1.0\r\n09-model-ladder,haiku-high,claude-haiku-5-5,high,csv,1,1820,2287,0,0,0,8.22,0.001326,1.0\r\n09-model-ladder,haiku-high,claude-haiku-5-5,high,durations,0,430,3027,0,0,0,12.75,0.001556,1.0\r\n09-model-ladder,haiku-high,claude-haiku-5-5,high,durations,1,430,3876,0,0,0,16.47,0.001981,1.0\r\n09-model-ladder,haiku-high,claude-haiku-5-5,high,expr,0,605,5177,0,0,0,20.21,0.002649,1.0\r\n09-model-ladder,haiku-high,claude-haiku\n...\noffice\nrecalc.py\nsymbol_rows.py\n",
+      "type": "bash_code_execution_result"
+     },
+     "tool_use_id": "srvtoolu_01WWrzEFiKQXKWneRbEof2ch",
+     "type": "bash_code_execution_tool_result"
+    },
+    {
+     "signature": "CAQSqwYKEAgUGAI4AUIIdGhpbmtpbmcSDMME+q6+VTyANCcgyRoM26fLDTfY9Jl/KiUEIjA9qVWHge3NW66/z95CYf/c4kohY3FuM9JDghr278b4T2ABaLL0XfdR2aPgf0WrNVQqyAWopx778VRNIC/RBI+HytycDUj5lnvrJuHNhQMlrq8oozcnPLE2xhZmghh/TnTq9DKZsQcQXcRw0x5bzBYsRWzS+lvhPVRQEEiGwtlN+NIxRBAiRjxiyl1BVFHWel2tt7rlINDfBfTYkH0xvQwpKm0lBSgfp3/xkbOgCmX25DqElw+J2ShcO65crn+iACaGcaxGlrAlQqoahLprUBaNuv5BEx3FY6zCBr3nhvj1Tp1nIwr3hJZi4UYu8m8NjgJBRp1Ousnd6tq9PV8QOXZa8zR/kzMMTg9Qty8piQvJgg8voVyZVrG7Zuew8OwPgD8PyqlrzwdaeuYNXfBg6aziHIUAab5yL62WfxOkqKAtG8T+YL7bV4e5HInf1QhCclJ45HynX6cLO3tyCw5xt1gsOxr82uooB8fPwsGaFBbJRlyixKl3pCSZbbZ4f++rUdDrzG6H5+5jvdxU1Up7jDpVvb9+Jf5YevQdLK+L8v1rmm/J18FU1z343LyI14Dbsk9icb/jXhU30ydEg2CoMDJ9ExXX4rYKrDBpwPMhi4UxEUFd1AEA5XCfKrLcvrctYE9q/syES9PJV6HKk16IoxBloqfOB+7xLCkw1kRv0/17H33GKTo58eUkrEN4pRkD9w7JSBfiWhxLY+sXpYdV6h8t9uDqTy1ruXwKVBep4ZPvCY+fpx4PjNyLgHE6RLuTtbUrZv+AAG3Jq288FVrLPBAOO5qomS7v5H5t/zhoJXP1xeas2D76aWz+slavJ4q8YfJ/mfVY9hpigXxc/GrYfdOua3OtBQCusX54tJQe69HcPTse/HNVYBcvhzJRmpL8LQ2cuFrKHGq3nr4N0i7tJC4Vpg0xOT6Id1ynaiAaLjkMF4+gOkvDE0YsqrdRr+16hMxnwIcBfUntBjRlY5W03X0epsF7CUAv7M8fYX+nQjdCp3pAc/LfJ1ApTU9LGAE=",
+     "thinking": "",
+     "type": "thinking"
+    },
+    {
+     "id": "srvtoolu_01BEzXuNL8riqKwmkEPjEzmx",
+     "caller": null,
+     "input": {
+      "command": "cd $INPUT_DIR; python3 -c \"\nimport pandas as pd\ndf=pd.read_csv('api-runs.csv', dtype=str, keep_default_na=False)\nprint(df.shape); print(df.columns.tolist())\nfor c in ['trial','config','model','effort','task','rep']:\n    print(c, df[c].value_counts().to_dict())\nprint(df.groupby(['trial','config','model','effort']).size())\n\"; echo; grep -n -v '^09-model-ladder' api-runs.csv | head -50; echo; awk -F, '{print NF}' api-runs.csv | sort | uniq -c"
+     },
+     "name": "bash_code_execution",
+     "type": "server_tool_use"
+    },
+    {
+     "content": {
+      "content": [],
+      "return_code": 0,
+      "stderr": "",
+      "stdout": "(156, 14)\n['trial', 'config', 'model', 'effort', 'task', 'rep', 'input_tokens', 'output_tokens', 'cache_write_tokens', 'cache_read_tokens', 'searches', 'latency_s', 'cost_usd', 'score']\ntrial {'09-model-ladder': 148, '10-web-research': 8}\nconfig {'haiku-high': 29, 'haiku-low': 29, 'sonnet-low': 17, 'opus-medium': 17, 'sonnet-high': 17, 'fable-high': 15, 'opus-low': 15, 'opus-high': 15, 'haiku-high-nocache': 1, 'opus-medium-direct': 1}\nmodel {'claude-haiku-5-5': 59, 'claude-opus-5-5': 48, 'claude-sonnet-5-5': 34, 'claude-fable-5-2': 15}\neffort {'high': 77, 'low': 61, 'medium': 18}\ntask {'review-real': 26, 'puzzle': 12, 'bughunt-hard': 10, 'cron': 10, 'csv-hard': 10, 'bughunt': 10, 'count': 10, 'durations': 10, 'csv': 10, 'extract': 10, 'expr': 10, 'fix-stats': 10, 'summary': 10, 'survey': 5, 'facts': 3}\nrep {'0': 112, '1': 33, '2': 9, '3': 2}\ntrial            config              model              effort\n09-model-ladder  fable-high          claude-fable-5-2   high      15\n                 haiku-high          claude-haiku-5-5   high      28\n                 haiku-low           claude-haiku-5-5   low       28\n                 opus-high           claude-opus-5-5    high      15\n                 opus-low            claude-opus-5-5    low       15\n                 opus-medium         claude-opus-5-5    medium    15\n                 sonnet-high         claude-sonnet-5-5  high      15\n                 sonnet-low          claude-sonnet-5-5  low       17\n10-web-research  haiku-high          claude-haiku-5-5   high       1\n                 haiku-high-nocache  claude-haiku-5-5   high       1\n                 haiku-low           claude-haiku-5-5   low        1\n                 opus-medium         claude-opus-5-5    medium     2\n                 opus-medium-direct  claude-opus-5-5    medium     1\n                 sonnet-high         claude-sonnet-5-5  high       2\ndtype: int64\n\n1:trial,config,model,effort,task,rep,input_tokens,output_tokens,cache_write_tokens,cache_read_tokens,searches,latency_s,cost_usd,score\r\n150:10-web-research,haiku-low,claude-haiku-5-5,low,facts,0,6,1051,39487,8048,4,6.6,0.04554,\r\n151:10-web-research,opus-medium,claude-opus-5-5,medium,facts,0,12,1384,17586,42804,4,19.9,0.16422,\r\n152:10-web-research,sonnet-high,claude-sonnet-5-5,high,facts,0,12,1365,13144,38678,4,16.9,0.0904,\r\n153:10-web-research,haiku-high-nocache,claude-haiku-5-5,high,survey,0,337225,17655,0,0,8,107.1,0.12255,\r\n154:10-web-research,haiku-high,claude-haiku-5-5,high,survey,0,22,25482,55077,359650,5,116.1,0.07322,\r\n155:10-web-research,opus-medium-direct,claude-opus-5-5,medium,survey,0,14,7827,107244,258750,10,74.1,0.84457,\r\n156:10-web-research,opus-medium,claude-opus-5-5,medium,survey,0,54,15333,43553,609084,10,151.6,0.74646,\r\n157:10-web-research,sonnet-high,claude-sonnet-5-5,high,survey,0,32,9727,34781,309207,10,95.4,0.31521,\r\n\n    157 14\n",
+      "type": "bash_code_execution_result"
+     },
+     "tool_use_id": "srvtoolu_01BEzXuNL8riqKwmkEPjEzmx",
+     "type": "bash_code_execution_tool_result"
+    },
+    {
+     "signature": "CAQSxgkKEAgUGAI4AUIIdGhpbmtpbmcSDCiWc+Vfkei+CinWBhoMhGSRHZwvH2PqorJ3IjAEsMAEWPJIZwty+lb0WlwXAELarnfzLt3eZU8GxNZjg4aKtcrFqWQHiiPUtlBXV3cq4wis+ctuXbzGHTCIDRA1luuny2GPS8k1q/YmVEbG9umvrgtiP2LuC4YNV7mlkM14HaivW87MlJGqBx4Xco6+qnSDGqMC6k2XU5Fq2njT78wi+aK8Jt5csHSM6JDHYJ92MzIv5BzJilxtwDOsl8COQjJvnF9lFFS7el6DLgyiwQ0oZT87LcHzc33AtT/XN4hzfHsa/KngpHUJFvNKV424Ot4SGzck+ohUyyB1hZ+NC4BKiyUVPdFXXvIEwlNXXFnfOWlOmDeomr+kXze4342X7ze82oHDExVwrloCCsL6+XLEkwS6LXELtbZUT9qQE1bNRXk1GS+34qELfuG+Ray+UYk+pzn9fhCHaMCmcuSjR97MT01+v71hH0fdobRSJuK0tbsxpX6fmpMTqFZfn7eA6VHAuauXHstcGV+6w1nCd66xj4/+rfTssoppuHfxVIxhefRZVHlYLxvNkiy0jyWuUouoGt3xC3uorJ5Kseuvpcj0f7PrbqjwtUVkGJmfbN2W3k8GdbAAM2uFUJwllEM5TgQtSf75lul5U/1cgCBocvoweiW1goFDynG1vFgvCExC10hlgawvzcIV6RNV/u9EWG9Q5JwaAGLjhtl8zEiYehEgGp1pEl3e/du2kpanaX9eb4fAGp7/vv7DnTINR2vnA6JIHznq9zJr59ynp5KHEdk717Oa8eyCt/AFa2TThKHrSV8CCPlse+QAo6HaEOUJ7jMmiadT+kGYVXRBHwNCZEh3UGjrMKVQMpaH+OH38Qx0FsQyLdm2/zuuFgfqaJ4SfnhO/qCgjNkiAP0A51ksWg3+Fqtk0tV/ZNzG/Lwzh/MPNCkck7713ixHCAyUKVf6VdcE/5LSngYFPsHnfTtsPrlVTS+iKzD6W8xLBjDPoT+kAbVR8wsyD5JCsqCnCXGQZh3WO1sH4NNQbsyyCVSxw+d8J9Ey1azyY2gCI+0Yf6e+5Jk7tHIx9vYdNicw4/ZdKycR4KRrv7slo66Cb7uumDiwqMF7JmKkLppBQGh2M1dISYBfLxdtWLCF8gohbdRa6ZEu5V0iMoj3nWt1OBkS4MJLhGZ+1w10AyW4d5LdGJfpf0vsZULIqwv1T3l/IcJZFBVgBWhK1kktIj3ZBVL3WH5nRZ8EBDHyZelpGuNppu4Hz0+rSgh9cn5VGN+XCbrzgcYmfltUXTn+ByOmhjOLcXX8wrt51jTVYcbHwwpuP/IonAgFkndL8+pVcAZ/P8YzJfPwucBmmpe8YmLWW61M7BSaAE/4P/RqdFmeduES3paIvDEb8WDKxjTgot/dt5zziS/lvxQYb8i75ehwnt0+a1lb7uhp5IcqTZLOweRthd18tCYJfCYU2EwoiKLRJXwo4SdWmsXB04RbvfjXFDYRiHgTAzRNW874UdMWQ5DMqvAe1atjRWU6w08jtKrSzCb37R5prIh/sjDXYS1kq/36MYzkRjuFxJ+GXF41mFyRoelVqLLf5jtb34uvhUpq2MBEz1ih/X8GGAE=",
+     "thinking": "",
+     "type": "thinking"
+    },
+    {
+     "id": "srvtoolu_01Xsn87x5b6wJwmEZiWPQMff",
+     "caller": null,
+     "input": {
+      "command": "cd $INPUT_DIR; python3 -c \"\nimport pandas as pd\ndf=pd.read_csv('api-runs.csv', dtype=str, keep_default_na=False)\nprint('blank per col:', {c:(df[c]=='').sum() for c in df.columns if (df[c]=='').sum()})\nprint(df[df.score==''][['trial','config','task','rep']].to_string())\nd=df.copy()\nfor c in ['input_tokens','output_tokens','cache_write_tokens','cache_read_tokens','searches','latency_s','cost_usd']:\n    d[c]=pd.to_numeric(d[c],errors='coerce')\nprint(d[d[['input_tokens','output_tokens','cache_write_tokens','cache_read_tokens','searches','latency_s','cost_usd']].isna().any(axis=1)])\nprint(d.describe().T)\ndup=d[d.duplicated(['trial','config','task','rep'],keep=False)]\nprint('dups:', len(dup)); print(dup.to_string())\n\""
+     },
+     "name": "bash_code_execution",
+     "type": "server_tool_use"
+    },
+    {
+     "content": {
+      "content": [],
+      "return_code": 0,
+      "stderr": "",
+      "stdout": "blank per col: {'score': np.int64(8)}\n               trial              config    task rep\n148  10-web-research           haiku-low   facts   0\n149  10-web-research         opus-medium   facts   0\n150  10-web-research         sonnet-high   facts   0\n151  10-web-research  haiku-high-nocache  survey   0\n152  10-web-research          haiku-high  survey   0\n153  10-web-research  opus-medium-direct  survey   0\n154  10-web-research         opus-medium  survey   0\n155  10-web-research         sonnet-high  survey   0\nEmpty DataFrame\nColumns: [trial, config, model, effort, task, rep, input_tokens, output_tokens, cache_write_tokens, cache_read_tokens, searches, latency_s, cost_usd, score]\nIndex: []\n                    count          mean  ...          75%           max\ninput_tokens        156.0   4483.916667  ...  3608.000000  337225.00000\noutput_tokens       156.0   3988.173077  ...  5219.750000   25482.00000\ncache_write_tokens  156.0   1992.769231  ...     0.000000  107244.00000\ncache_read_tokens   156.0  10424.493590  ...     0.000000  609084.00000\nsearches            156.0      0.352564  ...     0.000000      10.00000\nlatency_s           156.0     27.091090  ...    29.767500     203.77000\ncost_usd            156.0      0.063710  ...     0.052652       0.84457\n\n[7 rows x 8 columns]\ndups: 0\nEmpty DataFrame\nColumns: [trial, config, model, effort, task, rep, input_tokens, output_tokens, cache_write_tokens, cache_read_tokens, searches, latency_s, cost_usd, score]\nIndex: []\n",
+      "type": "bash_code_execution_result"
+     },
+     "tool_use_id": "srvtoolu_01Xsn87x5b6wJwmEZiWPQMff",
+     "type": "bash_code_execution_tool_result"
+    },
+    {
+     "signature": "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",
+     "thinking": "",
+     "type": "thinking"
+    },
+    {
+     "id": "srvtoolu_01DU56CBhf2v9YKoCYKKp42r",
+     "caller": null,
+     "input": {
+      "command": "echo \"OUTPUT_DIR=$OUTPUT_DIR\"; ls -la /mnt 2>&1; ls -la /mnt/user-data 2>&1; cd $INPUT_DIR; python3 -c \"\nimport pandas as pd\nd=pd.read_csv('api-runs.csv')\nx=d[d.trial=='09-model-ladder']\nprint(x.groupby('config').agg(runs=('cost_usd','size'),cost=('cost_usd','sum'),mc=('cost_usd','mean'),ms=('score','mean'),ml=('latency_s','mean')).round(4))\nprint(d[d.trial=='10-web-research'].to_string())\n\""
+     },
+     "name": "bash_code_execution",
+     "type": "server_tool_use"
+    },
+    {
+     "content": {
+      "content": [],
+      "return_code": 0,
+      "stderr": "",
+      "stdout": "OUTPUT_DIR=/files/output/f26d8a6e46db05f3\ntotal 12\ndrwxr-xr-x  3 root root 4096 Dec  5 17:03 .\ndrwxr-xr-x 21 root root 4096 Dec  5 17:03 ..\ndrwxr-xr-x  3 root root 4096 Dec  5 17:03 sandboxing\nls: cannot access '/mnt/user-data': No such file or directory\n             runs    cost      mc      ms       ml\nconfig                                            \nfable-high     15  3.6850  0.2457  0.9733  56.7767\nhaiku-high     28  0.0925  0.0033  0.9612  25.5236\nhaiku-low      28  0.0521  0.0019  0.9449  14.4175\nopus-high      15  1.2295  0.0820  1.0000  33.6047\nopus-low       15  0.4870  0.0325  0.8962  10.4213\nopus-medium    15  1.0298  0.0687  0.9867  27.4540\nsonnet-high    15  0.6576  0.0438  0.9733  28.5680\nsonnet-low     17  0.3032  0.0178  0.8025   9.8700\n               trial              config              model  effort    task  rep  input_tokens  output_tokens  cache_write_tokens  cache_read_tokens  searches  latency_s  cost_usd  score\n148  10-web-research           haiku-low   claude-haiku-5-5     low   facts    0             6           1051               39487               8048         4        6.6   0.04554    NaN\n149  10-web-research         opus-medium    claude-opus-5-5  medium   facts    0            12           1384               17586              42804         4       19.9   0.16422    NaN\n150  10-web-research         sonnet-high  claude-sonnet-5-5    high   facts    0            12           1365               13144              38678         4       16.9   0.09040    NaN\n151  10-web-research  haiku-high-nocache   claude-haiku-5-5    high  survey    0        337225          17655                   0                  0         8      107.1   0.12255    NaN\n152  10-web-research          haiku-high   claude-haiku-5-5    high  survey    0            22          25482               55077             359650         5      116.1   0.07322    NaN\n153  10-web-research  opus-medium-direct    claude-opus-5-5  medium  survey    0            14           7827              107244             258750        10       74.1   0.84457    NaN\n154  10-web-research         opus-medium    claude-opus-5-5  medium  survey    0            54          15333               43553             609084        10      151.6   0.74646    NaN\n155  10-web-research         sonnet-high  claude-sonnet-5-5    high  survey    0            32           9727               34781             309207        10       95.4   0.31521    NaN\n",
+      "type": "bash_code_execution_result"
+     },
+     "tool_use_id": "srvtoolu_01DU56CBhf2v9YKoCYKKp42r",
+     "type": "bash_code_execution_tool_result"
+    },
+    {
+     "signature": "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",
+     "thinking": "",
+     "type": "thinking"
+    },
+    {
+     "id": "srvtoolu_01K6uwkauu8PS2VjEnLquMDM",
+     "caller": null,
+     "input": {
+      "command": "cd $INPUT_DIR; python3 -c \"\nimport pandas as pd\nd=pd.read_csv('api-runs.csv')\nx=d[d.trial=='09-model-ladder']\nprint(pd.crosstab(x.task,x.config))\n\""
+     },
+     "name": "bash_code_execution",
+     "type": "server_tool_use"
+    },
+    {
+     "content": {
+      "content": [],
+      "return_code": 0,
+      "stderr": "",
+      "stdout": "config        fable-high  haiku-high  ...  sonnet-high  sonnet-low\ntask                                  ...                         \nbughunt                1           2  ...            1           1\nbughunt-hard           1           2  ...            1           1\ncount                  1           2  ...            1           1\ncron                   1           2  ...            1           1\ncsv                    1           2  ...            1           1\ncsv-hard               1           2  ...            1           1\ndurations              1           2  ...            1           1\nexpr                   1           2  ...            1           1\nextract                1           2  ...            1           1\nfix-stats              1           2  ...            1           1\npuzzle                 1           2  ...            1           3\nreview-real            3           4  ...            3           3\nsummary                1           2  ...            1           1\n\n[13 rows x 8 columns]\n",
+      "type": "bash_code_execution_result"
+     },
+     "tool_use_id": "srvtoolu_01K6uwkauu8PS2VjEnLquMDM",
+     "type": "bash_code_execution_tool_result"
+    },
+    {
+     "signature": "CAQSsggKEAgUGAI4AUIIdGhpbmtpbmcSDCDsa5xFNxu7I2cYbxoMrOLgGfgJQhGhhrzuIjBmpy6RCMwULr+xM6XwjPpsvAfqS2MbfSwwQaCIFLPfvvCyOVav7c2JnPZVD1rpHWAqzwfoOTmedGYvV2bI3WZdeUxeWuYTwEbPhIcJHEI4pAEUNf2Vg7QU1GbeiiPNZ299vUFrV0K4biTJm+gfoRqAc3FB8LtRIeNChBOYEkKFmLTsWhrAe6Cs+nys+b4R50wSv/XYpUOrczvL1tfX1STqtMPZw4zb3pzu6Fx7cKiZ6onEZHUHHZaiHhV2nauIWm9SlhnhsLuOTzTSOVi2OmTYizlds5kK1W/NFPpX5PdkmPKsVpKVKTp7tPI6rjqsNSYjinIeZyZT9Djgwg971vvlET+ZyFGTqXehgDB7nkXUrPZCbflKvS4lOH1nGpUNJpgwdI6QTbbSxAeU4RbcaHTxZW05c3HI3sX1MF/D4lIVnaqOfzf6ocrQTstSirMs5vYrXCCSQI6HZLykoWN9sQLkO2/pQN50wf5EPzi8dmoVtZM1/lhvUO0lcTcfv84aeOW0ULEZUNY7Jg67CntZytil0eJNooRxKijOMf0wJIoBbZTJ5amASai1Adsjsgj+cmkeZM3hI4bRhHXis7XAZRfBCMZvSha7GsQKeHkxBSnlTAYRwVvpulT3VzJE4YecHjWRuCXVzpnTyqqiTiQ/Ll7g/iRyPeYDLX9onwOmhu+Dtprn1zIROSTlwCkdIzkIH1ll+3fcVbIsYSEmzPTA7wDtD4uQgg2nmXThzpwA6aTbtH9ZDoeGt4GQ1bNKh6xBAKIz8jTHXgSs2fZbMh+RPjil90LYzty/ReBntzIVlpLVVKYy2sNhwr7VHguULDCWFx7yxlHihTzxQKiPbG/ThbnDW3mf3Hf+3QDYuNw+Vmb5WUeMH8BBt/e7vvYUrZfUgRVRNZoV8vFOjdlzBB5ZcEJg/B1RWj8IJNDXjaCfFgbarAzGLmdm8N3zpSNioJEXWcDjkLzTc/dUEGUS3Xyq1/sLi9TnmCOUBdNw8X/tFG8UlSlXAy9eTgVuTHLme96UHa0+bFPUv0HQBQyaubTb3fxqbywQE4+eIfWy5CD0zEd5aRPgWaLzWRhpmx6qJyRqs01mUSy9Y+Bo7zRZoyog8ZsTU7FSC+IdzvKip4hdfsUBfbJYnxmFiQp3n52SJAJ8hvb0FXrlITRzmjf5r2sf4PfdlrYITE9RSlnujvRF68dN0OBf+2RqBNlVSV5KyAwmbPiTtkGWswJLkVrEKYL2N8hTkyXD3RuDo1DXPHwBr2tTGSSdWtLxlXOtIeiyf1+jFw6whMm+kc1L1T+fq1+L6TaWQJ2oVdQrlpf1XeMdt9vvkX/6aKykV98j1r0kZEP4cmOmUUGxCA2m0i2siV0gjbAsE7wYAQ==",
+     "thinking": "",
+     "type": "thinking"
+    },
+    {
+     "citations": null,
+     "text": "The data is clear: 156 rows, 148 in `09-model-ladder` across 8 configs, 8 in `10-web-research`, and the 8 web-research scores are blank. Now I'll build the workbook.",
+     "type": "text"
+    },
+    {
+     "id": "srvtoolu_01UeMrNCgF9zS62jgCJFH8hJ",
+     "caller": null,
+     "input": {
+      "command": "create",
+      "path": "/tmp/build_credit_runs.py",
+      "file_text": "import csv\nimport os\n\nfrom openpyxl import Workbook\nfrom openpyxl.chart import Reference, ScatterChart, Series\nfrom openpyxl.chart.legend import Legend\nfrom openpyxl.chart.series import SeriesLabel\nfrom openpyxl.chart.data_source import StrRef\nfrom openpyxl.chart.text import RichText\nfrom openpyxl.chart.layout import Layout, ManualLayout\nfrom openpyxl.drawing.text import CharacterProperties, Font as DFont, Paragraph, ParagraphProperties\nfrom openpyxl.styles import Alignment, Border, Font, PatternFill, Side\nfrom openpyxl.worksheet.table import Table, TableStyleInfo\n\nSRC = os.path.join(os.environ.get(\"INPUT_DIR\", \"/files/input\"), \"api-runs.csv\")\nOUT = \"/tmp/credit-runs.xlsx\"\n\nFONT = \"Arial\"\nF_BODY = Font(name=FONT, size=10)\nF_BOLD = Font(name=FONT, size=10, bold=True)\nF_TITLE = Font(name=FONT, size=13, bold=True)\nF_NOTE = Font(name=FONT, size=9, italic=True, color=\"595959\")\nF_INPUT = Font(name=FONT, size=10, color=\"0000FF\", bold=True)\nHDR_FILL = PatternFill(\"solid\", fgColor=\"D9E1F2\")\nTOT_FILL = PatternFill(\"solid\", fgColor=\"F2F2F2\")\nTHIN = Side(style=\"thin\", color=\"A6A6A6\")\nTOP_BORDER = Border(top=THIN)\n\nFMT_INT = \"#,##0\"\nFMT_COST = \"$#,##0.0000\"\nFMT_SCORE = \"0.00\"\nFMT_LAT = \"0.0\"\nFMT_SEARCH = \"0\"\n\nTRIAL_LADDER = \"09-model-ladder\"\nTRIAL_WEB = \"10-web-research\"\n\n# ---------- read source ----------\nwith open(SRC, newline=\"\", encoding=\"utf-8\") as fh:\n    reader = csv.reader(fh)\n    header = next(reader)\n    rows = [r for r in reader if any(c.strip() for c in r)]\n\nCOL = {name: i for i, name in enumerate(header)}\nNUMERIC = {\"input_tokens\", \"output_tokens\", \"cache_write_tokens\", \"cache_read_tokens\",\n           \"searches\", \"latency_s\", \"cost_usd\", \"score\"}\nINTS = {\"rep\", \"input_tokens\", \"output_tokens\", \"cache_write_tokens\", \"cache_read_tokens\", \"searches\"}\n\n\ndef conv(name, val):\n    if val.strip() == \"\":\n        return None  # keep blanks blank (e.g. web-research scores), never 0\n    if name in NUMERIC or name == \"rep\":\n        f = float(val)\n        return int(f) if name in INTS else f\n    return val\n\n\ndata = [[conv(h, r[i]) for i, h in enumerate(header)] for r in rows]\nN = len(data)\nLAST = N + 1  # last data row on Runs\n\ndef letter(name):\n    from openpyxl.utils import get_column_letter\n    return get_column_letter(COL[name] + 1)\n\ndef rng(name):\n    c = letter(name)\n    return f\"Runs!${c}$2:${c}${LAST}\"\n\nR_TRIAL, R_CONFIG, R_TASK = rng(\"trial\"), rng(\"config\"), rng(\"task\")\nR_SEARCH, R_LAT, R_COST, R_SCORE = rng(\"searches\"), rng(\"latency_s\"), rng(\"cost_usd\"), rng(\"score\")\n\nwb = Workbook()\n\n# ---------- Sheet 1: Runs ----------\nws = wb.active\nws.title = \"Runs\"\nws.append(header)\nfor r in data:\n    ws.append(r)\n\nfmt_by_col = {\n    \"rep\": \"0\", \"input_tokens\": FMT_INT, \"output_tokens\": FMT_INT,\n    \"cache_write_tokens\": FMT_INT, \"cache_read_tokens\": FMT_INT,\n    \"searches\": FMT_SEARCH, \"latency_s\": FMT_LAT, \"cost_usd\": FMT_COST, \"score\": FMT_SCORE,\n}\nfor row in ws.iter_rows(min_row=1, max_row=LAST, max_col=len(header)):\n    for cell in row:\n        name = header[cell.column - 1]\n        cell.font = F_BOLD if cell.row == 1 else F_BODY\n        if cell.row > 1 and name in fmt_by_col:\n            cell.number_format = fmt_by_col[name]\n        if cell.row == 1:\n            cell.alignment = Alignment(horizontal=\"center\", vertical=\"center\", wrap_text=True)\n\nwidths = {\"trial\": 17, \"config\": 19, \"model\": 19, \"effort\": 9, \"task\": 14, \"rep\": 6,\n          \"input_tokens\": 13, \"output_tokens\": 13, \"cache_write_tokens\": 17,\n          \"cache_read_tokens\": 16, \"searches\": 10, \"latency_s\": 11, \"cost_usd\": 12, \"score\": 8}\nfor name, w in widths.items():\n    ws.column_dimensions[letter(name)].width = w\nws.row_dimensions[1].height = 30\n\ntbl = Table(displayName=\"RunsTable\", ref=f\"A1:{letter(header[-1])}{LAST}\")\ntbl.tableStyleInfo = TableStyleInfo(name=\"TableStyleMedium2\", showRowStripes=True)\nws.add_table(tbl)\nws.freeze_panes = \"A2\"\n\n\n# ---------- helpers for summary sheets ----------\ndef style_range(ws, cell_range, font=None, fill=None, fmt=None, align=None, border=None):\n    for row in ws[cell_range]:\n        for c in row:\n            if font: c.font = font\n            if fill: c.fill = fill\n            if fmt: c.number_format = fmt\n            if align: c.alignment = align\n            if border: c.border = border\n\n\ndef header_row(ws, row, labels):\n    for i, lab in enumerate(labels, start=1):\n        c = ws.cell(row=row, column=i, value=lab)\n        c.font = F_BOLD\n        c.fill = HDR_FILL\n        c.alignment = Alignment(horizontal=\"center\", vertical=\"center\", wrap_text=True)\n        c.border = Border(bottom=THIN)\n    ws.row_dimensions[row].height = 30\n\n\n# ---------- Sheet 2: By config ----------\nbc = wb.create_sheet(\"By config\")\nbc[\"A1\"] = \"Trial 09-model-ladder: summary by config\"\nbc[\"A1\"].font = F_TITLE\nbc[\"A2\"] = \"Trial filter\"\nbc[\"A2\"].font = F_BOLD\nbc[\"B2\"] = TRIAL_LADDER\nbc[\"B2\"].font = F_INPUT\nbc[\"C2\"] = \"\u2190 every figure below filters Runs on this trial name\"\nbc[\"C2\"].font = F_NOTE\n\nHDR_BC = 4\nheader_row(bc, HDR_BC, [\"Config\", \"Runs\", \"Total cost (USD)\", \"Mean cost (USD)\",\n                        \"Mean score\", \"Mean latency (s)\"])\n\nconfigs = sorted({r[COL[\"config\"]] for r in data if r[COL[\"trial\"]] == TRIAL_LADDER})\nfirst = HDR_BC + 1\nfor i, cfg in enumerate(configs):\n    r = first + i\n    crit = f\"{R_TRIAL},$B$2,{R_CONFIG},$A{r}\"\n    bc.cell(r, 1, cfg)\n    bc.cell(r, 2, f\"=COUNTIFS({crit})\")\n    bc.cell(r, 3, f\"=SUMIFS({R_COST},{crit})\")\n    bc.cell(r, 4, f'=IF($B{r}=0,\"\",AVERAGEIFS({R_COST},{crit}))')\n    bc.cell(r, 5, f'=IF($B{r}=0,\"\",AVERAGEIFS({R_SCORE},{crit}))')\n    bc.cell(r, 6, f'=IF($B{r}=0,\"\",AVERAGEIFS({R_LAT},{crit}))')\nlast_cfg_row = first + len(configs) - 1\n\n# totals row across the whole trial\ntr = last_cfg_row + 1\ntcrit = f\"{R_TRIAL},$B$2\"\nbc.cell(tr, 1, \"All configs (trial)\")\nbc.cell(tr, 2, f\"=SUM(B{first}:B{last_cfg_row})\")\nbc.cell(tr, 3, f\"=SUM(C{first}:C{last_cfg_row})\")\nbc.cell(tr, 4, f'=IF($B{tr}=0,\"\",AVERAGEIFS({R_COST},{tcrit}))')\nbc.cell(tr, 5, f'=IF($B{tr}=0,\"\",AVERAGEIFS({R_SCORE},{tcrit}))')\nbc.cell(tr, 6, f'=IF($B{tr}=0,\"\",AVERAGEIFS({R_LAT},{tcrit}))')\nstyle_range(bc, f\"A{tr}:F{tr}\", font=F_BOLD, fill=TOT_FILL, border=TOP_BORDER)\n\n# check: configs cover every trial row\nck = tr + 1\nbc.cell(ck, 1, \"Check: trial rows in Runs\")\nbc.cell(ck, 2, f\"=COUNTIF({R_TRIAL},$B$2)\")\nbc.cell(ck, 3, f'=IF(B{ck}=B{tr},\"OK: configs cover all trial rows\",\"MISMATCH\")')\nstyle_range(bc, f\"A{ck}:C{ck}\", font=F_NOTE)\n\nbc.cell(ck + 2, 1, \"Notes: mean cost/score/latency are simple averages over runs per config (AVERAGEIFS), \"\n                   \"not weighted by task. Task mix differs by config (e.g. review-real has 3-4 reps for some configs, \"\n                   \"1 for others), so compare with care.\").font = F_NOTE\nbc.cell(ck + 3, 1, \"Score is the per-run score column in Runs; all 09 rows have a score.\").font = F_NOTE\n\nfor c in range(first, tr + 1):\n    bc.cell(c, 2).number_format = FMT_INT\n    bc.cell(c, 3).number_format = FMT_COST\n    bc.cell(c, 4).number_format = FMT_COST\n    bc.cell(c, 5).number_format = FMT_SCORE\n    bc.cell(c, 6).number_format = FMT_LAT\nfor c in range(first, last_cfg_row + 1):\n    for col in range(1, 7):\n        bc.cell(c, col).font = F_BODY\n        if col > 1:\n            bc.cell(c, col).alignment = Alignment(horizontal=\"right\")\n\nbc.column_dimensions[\"A\"].width = 22\nfor col, w in zip(\"BCDEF\", [9, 17, 17, 12, 17]):\n    bc.column_dimensions[col].width = w\nbc.freeze_panes = f\"A{first}\"\n\n# scatter: mean score (y) vs mean cost (x), one series per config so each point is labelled in the legend\ndef axis_text(size=900, bold=False):\n    cp = CharacterProperties(sz=size, b=bold, latin=DFont(typeface=FONT))\n    return RichText(p=[Paragraph(pPr=ParagraphProperties(defRPr=cp), endParaRPr=cp)])\n\nchart = ScatterChart()\nchart.title = \"Mean score vs mean cost per config (trial 09)\"\nchart.style = 13\nchart.scatterStyle = \"marker\"\nchart.roundedCorners = False\nchart.height = 11\nchart.width = 19\nchart.x_axis.title = \"Mean cost per run (USD)\"\nchart.y_axis.title = \"Mean score\"\nchart.x_axis.number_format = \"$0.00\"\nchart.y_axis.number_format = \"0.00\"\nchart.x_axis.delete = False\nchart.y_axis.delete = False\nchart.x_axis.majorGridlines = None\nchart.y_axis.scaling.min = 0.75\nchart.y_axis.scaling.max = 1.05\nchart.y_axis.majorUnit = 0.05\nchart.x_axis.scaling.min = 0\nchart.x_axis.txPr = axis_text()\nchart.y_axis.txPr = axis_text()\nchart.x_axis.title.overlay = False\nchart.y_axis.title.overlay = False\nchart.title.overlay = False\n\nsymbols = [\"circle\", \"diamond\", \"triangle\", \"square\", \"x\", \"star\", \"plus\", \"dash\"]\nfor i, cfg in enumerate(configs):\n    r = first + i\n    xref = Reference(bc, min_col=4, min_row=r, max_row=r)\n    yref = Reference(bc, min_col=5, min_row=r, max_row=r)\n    s = Series(yref, xref)\n    s.tx = SeriesLabel(strRef=StrRef(f\"'By config'!$A${r}\"))\n    s.marker.symbol = symbols[i % len(symbols)]\n    s.marker.size = 9\n    s.graphicalProperties.line.noFill = True\n    chart.series.append(s)\n\nchart.legend = Legend()\nchart.legend.position = \"r\"\nchart.legend.overlay = False\nchart.legend.txPr = axis_text(900)\nbc.add_chart(chart, f\"H{HDR_BC}\")\n\n\n# ---------- Sheet 3: Web ----------\nwbw = wb.create_sheet(\"Web\")\nwbw[\"A1\"] = \"Trial 10-web-research: cost, searches and latency by config and task\"\nwbw[\"A1\"].font = F_TITLE\nwbw[\"A2\"] = \"Trial filter\"\nwbw[\"A2\"].font = F_BOLD\nwbw[\"B2\"] = TRIAL_WEB\nwbw[\"B2\"].font = F_INPUT\nwbw[\"C2\"] = \"\u2190 every figure below filters Runs on this trial name\"\nwbw[\"C2\"].font = F_NOTE\n\nHDR_W = 4\nheader_row(wbw, HDR_W, [\"Config\", \"Task\", \"Runs\", \"Total cost (USD)\", \"Total searches\",\n                        \"Mean latency (s)\"])\n\nweb_pairs = sorted({(r[COL[\"config\"]], r[COL[\"task\"]]) for r in data if r[COL[\"trial\"]] == TRIAL_WEB},\n                   key=lambda p: (p[1], p[0]))\nwf = HDR_W + 1\nfor i, (cfg, task) in enumerate(web_pairs):\n    r = wf + i\n    crit = f\"{R_TRIAL},$B$2,{R_CONFIG},$A{r},{R_TASK},$B{r}\"\n    wbw.cell(r, 1, cfg)\n    wbw.cell(r, 2, task)\n    wbw.cell(r, 3, f\"=COUNTIFS({crit})\")\n    wbw.cell(r, 4, f\"=SUMIFS({R_COST},{crit})\")\n    wbw.cell(r, 5, f\"=SUMIFS({R_SEARCH},{crit})\")\n    wbw.cell(r, 6, f'=IF($C{r}=0,\"\",AVERAGEIFS({R_LAT},{crit}))')\nwl = wf + len(web_pairs) - 1\n\nwt = wl + 1\nwtc = f\"{R_TRIAL},$B$2\"\nwbw.cell(wt, 1, \"All configs and tasks (trial)\")\nwbw.cell(wt, 3, f\"=SUM(C{wf}:C{wl})\")\nwbw.cell(wt, 4, f\"=SUM(D{wf}:D{wl})\")\nwbw.cell(wt, 5, f\"=SUM(E{wf}:E{wl})\")\nwbw.cell(wt, 6, f'=IF($C{wt}=0,\"\",AVERAGEIFS({R_LAT},{wtc}))')\nstyle_range(wbw, f\"A{wt}:F{wt}\", font=F_BOLD, fill=TOT_FILL, border=TOP_BORDER)\n\nwck = wt + 1\nwbw.cell(wck, 1, \"Check: trial rows in Runs\")\nwbw.cell(wck, 3, f\"=COUNTIF({R_TRIAL},$B$2)\")\nwbw.cell(wck, 4, f'=IF(C{wck}=C{wt},\"OK: rows covered\",\"MISMATCH\")')\nstyle_range(wbw, f\"A{wck}:D{wck}\", font=F_NOTE)\n\nwbw.cell(wck + 2, 1, \"Notes: searches are the per-run web search count from Runs. The score column is blank for \"\n                     \"every web-research row in the source CSV, so no score is summarised here.\").font = F_NOTE\nwbw.cell(wck + 3, 1, \"The 'haiku-high-nocache' and 'opus-medium-direct' configs appear only in this trial.\").font = F_NOTE\n\nfor c in range(wf, wt + 1):\n    wbw.cell(c, 3).number_format = FMT_INT\n    wbw.cell(c, 4).number_format = FMT_COST\n    wbw.cell(c, 5).number_format = FMT_SEARCH\n    wbw.cell(c, 6).number_format = FMT_LAT\nfor c in range(wf, wl + 1):\n    for col in range(1, 7):\n        wbw.cell(c, col).font = F_BODY\n        if col > 2:\n            wbw.cell(c, col).alignment = Alignment(horizontal=\"right\")\n\nfor col, w in zip(\"ABCDEF\", [20, 14, 9, 17, 16, 18]):\n    wbw.column_dimensions[col].width = w\nwbw.freeze_panes = f\"A{wf}\"\n\nwb.save(OUT)\nprint(\"saved\", OUT, \"rows:\", N, \"configs:\", configs, \"web pairs:\", len(web_pairs))\n"
+     },
+     "name": "text_editor_code_execution",
+     "type": "server_tool_use"
+    },
+    {
+     "content": {
+      "is_file_update": false,
+      "type": "text_editor_code_execution_create_result"
+     },
+     "tool_use_id": "srvtoolu_01UeMrNCgF9zS62jgCJFH8hJ",
+     "type": "text_editor_code_execution_tool_result"
+    },
+    {
+     "id": "srvtoolu_01SkonERhUWA9saC75ZmNmuw",
+     "caller": null,
+     "input": {
+      "command": "cd /tmp && python3 build_credit_runs.py && python3 /skills/xlsx/scripts/recalc.py /tmp/credit-runs.xlsx 90"
+     },
+     "name": "bash_code_execution",
+     "type": "server_tool_use"
+    },
+    {
+     "content": {
+      "content": [],
+      "return_code": 0,
+      "stderr": "",
+      "stdout": "saved /tmp/credit-runs.xlsx rows: 156 configs: ['fable-high', 'haiku-high', 'haiku-low', 'opus-high', 'opus-low', 'opus-medium', 'sonnet-high', 'sonnet-low'] web pairs: 8\n{\n  \"status\": \"success\",\n  \"total_errors\": 0,\n  \"error_summary\": {},\n  \"total_formulas\": 85\n}\n",
+      "type": "bash_code_execution_result"
+     },
+     "tool_use_id": "srvtoolu_01SkonERhUWA9saC75ZmNmuw",
+     "type": "bash_code_execution_tool_result"
+    },
+    {
+     "signature": "CAQS8AcKEAgUGAI4AUIIdGhpbmtpbmcSDDRYLOx32NATMBX/tRoMhOfj3VKzq8Cb2i9MIjBNMn1IzRvZnrnC9CJt2AeQIZuObrtuC/PE30HbjuSTO68atzqO2uCM8MlxkZwrip8qjQfOSOdW6r5UNN3gxo4aAdDFkgp3ymMmHiU+ThK6U/U2GssQ/PBgIOi0cfo76vl1Loob5pn6j+MvnTdJBTaiVkKoOduSnkhXhoM5q2OrV6dZBtMEJphVvYm/oTrlM1vDaXeTL+MCB/4xnO2mA0C3lxmW8o6dP2EkaCFV6csx7IXmQXhL7VPkSEkxjlmnlr9Sc+gHqg2X+SSxpIjDHhZBIrhZoZJIEZ0rzbCe/9B+1j5Apf/Bj9SqIoI6vmLETxE/kfmI44zCyH+pu/reGQDp7OJMp1Z1Ya0FfhZwb0OcYNwm0Vf8W46wOOqGtkLg54tsqnSr7M7j7F5Af5uR8djdGJe2Y6Xxkm0fcvfAXsCoYqZhj1L0chvbtO5sRLGuPkXjELqe7wNLzKPVBVuo3p9fH4YxVDr0ITg02MpwUzl+Y9Myn0VzqCA16FK2yrruqHpkCrW0m1EablPUzfxPsPLjcRkLuOJGQRK4ZBGzR0t+m/CT7JGqWaP3CqnBBhrHXjC7LDsDbSPufIuIm4hdPp2BoLe2uQp2+GSvC0p9sfjpoUlrCBH/HCrcLKeA7UvSimvJTBxoc5oTgplR1Tm7A2YhGYFwwDIXKW5RLDrNY7Ka+fQe3w2LucD1bWCAnws6xdyaj9m6fRUwxYLEr6V04VNM3Kn6nkW4/JnED2g9JvnvzgHmBcFsrwbGEZ1Ik+bsovQJtk9bu1RInNXNYJcrnOIbABP3Wp7m7LUGzr+gRgeglmiRq/P8iplPPMkWQXlAHc89oT8QqN2pF7xMQUCUSezbZi7K0nH7+hrhXmynXqE8sR9V6uDJwmhPdLuKIx1BcsRwl81YOFzlPpcse9lmf5b84UypPKYaUcLBUMJMir0KUrORNYpcus1Ob2XVtI1oniUcxKqnLcySQxocmj18nqxxnS8RF/CRtPfYZo9coPbLs8rMp/eljOuHmoYiiE3OaGjrz/cmiLd+eACrzGOkHpGqqUX5sSinV/BnKpoV64pJtGhtKKT3FY659XeJ/fM1vnK+fVJj1NGIyhbrLzQ4oMjSRvFo3+OQpBCTTzBbg9GAuQDz7NzyUGOMlSswqNWPQZClcm2soNM9kC5OJM7nCokTdoHtLpaZsp0B81+MOGsf56SoeruH8pt+SqXrOuDwajwJkMglBMjTW0QuC4gpqojGH+PK3Y6OFxUPEruq5kpa9AwElOIkXgu85l6xL8zBztoYAQ==",
+     "thinking": "",
+     "type": "thinking"
+    },
+    {
+     "citations": null,
+     "text": "Recalc is clean. Next I'll check the cached values against an independent pandas calculation, and confirm the chart and table survived the recalc step.",
+     "type": "text"
+    },
+    {
+     "id": "srvtoolu_01AYTvbEKij6Sx1VtAHmtVPQ",
+     "caller": null,
+     "input": {
+      "command": "cd /tmp && python3 -c \"\nimport pandas as pd, openpyxl, zipfile\nfrom openpyxl import load_workbook\nwb=load_workbook('credit-runs.xlsx',data_only=True)\nprint('sheets:', wb.sheetnames)\nws=wb['Runs']; print('Runs dims', ws.dimensions, 'freeze', ws.freeze_panes, 'tables', list(ws.tables.keys()), ws.tables['RunsTable'].ref)\nprint('cost fmt', ws['M2'].number_format, ws['M2'].value, '| score blank row 150:', repr(ws['N150'].value))\nbc=wb['By config']\nfor row in bc.iter_rows(min_row=4,max_row=15,values_only=True): print(row[:6])\nwbw=wb['Web']\nfor row in wbw.iter_rows(min_row=4,max_row=17,values_only=True): print(row[:6])\n# independent check\nd=pd.read_csv('$INPUT_DIR/api-runs.csv')\nx=d[d.trial=='09-model-ladder'].groupby('config').agg(runs=('cost_usd','size'),tc=('cost_usd','sum'),mc=('cost_usd','mean'),ms=('score','mean'),ml=('latency_s','mean'))\nprint(x.round(6))\nw=d[d.trial=='10-web-research'].groupby(['config','task']).agg(runs=('cost_usd','size'),tc=('cost_usd','sum'),s=('searches','sum'),ml=('latency_s','mean'))\nprint(w.round(6))\nz=zipfile.ZipFile('credit-runs.xlsx'); print([n for n in z.namelist() if 'chart' in n or 'table' in n])\n\""
+     },
+     "name": "bash_code_execution",
+     "type": "server_tool_use"
+    },
+    {
+     "content": {
+      "content": [],
+      "return_code": 0,
+      "stderr": "",
+      "stdout": "sheets: ['Runs', 'By config', 'Web']\nRuns dims A1:N157 freeze A2 tables ['RunsTable'] A1:N157\ncost fmt $#,##0.0000 0.114552 | score blank row 150: None\n('Config', 'Runs', 'Total cost (USD)', 'Mean cost (USD)', 'Mean score', 'Mean latency (s)')\n('fable-high', 15, 3.684984, 0.2456656, 0.973333333333333, 56.7766666666667)\n('haiku-high', 28, 0.092471, 0.00330253571428571, 0.961224489795918, 25.5235714285714)\n('haiku-low', 28, 0.052145, 0.00186232142857143, 0.944897959183673, 14.4175)\n('opus-high', 15, 1.229512, 0.0819674666666667, 1, 33.6046666666667)\n('opus-low', 15, 0.486952, 0.0324634666666667, 0.896190476190476, 10.4213333333333)\n('opus-medium', 15, 1.029772, 0.0686514666666667, 0.986666666666667, 27.454)\n('sonnet-high', 15, 0.657606, 0.0438404, 0.973333333333333, 28.568)\n('sonnet-low', 17, 0.303156, 0.0178327058823529, 0.802521008403361, 9.87)\n('All configs (trial)', 148, 7.536598, 0.0509229594594595, 0.942277992277992, 24.584527027027)\n('Check: trial rows in Runs', 148, 'OK: configs cover all trial rows', None, None, None)\n(None, None, None, None, None, None)\n('Config', 'Task', 'Runs', 'Total cost (USD)', 'Total searches', 'Mean latency (s)')\n('haiku-low', 'facts', 1, 0.04554, 4, 6.6)\n('opus-medium', 'facts', 1, 0.16422, 4, 19.9)\n('sonnet-high', 'facts', 1, 0.0904, 4, 16.9)\n('haiku-high', 'survey', 1, 0.07322, 5, 116.1)\n('haiku-high-nocache', 'survey', 1, 0.12255, 8, 107.1)\n('opus-medium', 'survey', 1, 0.74646, 10, 151.6)\n('opus-medium-direct', 'survey', 1, 0.84457, 10, 74.1)\n('sonnet-high', 'survey', 1, 0.31521, 10, 95.4)\n('All configs and tasks (trial)', None, 8, 2.40217, 55, 73.4625)\n('Check: trial rows in Runs', None, 8, 'OK: rows covered', None, None)\n(None, None, None, None, None, None)\n('Notes: searches are the per-run web search count from Runs. The score column is blank for every web-research row in the source CSV, so no score is summarised here.', None, None, None, None, None)\n(\"The 'haiku-high-nocache' and 'opus-medium-direct' configs appear only in this trial.\", None, None, None, None, None)\n             runs        tc        mc        ms         ml\nconfig                                                    \nfable-high     15  3.684984  0.245666  0.973333  56.776667\nhaiku-high     28  0.092471  0.003303  0.961224  25.523571\nhaiku-low      28  0.052145  0.001862  0.944898  14.417500\nopus-high      15  1.229512  0.081967  1.000000  33.604667\nopus-low       15  0.486952  0.032463  0.896190  10.421333\nopus-medium    15  1.029772  0.068651  0.986667  27.454000\nsonnet-high    15  0.657606  0.043840  0.973333  28.568000\nsonnet-low     17  0.303156  0.017833  0.802521   9.870000\n                           runs       tc   s     ml\nconfig             task                            \nhaiku-high         survey     1  0.07322   5  116.1\nhaiku-high-nocache survey     1  0.12255   8  107.1\nhaiku-low          facts      1  0.04554   4    6.6\nopus-medium        facts      1  0.16422   4   19.9\n                   survey     1  0.74646  10  151.6\nopus-medium-direct survey     1  0.84457  10   74.1\nsonnet-high        facts      1  0.09040   4   16.9\n                   survey     1  0.31521  10   95.4\n['xl/tables/table1.xml', 'xl/charts/chart1.xml']\n",
+      "type": "bash_code_execution_result"
+     },
+     "tool_use_id": "srvtoolu_01AYTvbEKij6Sx1VtAHmtVPQ",
+     "type": "bash_code_execution_tool_result"
+    },
+    {
+     "signature": "CAQSuAgKEAgUGAI4AUIIdGhpbmtpbmcSDOoGZNpRKzaaHPLcOBoMJN2h2FjPzk1weqa8IjCaIGsdHPaezg+Gg0u+pamu+uzHaKgvgcN+uySx2cOTP8WTAHxdqp6mvK748kGk6XAq1Qf8qH27CPg6xadrl5/wCjWw3jlh4opPUTpdmENaHBEIWZt6c/75n4tbn6WfVyTa0+QROYLtdo5vkicmeKe+/jlvQuFqCLdM1VU5ZPjxyYUiJw+shFpUzcWkIL5p5Yr4n6h8uLU5zSMG86DnsZR9eTdnWTUog9q8YepcyCr/51TYAd2csFbO9pZK4f8yn0F/FznNsixFEMhj4/D6TNZKyWQmJSQ5u9qExc/FBk1bAzbXSAtkm4tCDHawAUeOY1l4lQPRs475ynTBTsSuSP3vx3BLtCIjBQxqOfLWVhZOTYebp8JWuQn4+YbAi1M7m7GQlzgx0/lMMp4g5VDhOeG+CWGzeTX7z6EcBpDTNxvtILT+J1EKx+N0oLIDLPi2Jz0954q2cIpyv6fxInHjXiQplntpSE7wnSX+37zPYfElarBry8qaTdPjlLrAXzdYkDCXAwHCvCDIpotMc4WZqrKj0OconLZ8CTDOq2MiRGALCeCO5y1erszrofaZMeLnvrhwqEXOC3NY2oFEaMUJvf/+fkzRD/SIV5LvzbtEMnDWxlJM2vnKBx/QFnjdd9tSuw1McAagILGcyilgcimT1HHfKZvlIRA3bU9qdoZelXjaLBBFWpVcybphu5EmKPGM5Itc3D5ph94S/Quz3tlyJcm4t4OX7TX8P6MCYdrSfI2ycnfrrJhtMY4PRau1OoL+vpQ0qQXzb/wDHXBdlX3fKlx9J4Y+jV0ayqU+K4d0NvO69Tpn+6L4OF2yWmELcr8FsYVZNWGRBCzwNvHhCxHOnwVWNajI1iuDXQ8ZmLnHhWy4ucozos1mZCmu7ETsA9D1EFTCW45TYbZ1tOudf7trZI7+DEC6Ul+napS7IoYM3I44zuzuiYpsPzQPeORDs+qpKy0B9ZRKWUKqIPeEIf/uwqN8sMWFozUK2gEJ+xFdz6wLZRDvtzY+MKj5jQh/TdT7t3EJFuh0W/WDyYclKuSQRPpDFEwJC4d1O5Qk3BsFNdQVVkzp7tg28yRjwg4Oeko6z/qgjPINFRI8hlIIcZM5vfZed/vCBonSkvvo0RZx7WmlqdCLAYmbTtlYIvGqw7lVVskMA10zdhWGYgBEqCmeNmkUfZ3fzNbMzuLQgSc+mVNbwoLhSSgEf13RAHT4AoyzyUPm+8xKzPrFB08gQeMgVd4u4+fOPfun5Ejkqjktz4whL+pOp1i11nnnGaWmlxoyqBQ5dDRDtYGsAuaE55BQrMa+qqs0gXyQomgbqOk0tFPL4xPwCIerFY3lS31V2b1PSnJTh5YGar+FiKkGdUhCI2O+IM11USlyeQ0YAQ==",
+     "thinking": "",
+     "type": "thinking"
+    },
+    {
+     "citations": null,
+     "text": "All values match the independent pandas figures. Now I'll render the sheets to check the chart and layout visually.",
+     "type": "text"
+    },
+    {
+     "id": "srvtoolu_01KLJbDoCY93cVC1yZuyh89B",
+     "caller": null,
+     "input": {
+      "command": "cd /tmp && rm -rf render && mkdir render && cp credit-runs.xlsx render/ && cd render && timeout 120 soffice --headless --convert-to pdf credit-runs.xlsx >/dev/null 2>&1; ls; pdftoppm -r 70 -png credit-runs.pdf page >/dev/null 2>&1; ls; python3 -c \"\nimport pypdf,sys\nr=pypdf.PdfReader('credit-runs.pdf'); print('pages',len(r.pages))\nfor i,p in enumerate(r.pages):\n    t=p.extract_text()[:80].replace('\\n',' | ')\n    print(i+1,t)\n\" 2>/dev/null | head -40"
+     },
+     "name": "bash_code_execution",
+     "type": "server_tool_use"
+    },
+    {
+     "content": {
+      "content": [],
+      "return_code": 0,
+      "stderr": "",
+      "stdout": "credit-runs.xlsx\ncredit-runs.xlsx\n",
+      "type": "bash_code_execution_result"
+     },
+     "tool_use_id": "srvtoolu_01KLJbDoCY93cVC1yZuyh89B",
+     "type": "bash_code_execution_tool_result"
+    },
+    {
+     "id": "srvtoolu_01H847Hzjfne1tSgUUgYpm7Y",
+     "caller": null,
+     "input": {
+      "command": "cd /tmp/render && (timeout 180 soffice --headless --norestore --convert-to pdf --outdir /tmp/render /tmp/render/credit-runs.xlsx; echo rc=$?) 2>&1 | tail -5; ls -la /tmp/render; which pdftoppm"
+     },
+     "name": "bash_code_execution",
+     "type": "server_tool_use"
+    },
+    {
+     "content": {
+      "content": [],
+      "return_code": 0,
+      "stderr": "",
+      "stdout": "/usr/lib/libreoffice/program/soffice.bin X11 error: Can't open display: \n   Set DISPLAY environment variable, use -display option\n   or check permissions of your X-Server\n   (See \"man X\" resp. \"man xhost\" for details)\nrc=0\ntotal 32\ndrwxr-xr-x 2 root root  4096 Dec  5 17:04 .\ndrwxrwxrwt 7 root root  4096 Dec  5 17:04 ..\n-rw-r--r-- 1 root root 22488 Dec  5 17:04 credit-runs.xlsx\n/usr/bin/pdftoppm\n",
+      "type": "bash_code_execution_result"
+     },
+     "tool_use_id": "srvtoolu_01H847Hzjfne1tSgUUgYpm7Y",
+     "type": "bash_code_execution_tool_result"
+    },
+    {
+     "signature": "CAQSnwcKEAgUGAI4AUIIdGhpbmtpbmcSDDVxGpxbaAFYJx0VoxoMiPdCE+ypn94wxgNAIjArKBX8AhMWha2mLyUNGEKP7GED/mcfjzK/DtmIPoFPAFAE8ZvFdt0EesT61B4847AqvAYDwCHwGgwQyg6sASxBerQUWJPath4+I6k007V4UicLnioDSA8MWuh/BCQxMBSJFfQTvAOLOOMSMIu8z3mgh2GWF9zqCglBB42O+87nkDSjwgwTD2HH525TYWsvB9NSAfH9CZqbSm2+Hsd4f5nJO69QHLooG0Bpn6Xm4UDND0zkd6N5EqZsDTERmFilk0aRPYKqDR6TakhNjUzxS98dE5OXnzkxefB6EuV46njrBi1vYGVnlJUCFzWmXX429ED+N++of+bUTNfdSOH+NMwhyB3CBx6PUrdYJioHegYFwvILU8iYw+3ULez7u2DPdJecgZKXDsElit+YP4yT/O1IfUd/P+UIUcPghpM4dZmNv5E88YG8khFWAiPgR9TEAizE9sb9OIGSjgNLAMchXYyYc/znD3BOOHt4gKsHf8zZxyBNjQBISvIxMO7VQ5wpmstfcD4HQy8OLU8f14n5lKBqtEkrlRfDj1wSQIL7jxMgXWIpF4M9/TJQ76ArhwTErUpX37SlYfFh+otnD3CQfufB2XgeruhgCkOIs+1ATEKnFHR8cz2fIWxM1Ye/nEpZIMIhc5xl9k1M1kX8lHhY5DH5PoZS4NTjxRniWZ6ZhwPek6tHsG1MV0rWMdWySV9svqVWm2ftpk6fUIQobMN6EjQrKufLz15g5wZeEicVEuBjAmO2b9OfH4DtSQbPmyb9WrJuwQjH3K3GK7QrJKqS7QkkkkUnTe8yuKWrHdqfsqTMbZMGrbj9v5mJsjRTUG2uE4cdToQlRRmzwydMy0bzxPigwm8HR1jaeWbXBJmwDG0Slpsnq/3JDJxrpMhnYJmIwhgSYdXPVcpXwtzMmnWsjvQOgpFzLykYF1S15Pm8uNpAV4+G0UyDHaJmIkoXYBUtID8QnzTYeT52fw57+cCNps43w353oiHuD17eu+Ohjawh9sAJm/VGqG5qVDKHGpg0JZBKg9kK/Q9pIzp3tRQpbfXvF3cJBvEMbjZHh1LuosXSC2CuqzFnfpZL/4DOCDYnlSi9bifA80HO+RVTsH4Erd67DRCYn7I5u+8fMUjp1rPlJy9M8mki+jijVsgbmNgsSA1I8hMldMd9Q4z7wiYJlQ4YAQ==",
+     "thinking": "",
+     "type": "thinking"
+    },
+    {
+     "id": "srvtoolu_01FEygZA8yM9W4ss8nYykTUA",
+     "caller": null,
+     "input": {
+      "command": "ls /skills/xlsx/scripts/office; grep -n \"def \\|env\\|SAL_\\|headless\" /skills/xlsx/scripts/office/soffice.py | head -40"
+     },
+     "name": "bash_code_execution",
+     "type": "server_tool_use"
+    },
+    {
+     "content": {
+      "content": [],
+      "return_code": 0,
+      "stderr": "",
+      "stdout": "__pycache__\nhelpers\nschemas\nsoffice.py\nsymbol_fonts.py\nvalidate.py\nvalidators\n2:Helper for running LibreOffice (soffice) in environments where AF_UNIX\n9:    result = run_soffice([\"--headless\", \"--convert-to\", \"pdf\", \"input.docx\"])\n11:Call soffice through run_soffice, not through subprocess with get_soffice_env():\n12:the env dict carries the shim but names no user profile, and a non-root sandbox\n14:not be completed\" and converts nothing. get_soffice_env() stays public for the\n15:callers that build their own argv (they must pass -env:UserInstallation too).\n32:def get_soffice_env() -> dict:\n33:    env = os.environ.copy()\n34:    env[\"SAL_USE_VCLPLUGIN\"] = \"svp\"\n38:        env[\"LD_PRELOAD\"] = str(shim)\n40:    return env\n43:def run_soffice(args: Iterable[str], **kwargs) -> subprocess.CompletedProcess:\n46:        if not any(str(a).startswith(\"-env:UserInstallation\") for a in args):\n50:            args = [f\"-env:UserInstallation={Path(profile).as_uri()}\"] + args\n56:        return subprocess.run([\"soffice\"] + args, env=get_soffice_env(), **kwargs)\n71:def _draws_the_document(args: list) -> bool:\n78:def _cut_outside_links(rels: bytes) -> bytes | None:\n102:def _without_outside_links(arg: str, folder: Path) -> str:\n137:def _needs_shim() -> bool:\n146:def _ensure_shim() -> Path:\n",
+      "type": "bash_code_execution_result"
+     },
+     "tool_use_id": "srvtoolu_01FEygZA8yM9W4ss8nYykTUA",
+     "type": "bash_code_execution_tool_result"
+    },
+    {
+     "id": "srvtoolu_011h2QwHLh47YV235kkdggbx",
+     "caller": null,
+     "input": {
+      "command": "cd /tmp/render && rm -f *.pdf && PYTHONPATH=/skills/xlsx/scripts/office python3 -c \"\nfrom soffice import run_soffice\nr=run_soffice(['--headless','--convert-to','pdf','--outdir','/tmp/render','/tmp/render/credit-runs.xlsx'], capture_output=True, text=True, timeout=180)\nprint(r.returncode, r.stdout[-300:], r.stderr[-300:])\n\" ; ls /tmp/render; pdftoppm -r 80 -png credit-runs.pdf page; ls"
+     },
+     "name": "bash_code_execution",
+     "type": "server_tool_use"
+    },
+    {
+     "content": {
+      "content": [],
+      "return_code": 0,
+      "stderr": "",
+      "stdout": "0 convert /tmp/render/credit-runs.xlsx -> /tmp/render/credit-runs.pdf using filter : calc_pdf_Export\n Warning: failed to launch javaldx - java may not function correctly\n\ncredit-runs.pdf\ncredit-runs.xlsx\ncredit-runs.pdf\ncredit-runs.xlsx\npage-01.png\npage-02.png\npage-03.png\npage-04.png\npage-05.png\npage-06.png\npage-07.png\npage-08.png\npage-09.png\npage-10.png\npage-11.png\npage-12.png\npage-13.png\npage-14.png\npage-15.png\npage-16.png\npage-17.png\n",
+      "type": "bash_code_execution_result"
+     },
+     "tool_use_id": "srvtoolu_011h2QwHLh47YV235kkdggbx",
+     "type": "bash_code_execution_tool_result"
+    },
+    {
+     "signature": "CAQSygYKEAgUGAI4AUIIdGhpbmtpbmcSDJLqZhDyIIn4o2rLYhoMBojdzpgX7tiUWOMNIjAvhdP43xIP60m4zYYVVIqcHcH13c65+uf7VeyA+TUGLSuEqswchLmBvbmczUzTphQq5wXU7GCD5JbqVQqXFs0CJzTJCR7k80KKz4woyQ7QuQByvze1s6gklbTBImX6jGaJ3YNSFfALuwSvjEBhx9YUXhj94FmUj1kYhOFTwJCZ+NIhn5KA2RvHgnadu0JUWzRjBEqhbk8bmmC3qJqu0yaArysVaz9YOcieOQRCq7HBjt7lUaKaOJoaqyCTTDg8shQKDdNOKSAXxZLEGTvRf7IayWOZ3ldTQvSBWhU3T7wOJnHjkCFLHkoX7GTbuhqwaCGPa81hfvh9uRMZUqM12ozb1LiTtH4ZVL1H5AxkN5jnaBHACtVmdZ7dV85NIdJkqZMTu7B4B0HjEDZuqFkcpmGGFNxrDXQKSrpzBhS8D+lsZeIS/B0nvuQY28c/UB3nFspbIOw78lt/384RqtQAQt3H7i+vyMywCzXfPZusoBIg2v7Ihv/aNxP2eErYBW9VtrgrudcjaOBvdxRi0i49uMWM1cV2D0nNpEeGui/moVrfkckKYH7bmezeXn/JNh/FRQO5HWYalAUHFuoMumssnJ1rdjJcRbThIivSGQXaW+GZknBpAkhFMn25LExtHlKvSZq3rN8UlwoX0JDwheamBhZDcooEZVPSthCWslU/z5YHV71jGrzMqf2nrcxNX0dM/PBTo5fLOB6qcmR8Gx8LL7iPr/Kef3+kp/AQTOZ8mJjtE6VcyLdt3qc+1S0RXPoLnf/gd5Z+kiHmfcpOzXgSfIsFeuf97e0Ni3WwVAtQuU43XlZwDAXrTZFLRY3bW8uWw3dRTI1oDme7geyd5gAA7L6ZJLjcbPWSMSku8/JMsDlCjLcayEpvo7JR6BPI4p3j2oYUnsS5jd0hfr8d2MiH2/sp+/iLNSTbgxmqti9p2yT/Qhk3fMpr68jTQbqTjXl6Ief3poHCTEr9P7ewdwCVm7hgKcvzJFJclGbLacRRkc2b9rqQpzOTxpcds0fsB4v+m+aDSKNsJEhyddkoA254wbtKsUpoThbsyQa2dhgB",
+     "thinking": "",
+     "type": "thinking"
+    },
+    {
+     "id": "srvtoolu_014UbNfK2zkkyrMCk6J5zGHz",
+     "caller": null,
+     "input": {
+      "command": "cd /tmp/render && for i in $(seq 1 17); do echo \"--- $i: $(pdftotext -f $i -l $i credit-runs.pdf - | head -3 | tr '\\n' ' | ')\"; done"
+     },
+     "name": "bash_code_execution",
+     "type": "server_tool_use"
+    },
+    {
+     "content": {
+      "content": [],
+      "return_code": 0,
+      "stderr": "",
+      "stdout": "--- 1: trial  config \n--- 2: 09-model-ladder 09-model-ladder 09-model-ladder \n--- 3: 09-model-ladder 09-model-ladder 09-model-ladder \n--- 4: 09-model-ladder 09-model-ladder 09-model-ladder \n--- 5: input_tokens output_tokens  cache_write_token cache_read_toke \n--- 6: 2,804 2,299 2,299 \n--- 7: 4,632 1,820 430 \n--- 8: 1,820 430 605 \n--- 9: cost_usd  score \n--- 10: $0.0015 $0.0008 $0.0008 \n--- 11: $0.0956 $0.0226 $0.0288 \n--- 12: $0.0126 $0.0071 $0.0237 \n--- 13: Trial 09-model-ladder: summary by config Trial filter Config \n--- 14: Mean latency (s)  Mean score vs mean cost per config (tria \n--- 15: st per config (trial 09)  SD) \n--- 16: Trial 10-web-research: cost, searches and latency by config and task Trial filter Config \n--- 17: g and task  Mean latency (s) \n",
+      "type": "bash_code_execution_result"
+     },
+     "tool_use_id": "srvtoolu_014UbNfK2zkkyrMCk6J5zGHz",
+     "type": "bash_code_execution_tool_result"
+    },
+    {
+     "id": "srvtoolu_01Rzt41TnyovwU2XikBjW6mB",
+     "caller": null,
+     "input": {
+      "command": "cd /tmp/render && pdftoppm -r 110 -f 13 -l 14 -png credit-runs.pdf big && python3 -c \"\nfrom PIL import Image\na=Image.open('big-13.png'); b=Image.open('big-14.png')\nw=a.width+b.width; h=max(a.height,b.height)\nc=Image.new('RGB',(w,h),'white'); c.paste(a,(0,0)); c.paste(b,(a.width,0)); c=c.crop((0,0,w,int(h*0.6))); c.save('bc.png'); print(c.size)\n\"; base64 -w0 bc.png | head -c 100; echo"
+     },
+     "name": "bash_code_execution",
+     "type": "server_tool_use"
+    },
+    {
+     "content": {
+      "content": [],
+      "return_code": 0,
+      "stderr": "",
+      "stdout": "(1820, 772)\niVBORw0KGgoAAAANSUhEUgAABxwAAAMECAIAAAAKOccrAAEAAElEQVR4nOzddVwU2/sH8GfpBkE6BFFRQUWwULERuxU7rp3Xzmtd\n",
+      "type": "bash_code_execution_result"
+     },
+     "tool_use_id": "srvtoolu_01Rzt41TnyovwU2XikBjW6mB",
+     "type": "bash_code_execution_tool_result"
+    },
+    {
+     "signature": "CAQS4AgKEAgUGAI4AUIIdGhpbmtpbmcSDKKa892kRcuIY/UnFhoMOroZpfSitlntVl5GIjCI/1OeCr6HxO9+uRzKqBMKSpqrjExr41rdE0GiOeWkk/t/oOAfyg9Rf/2KDUwFdLQq/QdC0y+JxzngyLRwINcektyy4SxUAahIUd5UdpDo877MNHqGTSE7soq5kbKAkrDijZ1BFPL9HTrkmdcXQVdalSHhGbwbo+Vj7duiMvvckNk6jGAs6Uo+04dtcXZ4vjSh2cd1nYhMdOciBBsR5xmHQcKfbW+atmUSmwQbplryNQtg22+8EF2gsbGRnqm2X2UIw1ojlMeZwUjtHURRDEJgcBI18+1Pf7jeBM2rBJ/Dxm8wUPetnBn0ypUUPyzWcDXEHgp1edWGo8wqsnVLIZtuik/T3wu9DTvyD6ErR6ExiPXv1ODpTrMG2k63GBpXjxyS/zNXM6NZMasl8rSgVIPrc2UYX6fMw6sP04DSYgKKLK0at4/Hfer6QX6i/mD5JjPtqCnTJVzi4Rab9UW5uDodiBo3QiwTafLc1Nb7qQCNJaW6o0pYuamH9WSbJZ/uMxK5vMgVFoo4BHMhztZOVb3WzFbhOLeohk6TVEbUwpXxhYBvkLukwZ9YCX0Ken1O+GrJs/b+ta/UVTsyw1LGzr8GngWLJqrPDwcb+TAUOwBEdgGQyHpwwqMgcqAoXFOeIyZK9n+1orLx04jSTeBCWzhqBcu79E8OpElLpYsdhj6dTrJiai43lm34XZQ0U3QOwxfhOxXbpVK/WLX1pFvNa24cC5SR9apHMQY/1sf0v+4qQIYcjIYLWpePaKutUNG541YEujx3gVbIbEr9oqZkIA6G3BMpDt6C6kyGtRRYIez0Q36VO+kChF5GRFAcNQo1Zx6qs4yfcP/VqbM3Klq/nQSFewN1jvVYlpDcwk1aM65y6kxWwzjccsI2EZAn8aNIgQSh6bgXoRe0bRrToKovbtMOS7//6cS4B/6zaGO8UW1LWk45SEuBnzMs7YZZnscC2yBst24fYn/2TpjGh3LKK/NCvQCfQcKtkNhhbDxLCnw/t3S82pTJvYJze/DtoNZvFJThFzb0CkHso4oHmf0s764u931/RpjHyLT+3Gg0Kqmf7MVFwJaT0QKAwoO8XTrAiNtB2lcYjq2ALNCTMUfGeO88NTHhnO1E8vR1cAasVMkiyK4OnrcSKUwY1cRv78YNwQQT6B4GnfQoiYSjrbj4nUTOkUuw6bZjOwEsD3mpIQaoiCvDOBQRKFZco/gZfk+/IBY/+jiuNc4xQyh/1nPdALGdTBF+FXB2rKMB5ZrNv1omRGOOSP/u2GdWWnlwDH9bb3YTh6YHrii8QUom/ABBnLQruy25T4CKWfLN2iyAiKlfzsfN56DWv774YiQ4KGFvotG9VWKFPl3ZMK2ww55abWR+7C7eMSpASXw1uRtSUiNPH6UOiDQlUzNhgzvRKFGyOAFYq5/J9z9Qbx8NXt3FG52HGAE=",
+     "thinking": "",
+     "type": "thinking"
+    },
+    {
+     "citations": null,
+     "text": "I can't view the rendered image directly, so I'll verify the chart structure in the XML instead.",
+     "type": "text"
+    },
+    {
+     "id": "srvtoolu_01VW67aLe8y9myF6BT7HX2gK",
+     "caller": null,
+     "input": {
+      "command": "cd /tmp && mkdir -p x && cd x && unzip -o -q ../credit-runs.xlsx && python3 -c \"\nimport re\ns=open('xl/charts/chart1.xml').read()\nprint('len',len(s))\nprint('scatterChart' in s, 'ser count', s.count('<c:ser>'))\nprint('roundedCorners', re.findall(r'roundedCorners val=\\\"\\d\\\"',s))\nprint('overlay', re.findall(r'overlay val=\\\"\\d\\\"',s))\nprint('delete', re.findall(r'delete val=\\\"\\d\\\"',s))\nprint('refs', re.findall(r'<c:f>([^<]+)</c:f>',s))\n\"; grep -o 'ref=\"[^\"]*\"' xl/tables/table1.xml | head -2; grep -o '<c:f>[^<]*' xl/charts/chart1.xml | head -3"
+     },
+     "name": "bash_code_execution",
+     "type": "server_tool_use"
+    },
+    {
+     "content": {
+      "content": [],
+      "return_code": 0,
+      "stderr": "",
+      "stdout": "len 6668\nTrue ser count 0\nroundedCorners ['roundedCorners val=\"0\"']\noverlay ['overlay val=\"0\"', 'overlay val=\"0\"', 'overlay val=\"0\"', 'overlay val=\"0\"']\ndelete ['delete val=\"0\"', 'delete val=\"0\"']\nrefs []\nref=\"A1:N157\"\nref=\"A1:N157\"\n",
+      "type": "bash_code_execution_result"
+     },
+     "tool_use_id": "srvtoolu_01VW67aLe8y9myF6BT7HX2gK",
+     "type": "bash_code_execution_tool_result"
+    },
+    {
+     "id": "srvtoolu_01KmuCUhXRTWdyQnfV6vS25T",
+     "caller": null,
+     "input": {
+      "command": "cd /tmp/x && python3 -c \"\ns=open('xl/charts/chart1.xml').read()\nimport re\nprint(s[:1500])\nprint('...')\nprint(len(re.findall(r'<(?:\\w+:)?ser>',s)), re.findall(r'<(?:\\w+:)?f>([^<]+)<',s))\n\""
+     },
+     "name": "bash_code_execution",
+     "type": "server_tool_use"
+    },
+    {
+     "content": {
+      "content": [],
+      "return_code": 0,
+      "stderr": "",
+      "stdout": "<chartSpace xmlns=\"http://schemas.openxmlformats.org/drawingml/2006/chart\"><roundedCorners val=\"0\"/><style val=\"13\"/><chart><title><tx><rich><a:bodyPr xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\"/><a:p xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\"><a:pPr><a:defRPr/></a:pPr><a:r><a:t>Mean score vs mean cost per config (trial 09)</a:t></a:r></a:p></rich></tx><overlay val=\"0\"/></title><plotArea><scatterChart><scatterStyle val=\"marker\"/><ser><idx val=\"0\"/><order val=\"0\"/><tx><strRef><f>'By config'!$A$5</f></strRef></tx><spPr><a:ln xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\"><a:noFill/><a:prstDash val=\"solid\"/></a:ln></spPr><marker><symbol val=\"circle\"/><size val=\"9\"/><spPr><a:ln xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\"><a:prstDash val=\"solid\"/></a:ln></spPr></marker><xVal><numRef><f>'By config'!$D$5</f></numRef></xVal><yVal><numRef><f>'By config'!$E$5</f></numRef></yVal></ser><ser><idx val=\"1\"/><order val=\"1\"/><tx><strRef><f>'By config'!$A$6</f></strRef></tx><spPr><a:ln xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\"><a:noFill/><a:prstDash val=\"solid\"/></a:ln></spPr><marker><symbol val=\"diamond\"/><size val=\"9\"/><spPr><a:ln xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\"><a:prstDash val=\"solid\"/></a:ln></spPr></marker><xVal><numRef><f>'By config'!$D$6</f></numRef></xVal><yVal><numRef><f>'By config'!$E$6</f></numRef></yVal></ser><ser><idx val=\"2\"/><order val=\"2\"/><tx><str\n...\n8 [\"'By config'!$A$5\", \"'By config'!$D$5\", \"'By config'!$E$5\", \"'By config'!$A$6\", \"'By config'!$D$6\", \"'By config'!$E$6\", \"'By config'!$A$7\", \"'By config'!$D$7\", \"'By config'!$E$7\", \"'By config'!$A$8\", \"'By config'!$D$8\", \"'By config'!$E$8\", \"'By config'!$A$9\", \"'By config'!$D$9\", \"'By config'!$E$9\", \"'By config'!$A$10\", \"'By config'!$D$10\", \"'By config'!$E$10\", \"'By config'!$A$11\", \"'By config'!$D$11\", \"'By config'!$E$11\", \"'By config'!$A$12\", \"'By config'!$D$12\", \"'By config'!$E$12\"]\n",
+      "type": "bash_code_execution_result"
+     },
+     "tool_use_id": "srvtoolu_01KmuCUhXRTWdyQnfV6vS25T",
+     "type": "bash_code_execution_tool_result"
+    },
+    {
+     "signature": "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",
+     "thinking": "",
+     "type": "thinking"
+    },
+    {
+     "citations": null,
+     "text": "The chart has 8 series wired to the summary cells, with the axis, legend and title flags set. Last step: confirm the formulas are present, then save to the requested path.",
+     "type": "text"
+    },
+    {
+     "id": "srvtoolu_01J7YnpdmCf1i6ZTUxYHwWbz",
+     "caller": null,
+     "input": {
+      "command": "cd /tmp && python3 -c \"\nfrom openpyxl import load_workbook\nwb=load_workbook('credit-runs.xlsx')\nfor sn in ['By config','Web']:\n    ws=wb[sn]\n    nf=sum(1 for r in ws.iter_rows() for c in r if isinstance(c.value,str) and c.value.startswith('='))\n    print(sn,'formulas:',nf)\nprint(wb['By config']['D5'].value)\nprint(wb['By config']['E5'].value)\nprint(wb['Web']['D5'].value)\nprint('Runs formulas:', sum(1 for r in wb['Runs'].iter_rows() for c in r if isinstance(c.value,str) and str(c.value).startswith('=')))\n\" && mkdir -p /mnt/user-data/outputs && cp /tmp/credit-runs.xlsx /mnt/user-data/outputs/credit-runs.xlsx && mkdir -p \"$OUTPUT_DIR\" && cp /tmp/credit-runs.xlsx \"$OUTPUT_DIR/\" && ls -la /mnt/user-data/outputs/ \"$OUTPUT_DIR/\" && python3 /skills/xlsx/scripts/recalc.py /mnt/user-data/outputs/credit-runs.xlsx 90"
+     },
+     "name": "bash_code_execution",
+     "type": "server_tool_use"
+    },
+    {
+     "content": {
+      "content": [
+       {
+        "file_id": "file_015fs58NkThYwx2NAezgZsX8",
+        "type": "bash_code_execution_output"
+       }
+      ],
+      "return_code": 0,
+      "stderr": "",
+      "stdout": "By config formulas: 47\nWeb formulas: 38\n=IF($B5=0,\"\",AVERAGEIFS(Runs!$M$2:$M$157,Runs!$A$2:$A$157,$B$2,Runs!$B$2:$B$157,$A5))\n=IF($B5=0,\"\",AVERAGEIFS(Runs!$N$2:$N$157,Runs!$A$2:$A$157,$B$2,Runs!$B$2:$B$157,$A5))\n=SUMIFS(Runs!$M$2:$M$157,Runs!$A$2:$A$157,$B$2,Runs!$B$2:$B$157,$A5,Runs!$E$2:$E$157,$B5)\nRuns formulas: 0\n/files/output/2749ee886f3a60bb/:\ntotal 32\ndrwxr-xr-x  2 root root  4096 Dec  5 17:04 .\ndrwxr-xr-x 20 root root  4096 Dec  5 17:04 ..\n-rw-r--r--  1 root root 22488 Dec  5 17:04 credit-runs.xlsx\n\n/mnt/user-data/outputs/:\ntotal 32\ndrwxr-xr-x 2 root root  4096 Dec  5 17:04 .\ndrwxr-xr-x 3 root root  4096 Dec  5 17:04 ..\n-rw-r--r-- 1 root root 22488 Dec  5 17:04 credit-runs.xlsx\n{\n  \"status\": \"success\",\n  \"total_errors\": 0,\n  \"error_summary\": {},\n  \"total_formulas\": 85\n}\n",
+      "type": "bash_code_execution_result"
+     },
+     "tool_use_id": "srvtoolu_01J7YnpdmCf1i6ZTUxYHwWbz",
+     "type": "bash_code_execution_tool_result"
+    },
+    {
+     "signature": "CAQSwAcKEAgUGAI4AUIIdGhpbmtpbmcSDFcPY6SYOk/FU5+HehoMdgc4wih0K7jOQuu4IjCBxajbe0+RCjjkxcAAlkE6SxeW2Yj9FIqHK8ueYGMGToqYwsc4RAnr05gNv8EQfEIq3QZ/RkQ0Tq5ZMiYOHMS+6xesyBdTHs6aZJ+HcB4Dtj1YnkoCCp+2hkmYGdDudA23ZcBn9heLSNtepkYELVWjp8J9TifNIvcc6phPXyIDJijT8iI9pPijuN/eGnyvYXoaFJd/14y44c4mCe5v+1tZscvJwKSd+mcdk1YDrLHk0X9CCZJYaNNmdnCST2sxoH24J8LX8QhA5lFp6V0h/UjVR4jWmLe8L1YTikonqLu5p8T30ZU0Z2+w8mlDjV8RGEqTj5E99c56SsPzEBQuhrDa4mZZE8xy0fsQIQGemwO+tZtF5HAMyPfu5x1O4k2Gho044KL3vWnpFXjOl8gA0B1unvYsgJ5854oC0QoA+Q0zYkbpYhYgK0iTldONhEKIaxV8KGEfkjldaG4a6wNVa2bCozunFABgi9nouiv2nRmGbQPZXDobwKY2Zsgo+aLqV8j4gGX4nCzWGPXSvAIPB93XXDQU2hNP7CRi9BfZ4Aqy27DkfvLCxQsIQ7CP3nTt8dfXkp4nyvcn2PByEdrXBpvTqB5QqtIyPcxFjcXbVO+omoWtEPVwGrckWviW/DOs056AjkWognzhM1vwZxEE7v6/3Bf2626Wq6oUs+RpU8Zi/8cJb3q1C6eY3jBES+fRWMg9YhNUzsRH298UlUWmq9jYmIG61pYI2NXTA1Kgp4Z7vzsI5jrcU/E1PumXdTsjFrQCV9lSMivVx+GFNiPYbUjSSpM3UyqWNNIzbdIP95FqJkLtFSho+vb1mTGPhtPrkxQeKXDyc91KVkqZ0ivt+rpswfEdeRxFqA12Idt/sdW5erAF4h5tzsVNNgmRQjConzNtVZQX01/N6dGJNXFJLrJo3mHuiM65wMhCvdMM6jGMVcUBj4vZeW7bZNok/HoQv0xvUk8gyOxfgR0PZTRJTocbcsxpxratKesH7lFyOrJ33ct6A4mSjmqwRDKJSRAhWMTkQPsTcoqRZc47s8mTUf2a+XtTjYZjcIatZwTeOqaNp8P81tqM8oUphlsmh04QgwJE6CVERlJSW17u7SlL3+oaHSAZQJhK3RWGDbBkqWI9l9GT5b6fAFDHeRqS5GE1B/PNCDGTjPkiA/cDaw2lRJdL2norFBH0Gf3jZJ3EYEQpviAWI9PWkz17wf18djUbscUYAQ==",
+     "thinking": "",
+     "type": "thinking"
+    },
+    {
+     "id": "srvtoolu_01AQAyYxdvLVWnGi4Ubkc5pg",
+     "caller": null,
+     "input": {
+      "command": "cd /mnt/user-data/outputs && unzip -l credit-runs.xlsx | grep -E \"chart|table|sheet[0-9]\" && python3 -c \"\nfrom openpyxl import load_workbook\nwb=load_workbook('credit-runs.xlsx',data_only=True)\nprint(wb.sheetnames, wb['By config']['D5'].value, wb['Web']['D12'].value, wb['By config']['C13'].value)\""
+     },
+     "name": "bash_code_execution",
+     "type": "server_tool_use"
+    },
+    {
+     "content": {
+      "content": [],
+      "return_code": 0,
+      "stderr": "",
+      "stdout": "   105675  2026-12-05 17:04   xl/worksheets/sheet1.xml\n      820  2026-12-05 17:04   xl/tables/table1.xml\n      237  2026-12-05 17:04   xl/worksheets/_rels/sheet1.xml.rels\n     8446  2026-12-05 17:04   xl/worksheets/sheet2.xml\n      243  2026-12-05 17:04   xl/worksheets/_rels/sheet2.xml.rels\n     7907  2026-12-05 17:04   xl/worksheets/sheet3.xml\n     6668  2026-12-05 17:04   xl/charts/chart1.xml\n['Runs', 'By config', 'Web'] 0.2456656 0.31521 7.536598\n",
+      "type": "bash_code_execution_result"
+     },
+     "tool_use_id": "srvtoolu_01AQAyYxdvLVWnGi4Ubkc5pg",
+     "type": "bash_code_execution_tool_result"
+    },
+    {
+     "citations": null,
+     "text": "The workbook is saved at `/mnt/user-data/outputs/credit-runs.xlsx`. It has exactly three sheets (`Runs`, `By config`, `Web`), was recalculated with cached values present, and has zero formula errors. I also checked every summary figure against an independent pandas calculation and they match.\n\n**Runs**: all 156 rows as an Excel table (`RunsTable`), header frozen, cost shown as `$0.0000`, tokens with thousands separators. The 8 blank web-research scores are left blank, not zeroed.\n\n**By config** (trial `09-model-ladder`, 148 runs, 8 configs): runs, total cost, mean cost, mean score and mean latency, all as COUNTIFS/SUMIFS/AVERAGEIFS over `Runs`. The trial name sits in a single input cell (B2). A scatter chart plots mean score against mean cost, with one series per config so the legend identifies each point.\n\n| Config | Runs | Total cost | Mean cost | Mean score | Mean latency (s) |\n|---|---|---|---|---|---|\n| fable-high | 15 | $3.6850 | $0.2457 | 0.97 | 56.8 |\n| opus-high | 15 | $1.2295 | $0.0820 | 1.00 | 33.6 |\n| opus-medium | 15 | $1.0298 | $0.0687 | 0.99 | 27.5 |\n| sonnet-high | 15 | $0.6576 | $0.0438 | 0.97 | 28.6 |\n| opus-low | 15 | $0.4870 | $0.0325 | 0.90 | 10.4 |\n| sonnet-low | 17 | $0.3032 | $0.0178 | 0.80 | 9.9 |\n| haiku-high | 28 | $0.0925 | $0.0033 | 0.96 | 25.5 |\n| haiku-low | 28 | $0.0521 | $0.0019 | 0.94 | 14.4 |\n\n**Web** (trial `10-web-research`, 8 runs): one row per config and task with runs, total cost, total searches and mean latency, all as formulas, plus a totals row.\n\nThings you should know:\n- **Web scores are all blank** in the CSV, so the Web sheet summarises cost, searches and latency only, as you asked, and a note says so.\n- **Task mix differs by config.** Haiku has two reps per task, and `review-real` has 3\u20134 reps for some configs and 1 for others. The means are simple per-run averages, so treat the cross-config comparison with care.\n- **Two configs only appear in the web trial:** `haiku-high-nocache` and `opus-medium-direct`. They are not in the `By config` table because it covers trial 09 only.\n- **Chart rendering:** I verified the chart's structure and cell references in the file XML, but I could not view the rendered image, so give the chart a quick look in Excel.",
+     "type": "text"
+    }
+   ],
+   "diagnostics": null,
+   "model": "claude-haiku-5-5",
+   "role": "assistant",
+   "stop_details": null,
+   "stop_reason": "end_turn",
+   "stop_sequence": null,
+   "type": "message",
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 4196
+    },
+    "cache_creation_input_tokens": 36707,
+    "cache_read_input_tokens": 468307,
+    "inference_geo": "global",
+    "input_tokens": 42,
+    "output_tokens": 18666,
+    "output_tokens_details": {
+     "thinking_tokens": 6735
+    },
+    "server_tool_use": {
+     "web_fetch_requests": 0,
+     "web_search_requests": 0
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   }
+  }
+ ]
+}

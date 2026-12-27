@@ -1,0 +1,20 @@
+{
+ "model": "claude-opus-5-5",
+ "effort": "low",
+ "latency_s": 5.67,
+ "stop_reason": "end_turn",
+ "usage": {
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "input_tokens": 755,
+  "output_tokens": 482
+ },
+ "cost_usd": 0.01266,
+ "text": "{\"assignments\":[{\"person\":\"Ben\",\"time\":9,\"drink\":\"water\"},{\"person\":\"Dara\",\"time\":10,\"drink\":\"cocoa\"},{\"person\":\"Ana\",\"time\":11,\"drink\":\"tea\"},{\"person\":\"Eli\",\"time\":13,\"drink\":\"juice\"},{\"person\":\"Chen\",\"time\":14,\"drink\":\"coffee\"}]}",
+ "id": "msg_011ChitBSMvWmJsGo1hbNaoA",
+ "served_model": "claude-opus-5-5",
+ "stop_details": null,
+ "config": "opus-low",
+ "task": "puzzle",
+ "rep": 0
+}

@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": "high",
+ "latency_s": 18.6,
+ "stop_reason": "end_turn",
+ "usage": {
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "input_tokens": 2804,
+  "output_tokens": 3955
+ },
+ "cost_usd": 0.002258,
+ "text": "{\"bugs\":[{\"function\":\"merge_intervals\",\"line\":12,\"problem\":\"The overlap test uses strict '<', so touching intervals like [0,1) and [1,2) are not merged even though the docstring says touching intervals merge.\"},{\"function\":\"TTLCache.set\",\"line\":39,\"problem\":\"Setting an existing key updates it in place without move_to_end, so a set does not count as a use as the docstring requires, and a freshly set key can be evicted first.\"},{\"function\":\"TokenBucket.allow\",\"line\":54,\"problem\":\"When a request is denied, self.tokens is refilled but self.last is not advanced, so the same elapsed time is credited again on the next call and the bucket over-refills, allowing requests above the stated rate.\"},{\"function\":\"backoff_delays\",\"line\":64,\"problem\":\"The range starts at 1, so the delays are base*factor, base*factor**2, ... and the first delay is not base as the docstring specifies.\"},{\"function\":\"find_slot\",\"line\":114,\"problem\":\"Setting t = e moves t backwards when a meeting ends before the current t (for example a meeting nested in an earlier one), so it can return a time that overlaps a busy period or lies before day_start; it should use max(t, e).\"},{\"function\":\"parse_kv\",\"line\":134,\"problem\":\"part.split('=') raises ValueError when a value contains '=' (e.g. 'a=x=y'), contradicting the docstring which says values may contain '='; it should split with maxsplit=1.\"},{\"function\":\"Paginator.pages\",\"line\":158,\"problem\":\"The formula len//per_page + 1 gives 1 page for an empty list (docstring says no pages) and an extra empty page when len is a multiple of per_page.\"}]}",
+ "id": "msg_011ChisraGeZzca3akQhQqcp",
+ "served_model": "claude-haiku-5-5",
+ "config": "haiku-high",
+ "task": "bughunt-hard",
+ "rep": 1
+}

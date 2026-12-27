@@ -1,0 +1,20 @@
+{
+ "model": "claude-fable-5-2",
+ "effort": "high",
+ "latency_s": 12.25,
+ "stop_reason": "end_turn",
+ "usage": {
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "input_tokens": 2299,
+  "output_tokens": 1175
+ },
+ "cost_usd": 0.065392,
+ "text": "{\"bugs\":[{\"function\":\"Cart.remove\",\"line\":33,\"problem\":\"The check uses `< 0` instead of `<= 0`, so a line whose quantity reaches exactly zero stays in the cart instead of being removed.\"},{\"function\":\"apply_discount\",\"line\":46,\"problem\":\"Floor division truncates the result instead of rounding to the nearest cent as documented (e.g. 999 at 50% gives 499, not 500).\"},{\"function\":\"shipping_cents\",\"line\":53,\"problem\":\"The comparison `> 5000` charges 4.99 shipping on a subtotal of exactly 50.00, although the docstring says 50.00 or more ships free.\"},{\"function\":\"order_total\",\"line\":71,\"problem\":\"VAT is computed on the undiscounted subtotal `sub` instead of on `discounted`, so tax is overcharged whenever a discount applies.\"},{\"function\":\"Stock.reserve\",\"line\":88,\"problem\":\"The check compares qty against total on-hand levels instead of available (unreserved) units, so already-reserved stock can be reserved again without a ValueError.\"},{\"function\":\"daily_totals\",\"line\":122,\"problem\":\"Assignment `=` overwrites instead of accumulating with `+=`, so a day with several orders reports only one order's total rather than the sum.\"},{\"function\":\"top_skus\",\"line\":131,\"problem\":\"`reverse=True` also reverses the sku tie-breaker, so skus with equal quantity come out Z to A instead of A to Z.\"}]}",
+ "id": "msg_011ChitP8UUon3HZe576Sxa1",
+ "served_model": "claude-fable-5-2",
+ "stop_details": null,
+ "config": "fable-high",
+ "task": "bughunt",
+ "rep": 0
+}

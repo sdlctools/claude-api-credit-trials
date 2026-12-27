@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": "high",
+ "latency_s": 2.93,
+ "stop_reason": "end_turn",
+ "usage": {
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "input_tokens": 524,
+  "output_tokens": 619
+ },
+ "cost_usd": 0.000362,
+ "text": "```python\n\"\"\"Tiny stats helpers.\"\"\"\n\n\ndef mean(xs):\n    if not xs:\n        raise ValueError(\"mean() of empty sequence\")\n    return sum(xs) / len(xs)\n\n\ndef median(xs):\n    if not xs:\n        raise ValueError(\"median() of empty sequence\")\n    s = sorted(xs)\n    n = len(s)\n    if n % 2:\n        return s[n // 2]\n    return (s[n // 2 - 1] + s[n // 2]) / 2\n\n\ndef mode(xs):\n    counts = {}\n    for x in xs:\n        counts[x] = counts.get(x, 0) + 1\n    return max(counts, key=counts.get)\n```",
+ "id": "msg_011ChisocQJhbAoTrVHyWgPU",
+ "served_model": "claude-haiku-5-5",
+ "config": "haiku-high",
+ "task": "fix-stats",
+ "rep": 0
+}

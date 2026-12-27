@@ -1,0 +1,20 @@
+{
+ "model": "claude-fable-5-2",
+ "effort": "high",
+ "latency_s": 13.47,
+ "stop_reason": "end_turn",
+ "usage": {
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "input_tokens": 3608,
+  "output_tokens": 1418
+ },
+ "cost_usd": 0.085584,
+ "text": "The Agent SDK looks like a good fit for automated code fixes, though the evidence is one small test task run once per model. It bills the prepaid credit and can be configured so it fails rather than falling back to the personal Pro login. On Opus 5.5 the fix cost $0.055, cheaper than Managed Agents ($0.065) and `claude -p` ($0.0715), though slower at 17.5 s. Haiku 5.5 also passed all tests, for $0.0015. Rules enforced in code held: a hook blocked an explicitly requested edit to the test file. Results come back as typed JSON, but how the model divides content between entries varies. It is untested on the real dream-cli fixes; the note recommends trying it there.",
+ "id": "msg_011ChitPZpUZ852o6jw54xf8",
+ "served_model": "claude-fable-5-2",
+ "stop_details": null,
+ "config": "fable-high",
+ "task": "summary",
+ "rep": 0
+}

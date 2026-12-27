@@ -1,0 +1,17 @@
+2026-12-05T14:24:10+00:00 {'processing': 1, 'succeeded': 0, 'errored': 0, 'canceled': 0, 'expired': 0}
+2026-12-05T14:25:11+00:00 {'processing': 1, 'succeeded': 0, 'errored': 0, 'canceled': 0, 'expired': 0}
+2026-12-05T14:26:12+00:00 {'processing': 1, 'succeeded': 0, 'errored': 0, 'canceled': 0, 'expired': 0}
+2026-12-05T14:27:12+00:00 {'processing': 1, 'succeeded': 0, 'errored': 0, 'canceled': 0, 'expired': 0}
+2026-12-05T14:28:13+00:00 {'processing': 1, 'succeeded': 0, 'errored': 0, 'canceled': 0, 'expired': 0}
+2026-12-05T14:29:13+00:00 {'processing': 1, 'succeeded': 0, 'errored': 0, 'canceled': 0, 'expired': 0}
+2026-12-05T14:30:13+00:00 {'processing': 1, 'succeeded': 0, 'errored': 0, 'canceled': 0, 'expired': 0}
+2026-12-05T14:31:14+00:00 {'processing': 1, 'succeeded': 0, 'errored': 0, 'canceled': 0, 'expired': 0}
+Traceback (most recent call last):
+  File "/home/user/claude-api-credit-trials/05-dream-cli-review/merge.py", line 61, in <module>
+    {"submit": submit, "poll": poll}[sys.argv[1]]()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/user/claude-api-credit-trials/05-dream-cli-review/merge.py", line 53, in poll
+    merged = json.loads(re.search(r"```json\s*(\[.*\])\s*```", text, re.S).group(1))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'group'
+done

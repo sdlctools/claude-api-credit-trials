@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": "low",
+ "latency_s": 4.85,
+ "stop_reason": "end_turn",
+ "usage": {
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "input_tokens": 1820,
+  "output_tokens": 1273
+ },
+ "cost_usd": 0.000819,
+ "text": "{\"march_shipped_revenue_cents\":51478,\"north_march_shipped_revenue_cents\":6475,\"most_refunded_product\":\"Gadget\",\"customers_with_more_than_2_orders\":9,\"avg_widget_unit_price_cents\":1353.21}",
+ "id": "msg_011ChisngjirRP2W17hWkrc5",
+ "served_model": "claude-haiku-5-5",
+ "config": "haiku-low",
+ "task": "csv",
+ "rep": 1
+}

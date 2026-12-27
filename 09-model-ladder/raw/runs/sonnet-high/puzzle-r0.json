@@ -1,0 +1,19 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": "high",
+ "latency_s": 5.14,
+ "stop_reason": "end_turn",
+ "usage": {
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "input_tokens": 755,
+  "output_tokens": 733
+ },
+ "cost_usd": 0.00884,
+ "text": "{\"assignments\":[{\"person\":\"Ben\",\"time\":9,\"drink\":\"water\"},{\"person\":\"Dara\",\"time\":10,\"drink\":\"cocoa\"},{\"person\":\"Ana\",\"time\":11,\"drink\":\"tea\"},{\"person\":\"Eli\",\"time\":13,\"drink\":\"juice\"},{\"person\":\"Chen\",\"time\":14,\"drink\":\"coffee\"}]}",
+ "id": "msg_011Chit21PzsLPJpJffknEZm",
+ "served_model": "claude-sonnet-5-5",
+ "config": "sonnet-high",
+ "task": "puzzle",
+ "rep": 0
+}

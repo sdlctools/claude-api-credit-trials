@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": "low",
+ "latency_s": 6.73,
+ "stop_reason": "end_turn",
+ "usage": {
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "input_tokens": 430,
+  "output_tokens": 1618
+ },
+ "cost_usd": 0.000852,
+ "text": "```python\n\"\"\"Parse compact duration strings such as \"1d 2h 30m 15s\" into whole seconds.\"\"\"\n\nimport re\nfrom fractions import Fraction\n\n__all__ = [\"parse_duration\"]\n\n# Each component: an unsigned decimal number immediately followed by a unit.\n# [0-9] is used instead of \\d so that only ASCII digits are accepted.\n_COMPONENT = re.compile(r\"([0-9]+(?:\\.[0-9]+)?)([dhms])\", re.IGNORECASE)\n_WHITESPACE = re.compile(r\"\\s*\")\n\n_SECONDS = {\n    \"d\": 86400,\n    \"h\": 3600,\n    \"m\": 60,\n    \"s\": 1,\n}\n\n# Units must appear in strictly increasing rank: d < h < m < s.\n_RANK = {\"d\": 0, \"h\": 1, \"m\": 2, \"s\": 3}\n\n\ndef parse_duration(text):\n    \"\"\"Return the total duration described by ``text`` as a whole number of seconds.\n\n    Raises:\n        TypeError: if ``text`` is not a ``str``.\n        ValueError: if ``text`` is not a valid duration, including the empty\n            string, a whitespace-only string, out-of-order or repeated units,\n            and totals that are not whole seconds.\n    \"\"\"\n    if not isinstance(text, str):\n        raise TypeError(f\"parse_duration() expected str, got {type(text).__name__}\")\n\n    stripped = text.strip()\n    if not stripped:\n        raise ValueError(\"empty duration\")\n\n    total = Fraction(0)\n    last_rank = -1\n    pos = 0\n    end = len(stripped)\n\n    while pos < end:\n        match = _COMPONENT.match(stripped, pos)\n        if match is None:\n            raise ValueError(f\"invalid duration component at position {pos}: {text!r}\")\n\n        number, unit = match.group(1), match.group(2).lower()\n\n        rank = _RANK[unit]\n        if rank <= last_rank:\n            raise ValueError(f\"unit {unit!r} is out of order or repeated: {text!r}\")\n        last_rank = rank\n\n        # Fraction parses the decimal string exactly, avoiding float error.\n        total += Fraction(number) * _SECONDS[unit]\n\n        pos = match.end()\n        pos = _WHITESPACE.match(stripped, pos).end()\n\n    if total.denominator != 1:\n        raise ValueError(f\"duration is not a whole number of seconds: {text!r}\")\n\n    return int(total)\n```",
+ "id": "msg_011ChisngcH7BqntYnUqUdFX",
+ "served_model": "claude-haiku-5-5",
+ "config": "haiku-low",
+ "task": "durations",
+ "rep": 1
+}

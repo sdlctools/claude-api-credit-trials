@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": "low",
+ "latency_s": 7.81,
+ "stop_reason": "end_turn",
+ "usage": {
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "input_tokens": 3608,
+  "output_tokens": 2015
+ },
+ "cost_usd": 0.001368,
+ "text": "Yes, with caveats. The SDK bills the prepaid credit when the run sets ANTHROPIC_PROFILE=maxcredits. With an empty CLAUDE_CONFIG_DIR, it cannot fall back to the Pro login. Without the profile, it fails with \"Not logged in.\" On trial 02's task, Opus 5.5 cost $0.055, against $0.065 on Managed Agents and $0.0715 with claude -p. Haiku 5.5 passed all tests for $0.0015. A hook blocked an edit to the tests, and output came back as typed JSON. The trade-off is speed: Opus took 17.5 seconds, against 10.6 to 13 for the others. This is one task on one trial, so T11, the model ladder, should come first.",
+ "id": "msg_011Chiso32cQ91F9bjsgx8i4",
+ "served_model": "claude-haiku-5-5",
+ "config": "haiku-low",
+ "task": "summary",
+ "rep": 1
+}

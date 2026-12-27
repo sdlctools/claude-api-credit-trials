@@ -1,0 +1,6 @@
+2026-12-05T13:38:38+00:00 in_progress {'processing': 40, 'succeeded': 0, 'errored': 0, 'canceled': 0, 'expired': 0}
+2026-12-05T13:39:08+00:00 in_progress {'processing': 40, 'succeeded': 0, 'errored': 0, 'canceled': 0, 'expired': 0}
+2026-12-05T13:39:38+00:00 in_progress {'processing': 40, 'succeeded': 0, 'errored': 0, 'canceled': 0, 'expired': 0}
+2026-12-05T13:40:09+00:00 in_progress {'processing': 40, 'succeeded': 0, 'errored': 0, 'canceled': 0, 'expired': 0}
+2026-12-05T13:40:39+00:00 ended {'processing': 0, 'succeeded': 40, 'errored': 0, 'canceled': 0, 'expired': 0}
+results: 40 lines

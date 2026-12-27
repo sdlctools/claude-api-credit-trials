@@ -1,0 +1,20 @@
+{
+ "model": "claude-fable-5-2",
+ "effort": "high",
+ "latency_s": 6.92,
+ "stop_reason": "end_turn",
+ "usage": {
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "input_tokens": 825,
+  "output_tokens": 674
+ },
+ "cost_usd": 0.03356,
+ "text": "{\"items\":[{\"owner\":\"Omar Haddad\",\"task\":\"Send the revised quote to Delta Foods\",\"due\":\"2026-11-10\"},{\"owner\":\"Maya Cohen\",\"task\":\"Book the venue for the offsite\",\"due\":\"2026-11-13\"},{\"owner\":\"Lena Park\",\"task\":\"Review Omar's revised quote for Delta Foods before it goes out\",\"due\":\"2026-11-06\"},{\"owner\":\"Priya\",\"task\":\"Update the onboarding doc\",\"due\":\"2026-11-30\"},{\"owner\":\"Omar Haddad\",\"task\":\"Look into the CRM export bug\",\"due\":\"2026-11-13\"},{\"owner\":\"Lena Park\",\"task\":\"Prepare the client survey draft\",\"due\":\"2026-11-19\"}]}",
+ "id": "msg_011ChitP8Sk4KEDGuLUCWLUd",
+ "served_model": "claude-fable-5-2",
+ "stop_details": null,
+ "config": "fable-high",
+ "task": "extract",
+ "rep": 0
+}

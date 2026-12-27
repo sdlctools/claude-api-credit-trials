@@ -1,0 +1,19 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": "low",
+ "latency_s": 4.82,
+ "stop_reason": "end_turn",
+ "usage": {
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "input_tokens": 2299,
+  "output_tokens": 503
+ },
+ "cost_usd": 0.009628,
+ "text": "{\"bugs\":[{\"function\":\"Cart.remove\",\"line\":33,\"problem\":\"The line is removed only when quantity drops below zero, so a quantity of exactly zero stays in the cart; the check should be `<= 0`.\"},{\"function\":\"apply_discount\",\"line\":46,\"problem\":\"Floor division truncates instead of rounding to the nearest cent, so results like 999 at 50% give 499 rather than 500.\"},{\"function\":\"shipping_cents\",\"line\":53,\"problem\":\"Uses `> 5000` so a subtotal of exactly 50.00 is charged shipping, though the docstring says 50.00 or more ships free.\"},{\"function\":\"order_total\",\"line\":71,\"problem\":\"VAT is computed on the undiscounted subtotal `sub` instead of the discounted amount `discounted`.\"},{\"function\":\"Stock.reserve\",\"line\":88,\"problem\":\"Checks against total on-hand levels rather than available (levels minus reserved), so it allows over-reserving.\"},{\"function\":\"due_date\",\"line\":103,\"problem\":\"A Sunday due date moves only one day, which is Monday, correct, but a Saturday moves two days, also Monday; however the code is right, so the real issue is none here.\"},{\"function\":\"daily_totals\",\"line\":122,\"problem\":\"Assigns `total` instead of adding it, so multiple orders on the same day overwrite each other instead of being summed.\"},{\"function\":\"top_skus\",\"line\":131,\"problem\":\"With reverse=True, ties are ordered by sku Z to A rather than A to Z as documented.\"}]}",
+ "id": "msg_011ChiszQCPNr6d48ifQxqD2",
+ "served_model": "claude-sonnet-5-5",
+ "config": "sonnet-low",
+ "task": "bughunt",
+ "rep": 0
+}

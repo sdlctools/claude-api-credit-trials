@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": "high",
+ "latency_s": 12.75,
+ "stop_reason": "end_turn",
+ "usage": {
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "input_tokens": 430,
+  "output_tokens": 3027
+ },
+ "cost_usd": 0.001556,
+ "text": "```python\n\"\"\"Parse compound duration strings such as \"1d 2h30m\" into whole seconds.\"\"\"\n\nimport re\nfrom fractions import Fraction\n\n__all__ = [\"parse_duration\"]\n\n_UNIT_SECONDS = {\"d\": 86400, \"h\": 3600, \"m\": 60, \"s\": 1}\n_UNIT_RANK = {\"d\": 0, \"h\": 1, \"m\": 2, \"s\": 3}  # smaller rank = larger unit\n\n# A number (digits, optionally a decimal point followed by digits) immediately\n# followed by a unit letter. [0-9] is used instead of \\d so that non-ASCII\n# digits are rejected.\n_COMPONENT = re.compile(r\"([0-9]+(?:\\.[0-9]+)?)([dhmsDHMS])\")\n\n\ndef parse_duration(text):\n    \"\"\"Return the duration described by ``text`` as a whole number of seconds.\n\n    Grammar (after stripping leading/trailing whitespace):\n      - One or more components, each a number immediately followed by a unit.\n      - Units are d (86400 s), h (3600 s), m (60 s), s (1 s), case-insensitive.\n      - Units must appear in strictly descending order, each at most once.\n      - Components may be separated by optional whitespace.\n      - The total must be a whole number of seconds.\n\n    Raises:\n        TypeError: if ``text`` is not a ``str``.\n        ValueError: if ``text`` is not a valid duration.\n    \"\"\"\n    if not isinstance(text, str):\n        raise TypeError(f\"duration must be a str, not {type(text).__name__}\")\n\n    s = text.strip()\n    if not s:\n        raise ValueError(\"empty duration\")\n\n    n = len(s)\n    pos = 0\n    last_rank = -1\n    total = Fraction(0)  # exact arithmetic, so 0.5m is exactly 30 seconds\n\n    while True:\n        match = _COMPONENT.match(s, pos)\n        if match is None:\n            raise ValueError(f\"invalid duration component at position {pos}: {text!r}\")\n\n        unit = match.group(2).lower()\n        rank = _UNIT_RANK[unit]\n        if rank <= last_rank:\n            raise ValueError(\n                f\"unit {unit!r} is repeated or out of descending order: {text!r}\"\n            )\n        last_rank = rank\n\n        total += Fraction(match.group(1)) * _UNIT_SECONDS[unit]\n        pos = match.end()\n\n        if pos == n:\n            break\n\n        # Optional whitespace between components. Trailing whitespace was\n        # already removed, so if we reach the end here the next match fails\n        # and raises ValueError.\n        while pos < n and s[pos].isspace():\n            pos += 1\n\n    if total.denominator != 1:\n        raise ValueError(f\"duration is not a whole number of seconds: {text!r}\")\n\n    return int(total)\n```",
+ "id": "msg_011Chisp183LWfNEbw6q9AJM",
+ "served_model": "claude-haiku-5-5",
+ "config": "haiku-high",
+ "task": "durations",
+ "rep": 0
+}

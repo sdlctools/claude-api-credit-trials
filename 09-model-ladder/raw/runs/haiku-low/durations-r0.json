@@ -1,0 +1,18 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": "low",
+ "latency_s": 6.52,
+ "stop_reason": "end_turn",
+ "usage": {
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "input_tokens": 430,
+  "output_tokens": 1472
+ },
+ "cost_usd": 0.000779,
+ "text": "```python\n\"\"\"Parse compact duration strings such as \"1h30m\" or \"1d 2h 0.5m\" into whole seconds.\"\"\"\n\nimport re\nfrom fractions import Fraction\n\n__all__ = [\"parse_duration\"]\n\n_UNIT_SECONDS = {\"d\": 86400, \"h\": 3600, \"m\": 60, \"s\": 1}\n_UNIT_RANK = {\"d\": 0, \"h\": 1, \"m\": 2, \"s\": 3}\n\n# A component: an unsigned number (digits, optionally a decimal point and\n# digits) immediately followed by a unit letter. [0-9] is used instead of \\d\n# so that only ASCII digits are accepted.\n_COMPONENT = re.compile(r\"([0-9]+(?:\\.[0-9]+)?)([dhmsDHMS])\")\n\n\ndef parse_duration(text):\n    \"\"\"Return the duration described by ``text`` as a whole number of seconds.\n\n    Raises:\n        TypeError: if ``text`` is not a ``str``.\n        ValueError: if ``text`` is not a valid duration, or the total is not\n            a whole number of seconds.\n    \"\"\"\n    if not isinstance(text, str):\n        raise TypeError(f\"expected str, got {type(text).__name__}\")\n\n    s = text.strip()\n    if not s:\n        raise ValueError(\"empty duration\")\n\n    total = Fraction(0)\n    last_rank = -1\n    pos = 0\n    n = len(s)\n\n    while pos < n:\n        match = _COMPONENT.match(s, pos)\n        if match is None:\n            raise ValueError(f\"invalid duration component at position {pos}: {text!r}\")\n\n        number_text, unit_text = match.group(1), match.group(2)\n        unit = unit_text.lower()\n\n        rank = _UNIT_RANK[unit]\n        if rank <= last_rank:\n            raise ValueError(\n                f\"units must be strictly descending (d, h, m, s) and not repeated: {text!r}\"\n            )\n        last_rank = rank\n\n        total += Fraction(number_text) * _UNIT_SECONDS[unit]\n\n        pos = match.end()\n        # Optional whitespace between components.\n        while pos < n and s[pos].isspace():\n            pos += 1\n\n    if total.denominator != 1:\n        raise ValueError(f\"duration is not a whole number of seconds: {text!r}\")\n\n    return int(total)\n```",
+ "id": "msg_011ChisJzXGLT37ozYvwATxm",
+ "config": "haiku-low",
+ "task": "durations",
+ "rep": 0
+}

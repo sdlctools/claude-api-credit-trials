@@ -1,0 +1,1214 @@
+{
+ "haiku-high-nocache": {
+  "tools": [
+   {
+    "name": "claude-code-transcripts",
+    "repo": "https://github.com/simonw/claude-code-transcripts",
+    "github": {
+     "exists": true,
+     "full_name": "simonw/claude-code-transcripts",
+     "license": "Apache-2.0",
+     "pushed_at": "2026-02-12",
+     "language": "Python",
+     "latest_release": "2026-01-25",
+     "archived": false
+    },
+    "license_ok": true,
+    "license_claim": "Apache-2.0",
+    "license_true": "Apache-2.0",
+    "date_off_days": null
+   },
+   {
+    "name": "claude-code-log",
+    "repo": "https://github.com/daaain/claude-code-log",
+    "github": {
+     "exists": true,
+     "full_name": "daaain/claude-code-log",
+     "license": "MIT",
+     "pushed_at": "2026-12-05",
+     "language": "Python",
+     "latest_release": "2026-11-15",
+     "archived": false
+    },
+    "license_ok": true,
+    "license_claim": "MIT",
+    "license_true": "MIT",
+    "date_off_days": null
+   },
+   {
+    "name": "claude-history-explorer",
+    "repo": "https://github.com/adewale/claude-history-explorer",
+    "github": {
+     "exists": true,
+     "full_name": "adewale/claude-history-explorer",
+     "license": "none",
+     "pushed_at": "2026-11-05",
+     "language": "Python",
+     "latest_release": "2026-06-09",
+     "archived": false
+    },
+    "license_claim": null,
+    "license_true": "none",
+    "date_off_days": null
+   },
+   {
+    "name": "claude-code-chat-explorer",
+    "repo": "https://github.com/drewburchfield/claude-code-chat-explorer",
+    "github": {
+     "exists": true,
+     "full_name": "drewburchfield/claude-code-chat-explorer",
+     "license": "MIT",
+     "pushed_at": "2026-07-29",
+     "language": "JavaScript",
+     "latest_release": null,
+     "archived": false
+    },
+    "license_ok": true,
+    "license_claim": "MIT",
+    "license_true": "MIT",
+    "date_off_days": null
+   },
+   {
+    "name": "claude-code-history-mcp",
+    "repo": "https://github.com/tim0120/claude-code-history-mcp",
+    "github": {
+     "exists": true,
+     "full_name": "tim0120/claude-code-history-mcp",
+     "license": "MIT",
+     "pushed_at": "2026-01-08",
+     "language": "TypeScript",
+     "latest_release": null,
+     "archived": false
+    },
+    "license_ok": true,
+    "license_claim": "MIT",
+    "license_true": "MIT",
+    "date_off_days": null
+   },
+   {
+    "name": "cc-search",
+    "repo": "https://github.com/softagram/cc-search",
+    "github": {
+     "exists": true,
+     "full_name": "softagram/cc-search",
+     "license": "MIT",
+     "pushed_at": "2026-10-05",
+     "language": "Rust",
+     "latest_release": null,
+     "archived": false
+    },
+    "license_ok": true,
+    "license_claim": "MIT",
+    "license_true": "MIT",
+    "date_off_days": null
+   },
+   {
+    "name": "claude-history",
+    "repo": "https://github.com/raine/claude-history",
+    "github": {
+     "exists": true,
+     "full_name": "raine/claude-history",
+     "license": "MIT",
+     "pushed_at": "2026-11-04",
+     "language": "Rust",
+     "latest_release": "2026-11-04",
+     "archived": false
+    },
+    "license_ok": true,
+    "license_claim": "MIT",
+    "license_true": "MIT",
+    "date_off_days": null
+   },
+   {
+    "name": "ccfullsearch",
+    "repo": "https://github.com/materkey/ccfullsearch",
+    "github": {
+     "exists": true,
+     "full_name": "materkey/ccfullsearch",
+     "license": "MIT",
+     "pushed_at": "2026-11-14",
+     "language": "Rust",
+     "latest_release": "2026-11-07",
+     "archived": false
+    },
+    "license_ok": true,
+    "license_claim": "MIT",
+    "license_true": "MIT",
+    "date_off_days": null
+   },
+   {
+    "name": "claude-code-history",
+    "repo": "https://github.com/S2thend/claude-code-history",
+    "github": {
+     "exists": true,
+     "full_name": "S2thend/claude-code-history",
+     "license": "none",
+     "pushed_at": "2026-09-23",
+     "language": "TypeScript",
+     "latest_release": "2026-09-23",
+     "archived": false
+    },
+    "license_claim": null,
+    "license_true": "none",
+    "date_off_days": null
+   },
+   {
+    "name": "claude-usage",
+    "repo": "https://github.com/phuryn/claude-usage",
+    "github": {
+     "exists": true,
+     "full_name": "phuryn/claude-usage",
+     "license": "MIT",
+     "pushed_at": "2026-12-01",
+     "language": "Python",
+     "latest_release": "2026-12-01",
+     "archived": false
+    },
+    "license_ok": true,
+    "license_claim": "unknown",
+    "license_true": "MIT",
+    "date_off_days": null
+   }
+  ],
+  "citations": 0,
+  "cited_urls": 0,
+  "code_execution_calls": 15,
+  "nested_tool_calls": 18,
+  "words": 917
+ },
+ "haiku-high": {
+  "tools": [
+   {
+    "name": "claude-code-log",
+    "repo": "https://github.com/daaain/claude-code-log",
+    "github": {
+     "exists": true,
+     "full_name": "daaain/claude-code-log",
+     "license": "MIT",
+     "pushed_at": "2026-12-05",
+     "language": "Python",
+     "latest_release": "2026-11-15",
+     "archived": false
+    },
+    "license_ok": true,
+    "license_claim": "MIT",
+    "license_true": "MIT",
+    "date_off_days": 0
+   },
+   {
+    "name": "claude-history (jdinkla)",
+    "repo": "https://github.com/jdinkla/claude-history",
+    "github": {
+     "exists": true,
+     "full_name": "jdinkla/agent-history",
+     "license": "Apache-2.0",
+     "pushed_at": "2026-12-03",
+     "language": "Python",
+     "latest_release": null,
+     "archived": false
+    },
+    "license_ok": true,
+    "license_claim": "Apache-2.0",
+    "license_true": "Apache-2.0",
+    "date_off_days": null
+   },
+   {
+    "name": "Claude Code History Viewer (jhlee0409)",
+    "repo": "https://github.com/jhlee0409/claude-code-history-viewer",
+    "github": {
+     "exists": true,
+     "full_name": "jhlee0409/omnilogue",
+     "license": "MIT",
+     "pushed_at": "2026-12-02",
+     "language": "TypeScript",
+     "latest_release": "2026-12-02",
+     "archived": false
+    },
+    "license_ok": true,
+    "license_claim": "MIT",
+    "license_true": "MIT",
+    "date_off_days": null
+   },
+   {
+    "name": "claude-history (m5d215)",
+    "repo": "https://github.com/m5d215/claude-history",
+    "github": {
+     "exists": true,
+     "full_name": "m5d215/claude-history",
+     "license": "none",
+     "pushed_at": "2026-12-02",
+     "language": "Rust",
+     "latest_release": "2026-05-27",
+     "archived": false
+    },
+    "license_claim": null,
+    "license_true": "none",
+    "date_off_days": null
+   },
+   {
+    "name": "claude-history (raine)",
+    "repo": "https://github.com/raine/claude-history",
+    "github": {
+     "exists": true,
+     "full_name": "raine/claude-history",
+     "license": "MIT",
+     "pushed_at": "2026-11-04",
+     "language": "Rust",
+     "latest_release": "2026-11-04",
+     "archived": false
+    },
+    "license_ok": true,
+    "license_claim": "unknown",
+    "license_true": "MIT",
+    "date_off_days": null
+   },
+   {
+    "name": "Claude Code Trace (delexw)",
+    "repo": "https://github.com/delexw/claude-code-trace",
+    "github": {
+     "exists": false
+    }
+   },
+   {
+    "name": "transcript-viewer (juckele)",
+    "repo": "https://github.com/juckele/transcript-viewer",
+    "github": {
+     "exists": true,
+     "full_name": "juckele/transcript-viewer",
+     "license": "MIT",
+     "pushed_at": "2026-11-27",
+     "language": "JavaScript",
+     "latest_release": null,
+     "archived": false
+    },
+    "license_ok": true,
+    "license_claim": "unknown",
+    "license_true": "MIT",
+    "date_off_days": null
+   },
+   {
+    "name": "claude-readback",
+    "repo": "https://github.com/sebseager/claude-readback",
+    "github": {
+     "exists": true,
+     "full_name": "sebseager/claude-readback",
+     "license": "none",
+     "pushed_at": "2026-10-24",
+     "language": "TypeScript",
+     "latest_release": null,
+     "archived": false
+    },
+    "license_claim": null,
+    "license_true": "none",
+    "date_off_days": null
+   },
+   {
+    "name": "Claude Code Chat Explorer",
+    "repo": "https://github.com/drewburchfield/claude-code-chat-explorer",
+    "github": {
+     "exists": true,
+     "full_name": "drewburchfield/claude-code-chat-explorer",
+     "license": "MIT",
+     "pushed_at": "2026-07-29",
+     "language": "JavaScript",
+     "latest_release": null,
+     "archived": false
+    },
+    "license_ok": true,
+    "license_claim": "unknown",
+    "license_true": "MIT",
+    "date_off_days": null
+   },
+   {
+    "name": "claude-history-explorer",
+    "repo": "https://github.com/adewale/claude-history-explorer",
+    "github": {
+     "exists": true,
+     "full_name": "adewale/claude-history-explorer",
+     "license": "none",
+     "pushed_at": "2026-11-05",
+     "language": "Python",
+     "latest_release": "2026-06-09",
+     "archived": false
+    },
+    "license_claim": null,
+    "license_true": "none",
+    "date_off_days": null
+   },
+   {
+    "name": "claude-code-history (S2thend)",
+    "repo": "https://github.com/S2thend/claude-code-history",
+    "github": {
+     "exists": true,
+     "full_name": "S2thend/claude-code-history",
+     "license": "none",
+     "pushed_at": "2026-09-23",
+     "language": "TypeScript",
+     "latest_release": "2026-09-23",
+     "archived": false
+    },
+    "license_claim": null,
+    "license_true": "none",
+    "date_off_days": null
+   },
+   {
+    "name": "claude-archive",
+    "repo": "https://github.com/nickbenes/claude-archive",
+    "github": {
+     "exists": true,
+     "full_name": "nickbenes/claude-archive",
+     "license": "none",
+     "pushed_at": "2026-09-24",
+     "language": "Python",
+     "latest_release": null,
+     "archived": false
+    },
+    "license_claim": null,
+    "license_true": "none",
+    "date_off_days": 23
+   },
+   {
+    "name": "Session Archive (dogukannparlak)",
+    "repo": "https://github.com/dogukannparlak/claude-session-archive",
+    "github": {
+     "exists": true,
+     "full_name": "dogukannparlak/claude-session-archive",
+     "license": "MIT",
+     "pushed_at": "2026-11-29",
+     "language": "Python",
+     "latest_release": "2026-11-07",
+     "archived": false
+    },
+    "license_ok": true,
+    "license_claim": "unknown",
+    "license_true": "MIT",
+    "date_off_days": null
+   },
+   {
+    "name": "Claude Transcript Viewer (WiseeCarrot)",
+    "repo": "https://github.com/WiseeCarrot/claude-transcript-viewer",
+    "github": {
+     "exists": true,
+     "full_name": "WiseeCarrot/claude-transcript-viewer",
+     "license": "MIT",
+     "pushed_at": "2026-08-16",
+     "language": "Rust",
+     "latest_release": "2026-08-16",
+     "archived": false
+    },
+    "license_ok": true,
+    "license_claim": "unknown",
+    "license_true": "MIT",
+    "date_off_days": null
+   },
+   {
+    "name": "claude.sessions",
+    "repo": "https://github.com/fernandokarnagi/claude.sessions",
+    "github": {
+     "exists": true,
+     "full_name": "fernandokarnagi/claude.sessions",
+     "license": "none",
+     "pushed_at": "2026-12-05",
+     "language": "Python",
+     "latest_release": null,
+     "archived": false
+    },
+    "license_claim": null,
+    "license_true": "none",
+    "date_off_days": null
+   },
+   {
+    "name": "Claude Code Chat Viewer (hitmman55)",
+    "repo": "https://github.com/hitmman55/claude-code-chat-viewer",
+    "github": {
+     "exists": true,
+     "full_name": "hitmman55/claude-code-transcript-viewer",
+     "license": "Unlicense",
+     "pushed_at": "2026-12-02",
+     "language": "HTML",
+     "latest_release": "2026-12-02",
+     "archived": false
+    },
+    "license_ok": true,
+    "license_claim": "unknown",
+    "license_true": "Unlicense",
+    "date_off_days": null
+   },
+   {
+    "name": "Claude Code Transcript Viewer (ly4096x)",
+    "repo": "https://github.com/ly4096x/ClaudeCodeTranscriptViewer",
+    "github": {
+     "exists": true,
+     "full_name": "ly4096x/ClaudeCodeTranscriptViewer",
+     "license": "GPL-3.0",
+     "pushed_at": "2026-09-15",
+     "language": "JavaScript",
+     "latest_release": null,
+     "archived": false
+    },
+    "license_ok": true,
+    "license_claim": "unknown",
+    "license_true": "GPL-3.0",
+    "date_off_days": null
+   },
+   {
+    "name": "claude-code-sessions (kmizzi)",
+    "repo": "https://github.com/kmizzi/claude-code-sessions",
+    "github": {
+     "exists": true,
+     "full_name": "kmizzi/claude-code-sessions",
+     "license": "MIT",
+     "pushed_at": "2026-11-30",
+     "language": "TypeScript",
+     "latest_release": null,
+     "archived": false
+    },
+    "license_ok": true,
+    "license_claim": "unknown",
+    "license_true": "MIT",
+    "date_off_days": null
+   },
+   {
+    "name": "Session Browser (mpankaj151)",
+    "repo": "https://github.com/mpankaj151/session-browser",
+    "github": {
+     "exists": true,
+     "full_name": "mpankaj151/session-browser",
+     "license": "MIT",
+     "pushed_at": "2026-12-03",
+     "language": "Python",
+     "latest_release": "2026-09-11",
+     "archived": false
+    },
+    "license_ok": true,
+    "license_claim": "unknown",
+    "license_true": "MIT",
+    "date_off_days": null
+   },
+   {
+    "name": "claude-sessions (azer1ghost)",
+    "repo": "https://github.com/azer1ghost/claude-sessions",
+    "github": {
+     "exists": true,
+     "full_name": "azer1ghost/claude-sessions",
+     "license": "MIT",
+     "pushed_at": "2026-09-30",
+     "language": "JavaScript",
+     "latest_release": null,
+     "archived": false
+    },
+    "license_ok": true,
+    "license_claim": "unknown",
+    "license_true": "MIT",
+    "date_off_days": null
+   }
+  ],
+  "citations": 39,
+  "cited_urls": 23,
+  "code_execution_calls": 8,
+  "nested_tool_calls": 6,
+  "words": 1578
+ },
+ "opus-medium-direct": {
+  "tools": [
+   {
+    "name": "claude-code-log",
+    "repo": "https://github.com/daaain/claude-code-log",
+    "github": {
+     "exists": true,
+     "full_name": "daaain/claude-code-log",
+     "license": "MIT",
+     "pushed_at": "2026-12-05",
+     "language": "Python",
+     "latest_release": "2026-11-15",
+     "archived": false
+    },
+    "license_ok": true,
+    "license_claim": "MIT",
+    "license_true": "MIT",
+    "date_off_days": 9
+   },
+   {
+    "name": "ccusage",
+    "repo": "https://github.com/ryoppippi/ccusage",
+    "github": {
+     "exists": true,
+     "full_name": "ccusage/ccusage",
+     "license": "MIT",
+     "pushed_at": "2026-12-05",
+     "language": "Rust",
+     "latest_release": "2026-11-25",
+     "archived": false
+    },
+    "license_ok": true,
+    "license_claim": "MIT",
+    "license_true": "MIT",
+    "date_off_days": 0
+   },
+   {
+    "name": "Claude Code History Viewer (Omnilogue)",
+    "repo": "https://github.com/jhlee0409/claude-code-history-viewer",
+    "github": {
+     "exists": true,
+     "full_name": "jhlee0409/omnilogue",
+     "license": "MIT",
+     "pushed_at": "2026-12-02",
+     "language": "TypeScript",
+     "latest_release": "2026-12-02",
+     "archived": false
+    },
+    "license_ok": true,
+    "license_claim": "MIT",
+    "license_true": "MIT",
+    "date_off_days": null
+   },
+   {
+    "name": "claude-devtools",
+    "repo": "https://github.com/matt1398/claude-devtools",
+    "github": {
+     "exists": true,
+     "full_name": "matt1398/claude-devtools",
+     "license": "MIT",
+     "pushed_at": "2026-11-28",
+     "language": "TypeScript",
+     "latest_release": "2026-05-13",
+     "archived": false
+    },
+    "license_ok": true,
+    "license_claim": "MIT",
+    "license_true": "MIT",
+    "date_off_days": 0
+   },
+   {
+    "name": "claude-code-transcripts",
+    "repo": "https://github.com/simonw/claude-code-transcripts",
+    "github": {
+     "exists": true,
+     "full_name": "simonw/claude-code-transcripts",
+     "license": "Apache-2.0",
+     "pushed_at": "2026-02-12",
+     "language": "Python",
+     "latest_release": "2026-01-25",
+     "archived": false
+    },
+    "license_ok": true,
+    "license_claim": "Apache-2.0",
+    "license_true": "Apache-2.0",
+    "date_off_days": 0
+   },
+   {
+    "name": "claude-conversation-extractor",
+    "repo": "https://github.com/ZeroSumQuant/claude-conversation-extractor",
+    "github": {
+     "exists": true,
+     "full_name": "ZeroSumQuant/claude-conversation-extractor",
+     "license": "MIT",
+     "pushed_at": "2026-01-02",
+     "language": "Python",
+     "latest_release": "2025-09-16",
+     "archived": false
+    },
+    "license_ok": true,
+    "license_claim": "MIT",
+    "license_true": "MIT",
+    "date_off_days": 0
+   },
+   {
+    "name": "Sniffly",
+    "repo": "https://github.com/chiphuyen/sniffly",
+    "github": {
+     "exists": true,
+     "full_name": "chiphuyen/sniffly",
+     "license": "MIT",
+     "pushed_at": "2025-08-08",
+     "language": "Python",
+     "latest_release": null,
+     "archived": false
+    },
+    "license_ok": true,
+    "license_claim": "MIT",
+    "license_true": "MIT",
+    "date_off_days": 0
+   },
+   {
+    "name": "Claude Code Trace",
+    "repo": "https://github.com/delexw/claude-code-trace",
+    "github": {
+     "exists": false
+    }
+   },
+   {
+    "name": "claude-code-transcript-viewer",
+    "repo": "https://github.com/hitmman55/claude-code-transcript-viewer",
+    "github": {
+     "exists": true,
+     "full_name": "hitmman55/claude-code-transcript-viewer",
+     "license": "Unlicense",
+     "pushed_at": "2026-12-02",
+     "language": "HTML",
+     "latest_release": "2026-12-02",
+     "archived": false
+    },
+    "license_ok": true,
+    "license_claim": "unknown",
+    "license_true": "Unlicense",
+    "date_off_days": 0
+   },
+   {
+    "name": "Claude Transcript Viewer",
+    "repo": "https://github.com/WiseeCarrot/claude-transcript-viewer",
+    "github": {
+     "exists": true,
+     "full_name": "WiseeCarrot/claude-transcript-viewer",
+     "license": "MIT",
+     "pushed_at": "2026-08-16",
+     "language": "Rust",
+     "latest_release": "2026-08-16",
+     "archived": false
+    },
+    "license_ok": true,
+    "license_claim": "unknown",
+    "license_true": "MIT",
+    "date_off_days": null
+   },
+   {
+    "name": "transcript-viewer",
+    "repo": "https://github.com/juckele/transcript-viewer",
+    "github": {
+     "exists": true,
+     "full_name": "juckele/transcript-viewer",
+     "license": "MIT",
+     "pushed_at": "2026-11-27",
+     "language": "JavaScript",
+     "latest_release": null,
+     "archived": false
+    },
+    "license_ok": true,
+    "license_claim": "unknown",
+    "license_true": "MIT",
+    "date_off_days": null
+   },
+   {
+    "name": "Transcript Reader",
+    "repo": "https://github.com/ivorpad/transcript-reader",
+    "github": {
+     "exists": true,
+     "full_name": "ivorpad/transcript-reader",
+     "license": "none",
+     "pushed_at": "2026-09-09",
+     "language": "TypeScript",
+     "latest_release": null,
+     "archived": false
+    },
+    "license_claim": null,
+    "license_true": "none",
+    "date_off_days": null
+   },
+   {
+    "name": "JsonlViewer",
+    "repo": "https://github.com/sourceit/jsonlViewer",
+    "github": {
+     "exists": true,
+     "full_name": "sourceit/jsonlViewer",
+     "license": "none",
+     "pushed_at": "2026-10-01",
+     "language": "HTML",
+     "latest_release": null,
+     "archived": false
+    },
+    "license_claim": null,
+    "license_true": "none",
+    "date_off_days": null
+   },
+   {
+    "name": "Claude Sessions Dashboard",
+    "repo": "https://github.com/fernandokarnagi/claude.sessions",
+    "github": {
+     "exists": true,
+     "full_name": "fernandokarnagi/claude.sessions",
+     "license": "none",
+     "pushed_at": "2026-12-05",
+     "language": "Python",
+     "latest_release": null,
+     "archived": false
+    },
+    "license_claim": null,
+    "license_true": "none",
+    "date_off_days": null
+   }
+  ],
+  "citations": 39,
+  "cited_urls": 27,
+  "code_execution_calls": 0,
+  "nested_tool_calls": 0,
+  "words": 1039
+ },
+ "opus-medium": {
+  "tools": [
+   {
+    "name": "claude-code-log",
+    "repo": "https://github.com/daaain/claude-code-log",
+    "github": {
+     "exists": true,
+     "full_name": "daaain/claude-code-log",
+     "license": "MIT",
+     "pushed_at": "2026-12-05",
+     "language": "Python",
+     "latest_release": "2026-11-15",
+     "archived": false
+    },
+    "license_ok": true,
+    "license_claim": "MIT",
+    "license_true": "MIT",
+    "date_off_days": 41
+   },
+   {
+    "name": "claude-code-transcripts",
+    "repo": "https://github.com/simonw/claude-code-transcripts",
+    "github": {
+     "exists": true,
+     "full_name": "simonw/claude-code-transcripts",
+     "license": "Apache-2.0",
+     "pushed_at": "2026-02-12",
+     "language": "Python",
+     "latest_release": "2026-01-25",
+     "archived": false
+    },
+    "license_ok": true,
+    "license_claim": "Apache-2.0",
+    "license_true": "Apache-2.0",
+    "date_off_days": null
+   },
+   {
+    "name": "ccusage",
+    "repo": "https://github.com/ccusage/ccusage",
+    "github": {
+     "exists": true,
+     "full_name": "ccusage/ccusage",
+     "license": "MIT",
+     "pushed_at": "2026-12-05",
+     "language": "Rust",
+     "latest_release": "2026-11-25",
+     "archived": false
+    },
+    "license_ok": true,
+    "license_claim": "MIT",
+    "license_true": "MIT",
+    "date_off_days": null
+   },
+   {
+    "name": "claude-conversation-extractor",
+    "repo": "https://github.com/ZeroSumQuant/claude-conversation-extractor",
+    "github": {
+     "exists": true,
+     "full_name": "ZeroSumQuant/claude-conversation-extractor",
+     "license": "MIT",
+     "pushed_at": "2026-01-02",
+     "language": "Python",
+     "latest_release": "2025-09-16",
+     "archived": false
+    },
+    "license_ok": true,
+    "license_claim": "MIT",
+    "license_true": "MIT",
+    "date_off_days": null
+   },
+   {
+    "name": "cclogviewer",
+    "repo": "https://github.com/Brads3290/cclogviewer",
+    "github": {
+     "exists": true,
+     "full_name": "Brads3290/cclogviewer",
+     "license": "MIT",
+     "pushed_at": "2025-08-08",
+     "language": "Go",
+     "latest_release": null,
+     "archived": false
+    },
+    "license_ok": true,
+    "license_claim": "unknown",
+    "license_true": "MIT",
+    "date_off_days": null
+   },
+   {
+    "name": "claude-history-explorer",
+    "repo": "https://github.com/adewale/claude-history-explorer",
+    "github": {
+     "exists": true,
+     "full_name": "adewale/claude-history-explorer",
+     "license": "none",
+     "pushed_at": "2026-11-05",
+     "language": "Python",
+     "latest_release": "2026-06-09",
+     "archived": false
+    },
+    "license_claim": null,
+    "license_true": "none",
+    "date_off_days": null
+   },
+   {
+    "name": "claude-code-chat-explorer",
+    "repo": "https://github.com/drewburchfield/claude-code-chat-explorer",
+    "github": {
+     "exists": true,
+     "full_name": "drewburchfield/claude-code-chat-explorer",
+     "license": "MIT",
+     "pushed_at": "2026-07-29",
+     "language": "JavaScript",
+     "latest_release": null,
+     "archived": false
+    },
+    "license_ok": true,
+    "license_claim": "MIT",
+    "license_true": "MIT",
+    "date_off_days": null
+   },
+   {
+    "name": "claude-code-history",
+    "repo": "https://github.com/S2thend/claude-code-history",
+    "github": {
+     "exists": true,
+     "full_name": "S2thend/claude-code-history",
+     "license": "none",
+     "pushed_at": "2026-09-23",
+     "language": "TypeScript",
+     "latest_release": "2026-09-23",
+     "archived": false
+    },
+    "license_claim": null,
+    "license_true": "none",
+    "date_off_days": null
+   },
+   {
+    "name": "claude-code-history-viewer",
+    "repo": "https://github.com/yanicklandry/claude-code-history-viewer",
+    "github": {
+     "exists": true,
+     "full_name": "yanicklandry/claude-code-history-viewer",
+     "license": "none",
+     "pushed_at": "2025-11-27",
+     "language": "JavaScript",
+     "latest_release": null,
+     "archived": false
+    },
+    "license_claim": null,
+    "license_true": "none",
+    "date_off_days": null
+   },
+   {
+    "name": "claude-transcript-viewer",
+    "repo": "https://github.com/WiseeCarrot/claude-transcript-viewer",
+    "github": {
+     "exists": true,
+     "full_name": "WiseeCarrot/claude-transcript-viewer",
+     "license": "MIT",
+     "pushed_at": "2026-08-16",
+     "language": "Rust",
+     "latest_release": "2026-08-16",
+     "archived": false
+    },
+    "license_ok": true,
+    "license_claim": "unknown",
+    "license_true": "MIT",
+    "date_off_days": null
+   },
+   {
+    "name": "claude-code-trace",
+    "repo": "https://github.com/delexw/claude-code-trace",
+    "github": {
+     "exists": false
+    }
+   },
+   {
+    "name": "claude-code-viewer",
+    "repo": "https://github.com/d-kimuson/claude-code-viewer",
+    "github": {
+     "exists": true,
+     "full_name": "d-kimuson/claude-code-viewer",
+     "license": "MIT",
+     "pushed_at": "2026-08-18",
+     "language": "TypeScript",
+     "latest_release": "2026-08-18",
+     "archived": false
+    },
+    "license_ok": true,
+    "license_claim": "unknown",
+    "license_true": "MIT",
+    "date_off_days": null
+   },
+   {
+    "name": "claude-session-manager-tui",
+    "repo": "https://github.com/borball/claude-session-manager-tui",
+    "github": {
+     "exists": true,
+     "full_name": "borball/claude-session-manager-tui",
+     "license": "none",
+     "pushed_at": "2026-04-01",
+     "language": "Go",
+     "latest_release": null,
+     "archived": false
+    },
+    "license_claim": null,
+    "license_true": "none",
+    "date_off_days": 0
+   },
+   {
+    "name": "claude-code-archiver",
+    "repo": "https://github.com/skydiver/claude-code-archiver",
+    "github": {
+     "exists": true,
+     "full_name": "skydiver/claude-code-archiver",
+     "license": "MIT",
+     "pushed_at": "2026-02-03",
+     "language": "JavaScript",
+     "latest_release": null,
+     "archived": false
+    },
+    "license_ok": true,
+    "license_claim": "unknown",
+    "license_true": "MIT",
+    "date_off_days": null
+   },
+   {
+    "name": "claude-code-chat-history-viewer",
+    "repo": "https://github.com/Kirushanthan03/claude-code-chat-history-viewer",
+    "github": {
+     "exists": true,
+     "full_name": "Kirushanthan03/claude-code-chat-history-viewer",
+     "license": "MIT",
+     "pushed_at": "2026-01-27",
+     "language": "Python",
+     "latest_release": null,
+     "archived": false
+    },
+    "license_ok": true,
+    "license_claim": "unknown",
+    "license_true": "MIT",
+    "date_off_days": 4
+   },
+   {
+    "name": "claude-code-transcript-viewer",
+    "repo": "https://github.com/hitmman55/claude-code-transcript-viewer",
+    "github": {
+     "exists": true,
+     "full_name": "hitmman55/claude-code-transcript-viewer",
+     "license": "Unlicense",
+     "pushed_at": "2026-12-02",
+     "language": "HTML",
+     "latest_release": "2026-12-02",
+     "archived": false
+    },
+    "license_ok": true,
+    "license_claim": "unknown",
+    "license_true": "Unlicense",
+    "date_off_days": 0
+   }
+  ],
+  "citations": 0,
+  "cited_urls": 0,
+  "code_execution_calls": 25,
+  "nested_tool_calls": 15,
+  "words": 950
+ },
+ "sonnet-high": {
+  "tools": [
+   {
+    "name": "claude-code-transcripts",
+    "repo": "https://github.com/simonw/claude-code-transcripts",
+    "github": {
+     "exists": true,
+     "full_name": "simonw/claude-code-transcripts",
+     "license": "Apache-2.0",
+     "pushed_at": "2026-02-12",
+     "language": "Python",
+     "latest_release": "2026-01-25",
+     "archived": false
+    },
+    "license_ok": true,
+    "license_claim": "Apache-2.0",
+    "license_true": "Apache-2.0",
+    "date_off_days": null
+   },
+   {
+    "name": "claude-code-log",
+    "repo": "https://github.com/daaain/claude-code-log",
+    "github": {
+     "exists": true,
+     "full_name": "daaain/claude-code-log",
+     "license": "MIT",
+     "pushed_at": "2026-12-05",
+     "language": "Python",
+     "latest_release": "2026-11-15",
+     "archived": false
+    },
+    "license_ok": true,
+    "license_claim": "MIT",
+    "license_true": "MIT",
+    "date_off_days": null
+   },
+   {
+    "name": "claude-history",
+    "repo": "https://github.com/raine/claude-history",
+    "github": {
+     "exists": true,
+     "full_name": "raine/claude-history",
+     "license": "MIT",
+     "pushed_at": "2026-11-04",
+     "language": "Rust",
+     "latest_release": "2026-11-04",
+     "archived": false
+    },
+    "license_ok": true,
+    "license_claim": "MIT",
+    "license_true": "MIT",
+    "date_off_days": null
+   },
+   {
+    "name": "claude-code-viewer",
+    "repo": "https://github.com/d-kimuson/claude-code-viewer",
+    "github": {
+     "exists": true,
+     "full_name": "d-kimuson/claude-code-viewer",
+     "license": "MIT",
+     "pushed_at": "2026-08-18",
+     "language": "TypeScript",
+     "latest_release": "2026-08-18",
+     "archived": false
+    },
+    "license_ok": true,
+    "license_claim": "MIT",
+    "license_true": "MIT",
+    "date_off_days": null
+   },
+   {
+    "name": "claude-code-trace",
+    "repo": "https://github.com/delexw/claude-code-trace",
+    "github": {
+     "exists": false
+    }
+   },
+   {
+    "name": "claude-historian-mcp",
+    "repo": "https://github.com/Vvkmnn/claude-historian-mcp",
+    "github": {
+     "exists": true,
+     "full_name": "Vvkmnn/claude-historian-mcp",
+     "license": "MIT",
+     "pushed_at": "2026-11-02",
+     "language": "TypeScript",
+     "latest_release": null,
+     "archived": false
+    },
+    "license_ok": true,
+    "license_claim": "MIT",
+    "license_true": "MIT",
+    "date_off_days": null
+   },
+   {
+    "name": "coding_agent_session_search",
+    "repo": "https://github.com/Dicklesworthstone/coding_agent_session_search",
+    "github": {
+     "exists": true,
+     "full_name": "Dicklesworthstone/coding_agent_session_search",
+     "license": "NOASSERTION",
+     "pushed_at": "2026-12-05",
+     "language": "Rust",
+     "latest_release": "2026-11-05",
+     "archived": false
+    },
+    "license_claim": null,
+    "license_true": "NOASSERTION",
+    "date_off_days": null
+   },
+   {
+    "name": "tx",
+    "repo": "https://github.com/chad-loder/tx",
+    "github": {
+     "exists": true,
+     "full_name": "chad-loder/tx",
+     "license": "MIT",
+     "pushed_at": "2026-09-18",
+     "language": "Python",
+     "latest_release": null,
+     "archived": false
+    },
+    "license_ok": true,
+    "license_claim": "unknown",
+    "license_true": "MIT",
+    "date_off_days": null
+   },
+   {
+    "name": "cc-session-tool",
+    "repo": "https://github.com/mgacy/cc-session-tool",
+    "github": {
+     "exists": true,
+     "full_name": "mgacy/cc-session-tool",
+     "license": "none",
+     "pushed_at": "2026-11-23",
+     "language": "TypeScript",
+     "latest_release": "2026-11-23",
+     "archived": false
+    },
+    "license_claim": null,
+    "license_true": "none",
+    "date_off_days": null
+   },
+   {
+    "name": "claude-code-sessions",
+    "repo": "https://github.com/kmizzi/claude-code-sessions",
+    "github": {
+     "exists": true,
+     "full_name": "kmizzi/claude-code-sessions",
+     "license": "MIT",
+     "pushed_at": "2026-11-30",
+     "language": "TypeScript",
+     "latest_release": null,
+     "archived": false
+    },
+    "license_ok": true,
+    "license_claim": "unknown",
+    "license_true": "MIT",
+    "date_off_days": 235
+   },
+   {
+    "name": "lastword",
+    "repo": "https://github.com/kxzongoing/lastword",
+    "github": {
+     "exists": true,
+     "full_name": "kxzongoing/lastword",
+     "license": "MIT",
+     "pushed_at": "2026-11-29",
+     "language": "Python",
+     "latest_release": "2026-11-29",
+     "archived": false
+    },
+    "license_ok": true,
+    "license_claim": "unknown",
+    "license_true": "MIT",
+    "date_off_days": null
+   },
+   {
+    "name": "claude-code-transcript-viewer",
+    "repo": "https://github.com/hitmman55/claude-code-transcript-viewer",
+    "github": {
+     "exists": true,
+     "full_name": "hitmman55/claude-code-transcript-viewer",
+     "license": "Unlicense",
+     "pushed_at": "2026-12-02",
+     "language": "HTML",
+     "latest_release": "2026-12-02",
+     "archived": false
+    },
+    "license_ok": true,
+    "license_claim": "unknown",
+    "license_true": "Unlicense",
+    "date_off_days": null
+   }
+  ],
+  "citations": 0,
+  "cited_urls": 0,
+  "code_execution_calls": 14,
+  "nested_tool_calls": 20,
+  "words": 870
+ }
+}

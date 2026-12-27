@@ -1,0 +1,18 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": "low",
+ "latency_s": 6.35,
+ "stop_reason": "end_turn",
+ "usage": {
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "input_tokens": 3608,
+  "output_tokens": 1527
+ },
+ "cost_usd": 0.001124,
+ "text": "The Agent SDK billed the prepaid credit correctly and was the cheapest of the three ways tested for this fix. With the profile set, its runs billed the credit. With an empty config folder, a run without the profile failed with \"Not logged in\" rather than falling back to the claude.ai Pro login. Opus cost $0.055 for the fix, against $0.065 on Managed Agents and $0.0715 with `claude -p`, though it took 10 turns. Haiku fixed the same task for $0.0015 and passed all tests. Code enforced the rules: a hook blocked an attempted edit to the test file, and the output was typed JSON. This rests on one small task, and total trial spend was $0.06.",
+ "id": "msg_011ChisKU5xcq1s8JnnooqQi",
+ "config": "haiku-low",
+ "task": "summary",
+ "rep": 0
+}

@@ -1,0 +1,19 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": "low",
+ "latency_s": 5.04,
+ "stop_reason": "end_turn",
+ "usage": {
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "input_tokens": 825,
+  "output_tokens": 633
+ },
+ "cost_usd": 0.00798,
+ "text": "{\"items\":[{\"owner\":\"Omar Haddad\",\"task\":\"Send the revised quote to Delta Foods\",\"due\":\"2026-11-10\"},{\"owner\":\"Maya Cohen\",\"task\":\"Book the venue for the offsite\",\"due\":\"2026-11-13\"},{\"owner\":\"Lena Park\",\"task\":\"Review Omar's quote before it goes out\",\"due\":\"2026-11-06\"},{\"owner\":\"Priya\",\"task\":\"Update the onboarding doc\",\"due\":\"2026-11-30\"},{\"owner\":\"Omar Haddad\",\"task\":\"Look into the CRM export bug\",\"due\":\"2026-11-13\"},{\"owner\":\"Lena Park\",\"task\":\"Complete the client survey draft\",\"due\":\"2026-11-19\"}]}",
+ "id": "msg_011Chiszg9qMX8ALY4e21VcD",
+ "served_model": "claude-sonnet-5-5",
+ "config": "sonnet-low",
+ "task": "extract",
+ "rep": 0
+}

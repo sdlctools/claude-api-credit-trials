@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": "high",
+ "latency_s": 16.47,
+ "stop_reason": "end_turn",
+ "usage": {
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "input_tokens": 430,
+  "output_tokens": 3876
+ },
+ "cost_usd": 0.001981,
+ "text": "```python\n\"\"\"Parse compact duration strings such as ``\"1d2h30m\"`` into whole seconds.\n\nGrammar (informal):\n    duration  := WS* component (WS* component)* WS*\n    component := number unit\n    number    := DIGITS | DIGITS \".\" DIGITS\n    unit      := one of d, h, m, s (case-insensitive)\n\nUnits must appear in strictly descending order (d, h, m, s) and at most once\neach. Whitespace means the ASCII whitespace characters space, tab, newline,\ncarriage return, form feed and vertical tab. Arithmetic is exact (via\n``fractions.Fraction``), so fractional components never suffer float rounding.\n\"\"\"\n\nimport re\nfrom fractions import Fraction\n\n__all__ = [\"parse_duration\"]\n\n_WS = r\"[ \\t\\n\\r\\f\\v]*\"\n_NUMBER = r\"[0-9]+(?:\\.[0-9]+)?\"\n_COMPONENT = rf\"({_NUMBER})([dhmsDHMS])\"\n\n# Whole input: optional whitespace, one or more components separated by\n# optional whitespace, optional trailing whitespace.\n_DURATION_RE = re.compile(rf\"{_WS}{_COMPONENT}(?:{_WS}{_COMPONENT})*{_WS}\")\n_COMPONENT_RE = re.compile(_COMPONENT)\n\n_UNIT_SECONDS = {\"d\": 86400, \"h\": 3600, \"m\": 60, \"s\": 1}\n_UNIT_RANK = {\"d\": 0, \"h\": 1, \"m\": 2, \"s\": 3}\n\n\ndef parse_duration(text):\n    \"\"\"Return the duration described by ``text`` as a whole number of seconds.\n\n    Raises:\n        TypeError: if ``text`` is not a ``str``.\n        ValueError: if ``text`` is not a valid duration, including the empty\n            string, whitespace-only strings, out-of-order or repeated units,\n            and fractional totals that are not whole seconds.\n    \"\"\"\n    if not isinstance(text, str):\n        raise TypeError(\n            f\"parse_duration() expects str, not {type(text).__name__}\"\n        )\n\n    if _DURATION_RE.fullmatch(text) is None:\n        raise ValueError(f\"invalid duration: {text!r}\")\n\n    total = Fraction(0)\n    previous_rank = -1\n\n    for match in _COMPONENT_RE.finditer(text):\n        number, unit = match.group(1), match.group(2).lower()\n\n        rank = _UNIT_RANK[unit]\n        if rank <= previous_rank:\n            raise ValueError(\n                f\"units must be strictly descending (d, h, m, s) \"\n                f\"and appear at most once: {text!r}\"\n            )\n        previous_rank = rank\n\n        total += Fraction(number) * _UNIT_SECONDS[unit]\n\n    if total.denominator != 1:\n        raise ValueError(f\"duration is not a whole number of seconds: {text!r}\")\n\n    return int(total)\n```",
+ "id": "msg_011Chisp57QJ5Nj4audW59nb",
+ "served_model": "claude-haiku-5-5",
+ "config": "haiku-high",
+ "task": "durations",
+ "rep": 1
+}

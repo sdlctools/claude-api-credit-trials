@@ -1,0 +1,32 @@
+{"set": "short", "i": 0, "speed_req": "fast", "speed": "fast", "ttfb": 0.51, "t_block": 0.513, "t_text": 0.562, "secs": 0.875, "otps": 287.2, "out": 104, "cost": 0.004464, "ok": true, "error": null}
+{"set": "short", "i": 0, "speed_req": "standard", "speed": "standard", "ttfb": 0.568, "t_block": 0.568, "t_text": 0.568, "secs": 1.455, "otps": 86.8, "out": 77, "cost": 0.001692, "ok": true, "error": null}
+{"set": "short", "i": 1, "speed_req": "standard", "speed": "standard", "ttfb": 0.65, "t_block": 0.65, "t_text": 0.652, "secs": 1.444, "otps": 120.9, "out": 96, "cost": 0.002072, "ok": true, "error": null}
+{"set": "short", "i": 1, "speed_req": "fast", "speed": "fast", "ttfb": 0.803, "t_block": 0.803, "t_text": 0.803, "secs": 1.221, "otps": 253.8, "out": 106, "cost": 0.004544, "ok": true, "error": null}
+{"set": "short", "i": 2, "speed_req": "fast", "speed": "fast", "ttfb": 0.492, "t_block": 0.492, "t_text": 0.492, "secs": 0.908, "otps": 255.2, "out": 106, "cost": 0.004544, "ok": true, "error": null}
+{"set": "short", "i": 2, "speed_req": "standard", "speed": "standard", "ttfb": 0.689, "t_block": 0.689, "t_text": 0.689, "secs": 1.58, "otps": 105.5, "out": 94, "cost": 0.002032, "ok": true, "error": null}
+{"set": "long", "i": 0, "speed_req": "fast", "speed": "fast", "ttfb": 0.497, "t_block": 0.497, "t_text": 3.152, "secs": 14.502, "otps": 379.7, "out": 5318, "cost": 0.214928, "ok": true, "error": null}
+{"set": "long", "i": 0, "speed_req": "standard", "speed": "standard", "ttfb": 0.928, "t_block": 0.928, "t_text": 6.687, "secs": 34.15, "otps": 136.4, "out": 4530, "cost": 0.091704, "ok": true, "error": null}
+{"set": "long", "i": 1, "speed_req": "standard", "speed": "standard", "ttfb": 1.022, "t_block": 1.023, "t_text": 5.478, "secs": 32.585, "otps": 137.4, "out": 4338, "cost": 0.087864, "ok": true, "error": null}
+{"set": "long", "i": 1, "speed_req": "fast", "speed": "fast", "ttfb": 0.504, "t_block": 0.504, "t_text": 3.884, "secs": 15.005, "otps": 378.5, "out": 5489, "cost": 0.221768, "ok": true, "error": null}
+{"set": "long", "i": 2, "speed_req": "fast", "speed": "fast", "ttfb": 0.696, "t_block": 0.696, "t_text": 2.793, "secs": 14.125, "otps": 379.6, "out": 5098, "cost": 0.206128, "ok": true, "error": null}
+{"set": "long", "i": 2, "speed_req": "standard", "speed": "standard", "ttfb": 1.155, "t_block": 1.155, "t_text": 10.868, "secs": 39.627, "otps": 135.9, "out": 5228, "cost": 0.105664, "ok": true, "error": null}
+{"set": "cache", "i": 0, "speed_req": "standard", "speed": "standard", "ttfb": 1.765, "t_block": 1.765, "t_text": 1.765, "secs": 1.772, "otps": 1103.8, "out": 8, "cost": 0.051444, "ok": true, "error": null}
+   cache read/write: 0 10240
+{"set": "cache", "i": 1, "speed_req": "standard", "speed": "standard", "ttfb": 1.532, "t_block": 1.532, "t_text": 1.532, "secs": 1.533, "otps": 5627.3, "out": 8, "cost": 0.002296, "ok": true, "error": null}
+   cache read/write: 10240 0
+{"set": "cache", "i": 2, "speed_req": "fast", "speed": "fast", "ttfb": 0.536, "t_block": 0.536, "t_text": 0.536, "secs": 0.537, "otps": 5931.8, "out": 8, "cost": 0.102896, "ok": true, "error": null}
+   cache read/write: 0 10240
+{"set": "cache", "i": 3, "speed_req": "fast", "speed": "fast", "ttfb": 0.839, "t_block": 0.839, "t_text": 0.839, "secs": 0.841, "otps": 3172.8, "out": 8, "cost": 0.0046, "ok": true, "error": null}
+   cache read/write: 10240 0
+{"set": "cache", "i": 4, "speed_req": "standard", "speed": "standard", "ttfb": 1.584, "t_block": 1.584, "t_text": 1.584, "secs": 1.587, "otps": 2841.1, "out": 8, "cost": 0.002292, "ok": true, "error": null}
+   cache read/write: 10240 0
+{"set": "cache", "i": 10, "speed_req": "fast", "speed": "fast", "ttfb": 0.551, "t_block": 0.552, "t_text": 0.552, "secs": 0.572, "otps": 385.6, "out": 8, "cost": 0.102898, "ok": true, "error": null}
+   cache read/write: 0 10241
+{"set": "cache", "i": 11, "speed_req": "fast", "speed": "fast", "ttfb": 0.538, "t_block": 0.538, "t_text": 0.538, "secs": 0.541, "otps": 2569.9, "out": 8, "cost": 0.004584, "ok": true, "error": null}
+   cache read/write: 10241 0
+{"set": "cache", "i": 12, "speed_req": "standard", "speed": "standard", "ttfb": 0.868, "t_block": 0.868, "t_text": 0.868, "secs": 0.871, "otps": 2280.0, "out": 8, "cost": 0.051457, "ok": true, "error": null}
+   cache read/write: 0 10241
+{"set": "cache", "i": 13, "speed_req": "standard", "speed": "standard", "ttfb": 1.342, "t_block": 1.342, "t_text": 1.342, "secs": 1.343, "otps": 7986.6, "out": 8, "cost": 0.0023, "ok": true, "error": null}
+   cache read/write: 10241 0
+{"set": "cache", "i": 14, "speed_req": "fast", "speed": "fast", "ttfb": 0.528, "t_block": 0.529, "t_text": 0.529, "secs": 0.531, "otps": 2929.8, "out": 8, "cost": 0.004584, "ok": true, "error": null}
+   cache read/write: 10241 0

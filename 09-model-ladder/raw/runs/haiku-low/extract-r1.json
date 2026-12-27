@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": "low",
+ "latency_s": 3.98,
+ "stop_reason": "end_turn",
+ "usage": {
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "input_tokens": 825,
+  "output_tokens": 911
+ },
+ "cost_usd": 0.000538,
+ "text": "{\"items\":[{\"owner\":\"Omar Haddad\",\"task\":\"Send revised quote to Delta Foods\",\"due\":\"2026-11-10\"},{\"owner\":\"Maya Cohen\",\"task\":\"Book the venue for the offsite\",\"due\":\"2026-11-13\"},{\"owner\":\"Lena Park\",\"task\":\"Review Omar's quote before it goes out\",\"due\":\"2026-11-06\"},{\"owner\":\"Priya\",\"task\":\"Update the onboarding doc\",\"due\":\"2026-11-30\"},{\"owner\":\"Omar Haddad\",\"task\":\"Look into the CRM export bug\",\"due\":\"2026-11-13\"},{\"owner\":\"Lena Park\",\"task\":\"Draft the client survey\",\"due\":\"2026-11-19\"}]}",
+ "id": "msg_011ChisnqqfKkwCKTejvBh1B",
+ "served_model": "claude-haiku-5-5",
+ "config": "haiku-low",
+ "task": "extract",
+ "rep": 1
+}

@@ -1,0 +1,19 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": "high",
+ "latency_s": 12.73,
+ "stop_reason": "end_turn",
+ "usage": {
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "input_tokens": 430,
+  "output_tokens": 1655
+ },
+ "cost_usd": 0.01741,
+ "text": "```python\n\"\"\"Parse compact duration strings such as ``\"1h30m\"`` into whole seconds.\"\"\"\n\nimport re\nfrom fractions import Fraction\n\n__all__ = [\"parse_duration\"]\n\n_UNIT_SECONDS = {\"d\": 86400, \"h\": 3600, \"m\": 60, \"s\": 1}\n_UNIT_ORDER = {\"d\": 0, \"h\": 1, \"m\": 2, \"s\": 3}\n\n# Explicit ASCII classes: avoids Unicode digits and case-folding quirks\n# (e.g. re.IGNORECASE would let \"\u017f\" match \"s\").\n_COMPONENT = re.compile(r\"([0-9]+(?:\\.[0-9]+)?)([dhmsDHMS])\")\n_WHITESPACE = re.compile(r\"\\s*\")\n\n\ndef parse_duration(text) -> int:\n    \"\"\"Return the duration described by ``text`` in whole seconds.\n\n    Raises TypeError if ``text`` is not a str, and ValueError if it is not a\n    valid duration or does not total a whole number of seconds.\n    \"\"\"\n    if not isinstance(text, str):\n        raise TypeError(\n            f\"parse_duration() argument must be str, not {type(text).__name__}\"\n        )\n\n    s = text.strip()\n    if not s:\n        raise ValueError(\"empty duration\")\n\n    total = Fraction(0)\n    last_order = -1\n    pos = 0\n    n = len(s)\n\n    while pos < n:\n        m = _COMPONENT.match(s, pos)\n        if m is None:\n            raise ValueError(f\"invalid duration: {text!r}\")\n        number, unit = m.group(1), m.group(2).lower()\n\n        order = _UNIT_ORDER[unit]\n        if order <= last_order:\n            raise ValueError(\n                f\"units must be in strictly descending order, each at most once: {text!r}\"\n            )\n        last_order = order\n\n        total += Fraction(number) * _UNIT_SECONDS[unit]\n\n        pos = m.end()\n        pos = _WHITESPACE.match(s, pos).end()\n\n    if total.denominator != 1:\n        raise ValueError(f\"duration is not a whole number of seconds: {text!r}\")\n\n    return int(total)\n```",
+ "id": "msg_011Chit1Se1jH8qvo7BZVHzF",
+ "served_model": "claude-sonnet-5-5",
+ "config": "sonnet-high",
+ "task": "durations",
+ "rep": 0
+}

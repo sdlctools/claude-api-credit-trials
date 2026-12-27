@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": "high",
+ "latency_s": 19.68,
+ "stop_reason": "end_turn",
+ "usage": {
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "input_tokens": 284,
+  "output_tokens": 5348
+ },
+ "cost_usd": 0.002702,
+ "text": "{\"count\": 8201}",
+ "id": "msg_011ChissE5EuaqPkR2DcHX2u",
+ "served_model": "claude-haiku-5-5",
+ "config": "haiku-high",
+ "task": "count",
+ "rep": 1
+}

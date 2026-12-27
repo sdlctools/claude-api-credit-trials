@@ -1,0 +1,20 @@
+{
+ "model": "claude-fable-5-2",
+ "effort": "high",
+ "latency_s": 10.02,
+ "stop_reason": "end_turn",
+ "usage": {
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "input_tokens": 1820,
+  "output_tokens": 1196
+ },
+ "cost_usd": 0.0624,
+ "text": "{\"march_shipped_revenue_cents\":51478,\"north_march_shipped_revenue_cents\":6475,\"most_refunded_product\":\"Gadget\",\"customers_with_more_than_2_orders\":9,\"avg_widget_unit_price_cents\":1353.21}",
+ "id": "msg_011ChitP8UUVYCNPPtRa7cgi",
+ "served_model": "claude-fable-5-2",
+ "stop_details": null,
+ "config": "fable-high",
+ "task": "csv",
+ "rep": 0
+}

@@ -1,0 +1,20 @@
+{
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "latency_s": 5.41,
+ "stop_reason": "end_turn",
+ "usage": {
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "input_tokens": 825,
+  "output_tokens": 578
+ },
+ "cost_usd": 0.01486,
+ "text": "{\"items\":[{\"owner\":\"Omar Haddad\",\"task\":\"Send the revised quote to Delta Foods\",\"due\":\"2026-11-10\"},{\"owner\":\"Maya Cohen\",\"task\":\"Book the venue for the offsite\",\"due\":\"2026-11-13\"},{\"owner\":\"Lena Park\",\"task\":\"Review Omar's quote before it goes out\",\"due\":\"2026-11-06\"},{\"owner\":\"Priya\",\"task\":\"Update the onboarding doc\",\"due\":\"2026-11-30\"},{\"owner\":\"Omar Haddad\",\"task\":\"Look into the CRM export bug\",\"due\":\"2026-11-13\"},{\"owner\":\"Lena Park\",\"task\":\"Draft the client survey\",\"due\":\"2026-11-19\"}]}",
+ "id": "msg_011ChitCaY5S7RMtmKffHAFs",
+ "served_model": "claude-opus-5-5",
+ "stop_details": null,
+ "config": "opus-medium",
+ "task": "extract",
+ "rep": 0
+}

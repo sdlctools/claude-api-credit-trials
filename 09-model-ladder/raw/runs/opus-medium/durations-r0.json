@@ -1,0 +1,20 @@
+{
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "latency_s": 16.77,
+ "stop_reason": "end_turn",
+ "usage": {
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "input_tokens": 430,
+  "output_tokens": 1679
+ },
+ "cost_usd": 0.0353,
+ "text": "```python\n\"\"\"Parse human-readable durations such as ``\"1h 30m\"`` into whole seconds.\"\"\"\n\nimport re\nfrom fractions import Fraction\n\n__all__ = [\"parse_duration\"]\n\n# Seconds per unit, in the order the units must appear.\n_UNITS = ((\"d\", 86400), (\"h\", 3600), (\"m\", 60), (\"s\", 1))\n_RANK = {unit: index for index, (unit, _) in enumerate(_UNITS)}\n_SECONDS = dict(_UNITS)\n\n# A number is ASCII digits with an optional fractional part. The unit\n# must follow the number directly, with no space in between. [0-9] is\n# used instead of \\d so that non-ASCII digits are rejected.\n_COMPONENT = re.compile(r\"([0-9]+)(?:\\.([0-9]+))?([dhmsDHMS])\")\n_WHITESPACE = re.compile(r\"\\s*\")\n\n\ndef parse_duration(text) -> int:\n    \"\"\"Return the duration described by *text* in whole seconds.\n\n    Raises TypeError if *text* is not a str.\n    Raises ValueError if *text* is not a valid duration.\n    \"\"\"\n    if not isinstance(text, str):\n        raise TypeError(\n            f\"duration must be a str, not {type(text).__name__}\"\n        )\n\n    end = len(text)\n    pos = _WHITESPACE.match(text, 0).end()\n    if pos == end:\n        raise ValueError(f\"empty duration: {text!r}\")\n\n    total = Fraction(0)\n    last_rank = -1\n\n    while True:\n        match = _COMPONENT.match(text, pos)\n        if match is None:\n            raise ValueError(\n                f\"invalid duration {text!r}: unexpected input at position {pos}\"\n            )\n\n        int_part, frac_part, unit = match.groups()\n        unit = unit.lower()\n\n        rank = _RANK[unit]\n        if rank <= last_rank:\n            raise ValueError(\n                f\"invalid duration {text!r}: unit {unit!r} is repeated \"\n                f\"or out of order (units must be d, h, m, s in that order)\"\n            )\n        last_rank = rank\n\n        # Exact arithmetic: \"12.345\" is 12345 / 10**3.\n        if frac_part is None:\n            value = Fraction(int(int_part))\n        else:\n            value = Fraction(int(int_part + frac_part), 10 ** len(frac_part))\n        total += value * _SECONDS[unit]\n\n        pos = _WHITESPACE.match(text, match.end()).end()\n        if pos == end:\n            break\n\n    if total.denominator != 1:\n        raise ValueError(\n            f\"invalid duration {text!r}: total is not a whole number of seconds\"\n        )\n    return int(total)\n```",
+ "id": "msg_011ChitC6NR2xVoFYGhRE8yk",
+ "served_model": "claude-opus-5-5",
+ "stop_details": null,
+ "config": "opus-medium",
+ "task": "durations",
+ "rep": 0
+}

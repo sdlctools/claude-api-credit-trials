@@ -1,0 +1,19 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": "low",
+ "latency_s": 4.18,
+ "stop_reason": "end_turn",
+ "usage": {
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "input_tokens": 430,
+  "output_tokens": 621
+ },
+ "cost_usd": 0.00707,
+ "text": "```python\nimport re\nfrom fractions import Fraction\n\n__all__ = [\"parse_duration\"]\n\n_UNITS = {\n    \"d\": 86400,\n    \"h\": 3600,\n    \"m\": 60,\n    \"s\": 1,\n}\n_ORDER = \"dhms\"\n\n# ASCII-only digits and whitespace are enforced explicitly (re.ASCII).\n_COMPONENT = re.compile(r\"([0-9]+(?:\\.[0-9]+)?)([dhmsDHMS])\", re.ASCII)\n_WS = \" \\t\\n\\r\\f\\v\"\n\n\ndef parse_duration(text) -> int:\n    \"\"\"Parse a duration string such as '1h30m' or '0.5m' into whole seconds.\n\n    Raises TypeError for non-str input and ValueError for invalid input.\n    \"\"\"\n    if not isinstance(text, str):\n        raise TypeError(\"duration must be a str, not %s\" % type(text).__name__)\n\n    s = text.strip(_WS)\n    if not s:\n        raise ValueError(\"empty duration\")\n\n    pos = 0\n    n = len(s)\n    last_index = -1\n    total = Fraction(0)\n\n    while pos < n:\n        m = _COMPONENT.match(s, pos)\n        if m is None:\n            raise ValueError(\"invalid duration: %r\" % text)\n        unit = m.group(2).lower()\n        idx = _ORDER.index(unit)\n        if idx <= last_index:\n            raise ValueError(\"units out of order or repeated: %r\" % text)\n        last_index = idx\n        total += Fraction(m.group(1)) * _UNITS[unit]\n        pos = m.end()\n        # optional whitespace between components\n        while pos < n and s[pos] in _WS:\n            pos += 1\n\n    if total.denominator != 1:\n        raise ValueError(\"duration is not a whole number of seconds: %r\" % text)\n    return int(total)\n```",
+ "id": "msg_011ChiszQAAMg5r2wY4DmPQL",
+ "served_model": "claude-sonnet-5-5",
+ "config": "sonnet-low",
+ "task": "durations",
+ "rep": 0
+}

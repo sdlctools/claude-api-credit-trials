@@ -1,0 +1,4 @@
+{"id": "run/B/opus-high-r0", "mids": ["M32", "M14", "M15", "M20", "M21", "M30", "none", "M2", "M29", "M63", "M17", "M86"], "judge_cost_usd": 0.03738}
+{"id": "run/B/opus-high-r1", "mids": ["M32", "M66", "M20", "M15", "M14", "M2", "M16", "M63", "M17", "M31", "M29", "none"], "judge_cost_usd": 0.03608}
+{"id": "merge/B/haiku-high", "mids": ["M14", "M15", "M29", "M20", "M17", "none", "none", "M2", "M30", "none", "none", "none", "M21", "M31", "M63", "M32", "M16", "none", "none", "none", "none"], "judge_cost_usd": 0.045572}
+{"id": "merge/B/opus-medium", "mids": ["M14", "M15", "M32", "M20", "M17", "M29", "M2", "none", "none", "M21", "M16", "M30", "none", "none", "none", "none", "M31", "M63", "none", "none", "none"], "judge_cost_usd": 0.046752}

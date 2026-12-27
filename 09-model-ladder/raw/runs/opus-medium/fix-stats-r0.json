@@ -1,0 +1,20 @@
+{
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "latency_s": 3.38,
+ "stop_reason": "end_turn",
+ "usage": {
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "input_tokens": 524,
+  "output_tokens": 372
+ },
+ "cost_usd": 0.009536,
+ "text": "```python\n\"\"\"Tiny stats helpers.\"\"\"\n\n\ndef mean(xs):\n    xs = list(xs)\n    if not xs:\n        raise ValueError(\"mean() requires at least one data point\")\n    return sum(xs) / len(xs)\n\n\ndef median(xs):\n    s = sorted(xs)\n    n = len(s)\n    if n == 0:\n        raise ValueError(\"median() requires at least one data point\")\n    if n % 2:\n        return s[n // 2]\n    return (s[n // 2 - 1] + s[n // 2]) / 2\n\n\ndef mode(xs):\n    counts = {}\n    for x in xs:\n        counts[x] = counts.get(x, 0) + 1\n    if not counts:\n        raise ValueError(\"mode() requires at least one data point\")\n    return max(counts, key=counts.get)\n```",
+ "id": "msg_011ChitBwNBfNjT1ZZtyMEGH",
+ "served_model": "claude-opus-5-5",
+ "stop_details": null,
+ "config": "opus-medium",
+ "task": "fix-stats",
+ "rep": 0
+}

@@ -1,0 +1,19 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": "high",
+ "latency_s": 13.05,
+ "stop_reason": "end_turn",
+ "usage": {
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "input_tokens": 2804,
+  "output_tokens": 1597
+ },
+ "cost_usd": 0.021578,
+ "text": "{\"bugs\":[{\"function\":\"merge_intervals\",\"line\":12,\"problem\":\"Touching intervals (s == previous end) are not merged because the condition uses `<` instead of `<=`, contradicting the docstring.\"},{\"function\":\"TTLCache.set\",\"line\":39,\"problem\":\"Setting an existing key leaves it at its old position in the OrderedDict instead of moving it to the most-recently-used end, so set does not count as a use and the wrong entry can be evicted.\"},{\"function\":\"TokenBucket.allow\",\"line\":57,\"problem\":\"`self.last` is only updated when the request is allowed, but `self.tokens` is already refilled on every call, so after a denied call the same elapsed time is credited again and tokens are over-granted.\"},{\"function\":\"backoff_delays\",\"line\":64,\"problem\":\"The exponent starts at 1 instead of 0, so the first delay is base*factor rather than base and the sequence is shifted from what the docstring says.\"},{\"function\":\"find_slot\",\"line\":114,\"problem\":\"`t = e` can move t backwards when a meeting ends before t (starts before day_start or is contained in an earlier meeting); it should be `t = max(t, e)`.\"},{\"function\":\"parse_kv\",\"line\":134,\"problem\":\"`part.split(\\\"=\\\")` raises ValueError for values containing '=' (and yields too many parts); it should split only once with `split(\\\"=\\\", 1)`.\"},{\"function\":\"Paginator.pages\",\"line\":158,\"problem\":\"`len // per_page + 1` gives an extra empty page when the length is an exact multiple of per_page and returns 1 instead of 0 for an empty list; it should be ceiling division.\"}]}",
+ "id": "msg_011Chit2SufCAceG6o2ruF7o",
+ "served_model": "claude-sonnet-5-5",
+ "config": "sonnet-high",
+ "task": "bughunt-hard",
+ "rep": 0
+}

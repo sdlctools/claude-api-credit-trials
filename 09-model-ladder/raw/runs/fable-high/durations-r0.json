@@ -1,0 +1,20 @@
+{
+ "model": "claude-fable-5-2",
+ "effort": "high",
+ "latency_s": 51.21,
+ "stop_reason": "end_turn",
+ "usage": {
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "input_tokens": 430,
+  "output_tokens": 5106
+ },
+ "cost_usd": 0.20768,
+ "text": "```python\n\"\"\"Parse human-readable durations such as ``\"1d 2h30m\"`` into whole seconds.\"\"\"\n\nimport re\nfrom fractions import Fraction\n\n__all__ = [\"parse_duration\"]\n\n# (unit letter, seconds per unit), in the only order in which units may appear.\n_UNITS = ((\"d\", 86400), (\"h\", 3600), (\"m\", 60), (\"s\", 1))\n\n# Notes on the pattern:\n# * Digits are spelled [0-9] because \\d also matches non-ASCII Unicode digits.\n# * Unit case is spelled out ([dD], ...) rather than using re.IGNORECASE,\n#   because under IGNORECASE \"s\" also matches U+017F (LATIN SMALL LETTER LONG S).\n# * One optional group per unit, in fixed order, enforces \"strictly descending,\n#   each at most once\" structurally.\n# * Whitespace is consumed only before the first component and after each\n#   component, so there is exactly one way to match any run of whitespace\n#   (no catastrophic backtracking). \"Whitespace\" is Python's str notion (\\s).\n_NUMBER = r\"([0-9]+)(?:\\.([0-9]+))?\"\n_DURATION_RE = re.compile(\n    r\"\\s*\"\n    + \"\".join(\n        r\"(?:%s[%s%s]\\s*)?\" % (_NUMBER, letter, letter.upper())\n        for letter, _ in _UNITS\n    )\n)\n\n_CHUNK = 1000  # digits per int() call; far below CPython's default 4300 limit\n\n\ndef _digits_to_int(digits):\n    \"\"\"Convert a string of ASCII digits to int.\n\n    Works in chunks so that very long (but valid) numbers are not rejected by\n    the interpreter's int<->str conversion length limit (Python 3.11+).\n    \"\"\"\n    if len(digits) <= _CHUNK:\n        return int(digits)\n    value = 0\n    for start in range(0, len(digits), _CHUNK):\n        chunk = digits[start:start + _CHUNK]\n        value = value * 10 ** len(chunk) + int(chunk)\n    return value\n\n\ndef parse_duration(text):\n    \"\"\"Return the duration described by *text* as a whole number of seconds.\n\n    A duration is one or more components, each a number immediately followed\n    by a unit: ``d`` (86400 s), ``h`` (3600 s), ``m`` (60 s) or ``s`` (1 s),\n    case-insensitive. A number is ``digits`` or ``digits.digits``. Components\n    may be separated by optional whitespace; leading and trailing whitespace\n    is ignored. Units must appear in the order d, h, m, s, each at most once.\n    The total must be a whole number of seconds (``0.5m`` -> 30; ``1.5s`` is\n    invalid). Arithmetic is exact (no floating point).\n\n    Raises:\n        TypeError: if *text* is not a ``str``.\n        ValueError: if *text* is not a valid duration (including empty or\n            whitespace-only input) or is not a whole number of seconds.\n    \"\"\"\n    if not isinstance(text, str):\n        raise TypeError(\n            \"parse_duration() argument must be str, not %s\" % type(text).__name__\n        )\n\n    match = _DURATION_RE.fullmatch(text)\n    if match is None:\n        raise ValueError(\"invalid duration: %r\" % (text,))\n\n    groups = match.groups()\n    total = Fraction(0)\n    found = False\n    for index, (_, unit_seconds) in enumerate(_UNITS):\n        int_part = groups[2 * index]\n        frac_part = groups[2 * index + 1]\n        if int_part is None:\n            continue\n        found = True\n        if frac_part is None:\n            frac_part = \"\"\n        total += Fraction(\n            _digits_to_int(int_part + frac_part) * unit_seconds,\n            10 ** len(frac_part),\n        )\n\n    if not found:\n        # Empty or whitespace-only input.\n        raise ValueError(\"invalid duration: %r\" % (text,))\n    if total.denominator != 1:\n        raise ValueError(\n            \"duration is not a whole number of seconds: %r\" % (text,)\n        )\n    return total.numerator\n```",
+ "id": "msg_011ChitP8RFo2HtRPMxQd7Dh",
+ "served_model": "claude-fable-5-2",
+ "stop_details": null,
+ "config": "fable-high",
+ "task": "durations",
+ "rep": 0
+}
