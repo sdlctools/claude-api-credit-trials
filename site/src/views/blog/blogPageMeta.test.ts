@@ -48,6 +48,13 @@ describe("blogPageMeta", () => {
     expect(blogPageMeta("", "he").description).toMatch(/^Every page of this site/);
   });
 
+  it("describes a series, and the page listing them (English only, so English under Hebrew too)", () => {
+    expect(blogPageMeta("series/agents", "he")).toMatchObject({
+      kind: "series", path: "series/agents", title: "Agents", description: expect.stringMatching(/^Two ways to run an agent on the credit/), languages: ["en"],
+    });
+    expect(blogPageMeta("series", "en")).toMatchObject({ kind: "series", path: "series", title: "Series", description: expect.stringMatching(/^The trials in five themes/) });
+  });
+
   it("gives an old address its article's canonical path, and nothing for a missing one", () => {
     expect(blogPageMeta("writing-an-article/draft", "en")).toEqual({ kind: "redirect", path: "writing-an-article/a-draft", title: "A draft", languages: ["en"] });
     expect(blogPageMeta("nowhere", "en")).toEqual({ kind: "missing", path: "nowhere", languages: [] });

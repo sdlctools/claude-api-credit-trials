@@ -11,7 +11,7 @@ describe("staticPagePaths", () => {
   it("lists the front page and every published Blog page, each once", () => {
     const paths = staticPagePaths();
     expect(paths[0]).toBe("/");
-    expect(paths).toEqual(expect.arrayContaining(["/blog", "/blog/trials", "/blog/trials/00-initial-research", "/blog/writing-an-article", "/blog/writing-an-article/guide"]));
+    expect(paths).toEqual(expect.arrayContaining(["/blog", "/blog/trials", "/blog/series", "/blog/series/agents", "/blog/trials/00-initial-research", "/blog/writing-an-article", "/blog/writing-an-article/guide"]));
     expect(new Set(paths).size).toBe(paths.length);
     expect(STATIC_PAGE_SOURCES.length).toBeGreaterThanOrEqual(2);
   });

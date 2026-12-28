@@ -12,6 +12,7 @@ import { expectNoAxeViolations } from "../../test/axe";
 import { renderApp } from "../../test/renderApp";
 import BlogArticle from "./BlogArticle";
 import BlogIndex, { VIEW_KEY } from "./BlogIndex";
+import BlogPage from "./BlogPage";
 import { blogFolderContents } from "./articles";
 import { Callout, RecentArticles } from "./embeds";
 import { mdxComponents, MDX_EMBEDS } from "./mdxComponents";
@@ -213,12 +214,12 @@ describe("a Blog article", () => {
   });
 
   it("lists its folder's articles under the sections, in the sidebar's order, itself marked", async () => {
-    renderAt(GUIDE, "article");
+    renderAt(EDITOR_GUIDE, "article");
     const drawer = await screen.findByTestId("blog-article-sections");
     const nav = await within(drawer).findByRole("navigation", { name: "Writing an article" });
     const expected = blogFolderContents("writing-an-article").articles.map((article) => article.title.en);
     expect(within(nav).getAllByRole("link").map((link) => link.textContent)).toEqual(expected);
-    expect(within(nav).getByRole("link", { name: "The author guide" })).toHaveAttribute("aria-current", "page");
+    expect(within(nav).getByRole("link", { name: "Using the MDX editor" })).toHaveAttribute("aria-current", "page");
     expect(within(nav).getByRole("link", { name: "Drawing diagrams" })).toHaveAttribute("href", DIAGRAMS);
     expect(within(nav).getByRole("link", { name: "Drawing diagrams" })).not.toHaveAttribute("aria-current");
     await expectNoAxeViolations(drawer);
@@ -255,6 +256,71 @@ describe("a Blog article", () => {
     renderAt("/blog/writing-an-article/nowhere", "article");
     expect(screen.getByTestId("blog-article-missing")).toHaveTextContent("There is no article at this address.");
     expect(screen.queryByTestId("blog-sections-toggle")).not.toBeInTheDocument();
+  });
+});
+
+describe("a series", () => {
+  // This site's series are generated from the trials' groups (scripts/trial-covers.mjs): "Getting set up" is 00–03.
+  const SERIES = "/blog/series/getting-set-up";
+  const [T00, T01, T02, T03] = ["00-initial-research", "01-ant-sign-in", "02-claude-p", "03-lean-claude-p"].map((name) => `/blog/trials/${name}`);
+  const renderPage = (path: string) =>
+    render(
+      <AppThemeWithLang>
+        <MemoryRouter initialEntries={[path]}>
+          <BlogPage />
+        </MemoryRouter>
+      </AppThemeWithLang>,
+    );
+  const hrefs = (inside: HTMLElement) => within(inside).getAllByRole("link").map((link) => link.getAttribute("href"));
+
+  it("is on each article of it: the part under the title, the parts in the panel, the ones before and after at the end", async () => {
+    const { container } = renderPage(T01);
+    const line = await screen.findByTestId("article-series");
+    expect(line).toHaveTextContent("Series: Getting set up · Part 2 of 4");
+    expect(within(line).getByRole("link", { name: "Getting set up" })).toHaveAttribute("href", SERIES);
+    const panel = await screen.findByRole("navigation", { name: "Getting set up" });
+    expect(hrefs(panel)).toEqual([T00, T01, T02, T03]);
+    expect(within(panel).getByRole("link", { name: /^2\. 01 — ant sign-in/ })).toHaveAttribute("aria-current", "page");
+    const onward = screen.getByRole("navigation", { name: "Series: Getting set up" });
+    expect(hrefs(onward)).toEqual([T00, T02]);
+    expect(within(onward).getByRole("link", { name: /00 — Initial research.*Previous part/ })).toBeInTheDocument();
+    expect(within(onward).getByRole("link", { name: /02 — Headless Claude Code.*Next part/ })).toBeInTheDocument();
+    await expectNoAxeViolations(container);
+  });
+
+  it("starts with no previous part and ends with no next one", async () => {
+    const { unmount } = renderPage(T00);
+    expect(hrefs(await screen.findByTestId("article-series-nav"))).toEqual([T01]);
+    unmount();
+    renderPage(T03);
+    expect(hrefs(await screen.findByTestId("article-series-nav"))).toEqual([T02]);
+  });
+
+  it("is not on an article in none", () => {
+    renderPage(AGENT_GUIDE);
+    expect(screen.queryByTestId("article-series")).toBeNull();
+    expect(screen.queryByTestId("article-series-nav")).toBeNull();
+  });
+
+  it("has a page: the trail, its introduction and its articles, numbered in order", async () => {
+    const { container } = renderPage(SERIES);
+    expect(screen.getByRole("heading", { level: 1, name: "Getting set up" })).toBeInTheDocument();
+    expect(hrefs(screen.getByTestId("blog-series-crumbs"))).toEqual(["/blog", "/blog/series"]);
+    expect(await screen.findByText(/Trials 00–03, in the order they ran/)).toBeInTheDocument();
+    const parts = screen.getByTestId("blog-series-parts");
+    expect(parts.tagName).toBe("OL");
+    expect(hrefs(parts)).toEqual([T00, T01, T02, T03]);
+    await expectNoAxeViolations(container);
+  });
+
+  it("is a card on the page of them all, its words in English under Hebrew (the series have no Hebrew files)", async () => {
+    await i18n.changeLanguage("he");
+    const { container } = renderPage("/blog/series");
+    expect(screen.getByRole("heading", { level: 1, name: "Series" })).toBeInTheDocument();
+    const card = screen.getByTestId("blog-series-card-series/getting-set-up");
+    expect(within(card).getByRole("link", { name: "Getting set up" })).toHaveAttribute("href", SERIES);
+    expect(card).toHaveTextContent("4 מאמרים");
+    await expectNoAxeViolations(container);
   });
 });
 

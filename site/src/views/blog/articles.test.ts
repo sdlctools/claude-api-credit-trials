@@ -4,7 +4,7 @@ import { supportedLanguages } from "../../languages";
 import {
   articleDocument, articleFiles, articleRelativePath, BLOG_ARTICLES, BLOG_FOLDERS, BLOG_ROOT, blogArticleCount,
   blogArticlesInTreeOrder, blogFolderChain, blogFolderContents, blogPageOf, blogParentOf, blogPathOf,
-  compareBlogArticles, folderDocument, articleAddressOf, findArticleEntry, findBlogArticle, START_PAGE, type BlogArticleEntry,
+  BLOG_SERIES, BLOG_SERIES_INDEX, blogSeriesOf, compareBlogArticles, folderDocument, seriesDocument, articleAddressOf, findArticleEntry, findBlogArticle, START_PAGE, type BlogArticleEntry,
 } from "./articles";
 import { START_PAGE_PATH } from "../../lib/articleFrontmatter";
 import { MDX_EMBEDS, mdxComponents } from "./mdxComponents";
@@ -148,6 +148,34 @@ describe("the Blog's tree", () => {
     expect(articleRelativePath(EDITOR_GUIDE, "./mdx-editor-editor.png")).toBe("writing-an-article/mdx-editor-editor.png");
     expect(articleRelativePath("a/b/c", "../d.png")).toBe("a/d.png");
     expect(articleRelativePath("index", "./x.jpg")).toBe("x.jpg");
+  });
+});
+
+describe("the Blog's series", () => {
+  // This site's series are generated from the trials' groups (scripts/trial-covers.mjs), English only.
+  const AGENTS = "series/agents";
+
+  it("are the trials' five groups, in order, each its trials in trial order, English with the English fallback", () => {
+    expect(BLOG_SERIES.map((series) => series.path)).toEqual([
+      "series/getting-set-up", "series/batches-and-real-jobs", AGENTS, "series/models-and-tools", "series/scale-and-speed",
+    ]);
+    const agents = BLOG_SERIES.find((series) => series.path === AGENTS)!;
+    expect(agents.articles.map((article) => article.path)).toEqual(["trials/07-managed-agents", "trials/08-agent-sdk"]);
+    for (const { title, summary } of [...BLOG_SERIES, BLOG_SERIES_INDEX!]) expect(title.en && summary?.en).toBeTruthy();
+    expect(seriesDocument(AGENTS, "he")?.language).toBe("en");
+  });
+
+  it("knows a trial's series and its part, and leaves the folders as they are", () => {
+    expect(blogSeriesOf("trials/08-agent-sdk")).toEqual({ series: BLOG_SERIES.find((series) => series.path === AGENTS), index: 1 });
+    expect(blogSeriesOf(GUIDE)).toBeUndefined();
+    expect(folderPaths).not.toContain("series");
+    expect(articlePaths.filter((path) => path.startsWith("series/"))).toEqual([]);
+  });
+
+  it("has a page for each and one for them all", () => {
+    expect(blogPageOf("series")).toEqual({ kind: "series-index", folder: BLOG_SERIES_INDEX });
+    expect(blogPageOf(AGENTS)).toEqual({ kind: "series", series: BLOG_SERIES.find((series) => series.path === AGENTS) });
+    expect(blogPageOf("series/nowhere")).toEqual({ kind: "missing" });
   });
 });
 

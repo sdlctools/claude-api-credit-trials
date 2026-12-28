@@ -176,7 +176,9 @@ describe("the shipped tree", () => {
   it("files the Blog's articles in its folders, read off the articles: each folder a page, the draft marked", () => {
     const blog = navTree().find((node) => node.id === "blog")!;
     expect(blog.to).toBe("/blog");
-    expect(ids(blog.children)).toEqual(["folder:blog/trials", "folder:blog/writing-an-article"]);
+    // The series after the folders: one row, whose articles stay in their folders.
+    expect(ids(blog.children)).toEqual(["folder:blog/trials", "folder:blog/writing-an-article", "screen:/blog/series"]);
+    expect(blog.children![2]).toMatchObject({ label: { en: "Series" } });
     const [trials, writing] = blog.children!;
     // English only: Hebrew falls back to the English name. The trials are generated and more come, so only the first is named.
     expect(trials).toMatchObject({ to: "/blog/trials", label: { en: "Trials" } });

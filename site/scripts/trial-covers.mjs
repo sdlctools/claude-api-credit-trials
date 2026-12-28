@@ -2,13 +2,21 @@
 // numbers are the trials' own (their line in ../README.md). `covers.mjs` draws them as ../NN-<slug>/cover.png;
 // `sync-trials.mjs` gives the trial's article that image, with `coverAlt` as its words.
 
-/** The groups, in order, each with its two gradient colours. */
+/**
+ * The groups, in order: each a series of the site (`/blog/series/<slug>`, written by `sync-trials.mjs`) and a colour
+ * pair for its covers. A trial is in the group its cover names, and the series lists them in trial order.
+ */
 export const GROUPS = {
-  setup: { name: "Getting set up", from: "#1e3a8a", to: "#2563eb" },
-  jobs: { name: "Batches and real jobs", from: "#4c1d95", to: "#7c3aed" },
-  agents: { name: "Agents", from: "#134e4a", to: "#0d9488" },
-  models: { name: "Models and tools", from: "#78350f", to: "#d97706" },
-  scale: { name: "Scale and speed", from: "#831843", to: "#db2777" },
+  setup: { slug: "getting-set-up", name: "Getting set up", from: "#1e3a8a", to: "#2563eb",
+    summary: "What the credit covers, how to reach it without touching your plan's own login, and how to make headless Claude Code lean." },
+  jobs: { slug: "batches-and-real-jobs", name: "Batches and real jobs", from: "#4c1d95", to: "#7c3aed",
+    summary: "The Batch API's half price, then a real job on the credit: a whole codebase reviewed, and its findings fixed headless." },
+  agents: { slug: "agents", name: "Agents", from: "#134e4a", to: "#0d9488",
+    summary: "Two ways to run an agent on the credit: Anthropic's hosted Managed Agents, and the Agent SDK on your own machine." },
+  models: { slug: "models-and-tools", name: "Models and tools", from: "#78350f", to: "#d97706",
+    summary: "Which model and effort for which job, and what web search, code execution, vision and merged reviews cost." },
+  scale: { slug: "scale-and-speed", name: "Scale and speed", from: "#831843", to: "#db2777",
+    summary: "Thousands of small requests, long conversations and fast mode: where the limits and the costs really are." },
 };
 
 export const COVERS = {

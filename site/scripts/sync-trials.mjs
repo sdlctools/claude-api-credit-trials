@@ -19,11 +19,13 @@ import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync,
 import { basename, dirname, join, posix } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { coverAlt } from "./trial-covers.mjs";
+import { COVERS, GROUPS, coverAlt } from "./trial-covers.mjs";
 
 const SITE = fileURLToPath(new URL("..", import.meta.url));
 const REPO = join(SITE, "..");
 const OUT = join(SITE, "src/views/blog/articles/trials");
+/** The series (`articles/series/`): one per group of `trial-covers.mjs`; its `index.mdx` is written by hand. */
+const SERIES = join(SITE, "src/views/blog/articles/series");
 /** Where readers find the files the trials link to. */
 export const REPO_URL = "https://github.com/sdlctools/claude-api-credit-trials";
 const BRANCH = "main";
@@ -166,6 +168,40 @@ const convert = (markdown, folder, tracked) => {
   return { heading, body: out.join("\n").replace(/^\n+/, ""), images };
 };
 
+/** A file written only when its text changed, so watchers stay quiet. */
+const writeIfChanged = (file, text) => {
+  if (!existsSync(file) || readFileSync(file, "utf8") !== text) writeFileSync(file, text);
+};
+
+/**
+ * The series: one per group, its trials in trial order (`/blog/series/<slug>`). Every other `.mdx` in `series/` but
+ * the hand-written `index.mdx` (and its translations) is removed: the groups are the one source.
+ */
+const writeSeries = (folders) => {
+  mkdirSync(SERIES, { recursive: true });
+  const written = new Set();
+  Object.entries(GROUPS).forEach(([key, group], index) => {
+    const parts = folders.filter((folder) => COVERS[folder]?.group === key);
+    if (parts.length === 0) return;
+    const range = parts.length === 1 ? parts[0].slice(0, 2) : `${parts[0].slice(0, 2)}–${parts.at(-1).slice(0, 2)}`;
+    const text = [
+      "---",
+      `title: ${JSON.stringify(group.name)}`,
+      `summary: ${JSON.stringify(group.summary)}`,
+      `order: ${(index + 1) * 10}`,
+      "articles:",
+      ...parts.map((folder) => `  - trials/${folder}`),
+      "---",
+      "",
+      `Trials ${range}, in the order they ran. Each page opens with its question and the short answer; the parts below link to them in turn.`,
+      "",
+    ].join("\n");
+    writeIfChanged(join(SERIES, `${group.slug}.mdx`), text);
+    written.add(`${group.slug}.mdx`);
+  });
+  for (const name of readdirSync(SERIES)) if (!written.has(name) && !/^index(\.[a-z]{2})?\.mdx$/.test(name)) rmSync(join(SERIES, name));
+};
+
 /** Writes the articles; a file is only rewritten when its text changed, so watchers stay quiet. */
 export function syncTrials() {
   mkdirSync(OUT, { recursive: true });
@@ -200,6 +236,7 @@ export function syncTrials() {
     written.add(`${folder}.mdx`);
   }
   for (const name of readdirSync(OUT)) if (!written.has(name)) rmSync(join(OUT, name));
+  writeSeries(folders);
   return folders;
 }
 
