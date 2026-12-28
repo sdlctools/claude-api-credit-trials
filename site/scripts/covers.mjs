@@ -29,8 +29,14 @@ const chrome = () => {
 const escape = (text) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 /** A diagram in place of the big line: boxes left to right, a labelled arrow between each two, a dashed frame round some. */
-const flowHtml = ({ nodes, links, cloud }) => {
-  const node = ({ title, sub }) => `<div class="node"><div class="title">${escape(title)}</div><div class="sub">${escape(sub)}</div></div>`;
+const flowHtml = ({ nodes, links, cloud, rows }) => {
+  // Two or more flows, one under the other, each with a small label: a comparison.
+  if (rows !== undefined) {
+    return `<div class="flow rows">${rows.map((one) => `<div class="row"><span class="row-label">${escape(one.label)}</span>${flowHtml(one).replace('class="flow"', 'class="flow-row"')}</div>`).join("")}</div>`;
+  }
+  // A box with `stack: n` is n of the same, drawn as a pile with its count.
+  const node = ({ title, sub, stack }) =>
+    `<div class="node${stack ? " stack" : ""}">${stack ? `<span class="count">×${stack}</span>` : ""}<div class="title">${escape(title)}</div><div class="sub">${escape(sub)}</div></div>`;
   const link = (text) => `<div class="link"><span>${escape(text ?? "")}</span><i></i></div>`;
   const row = (from, to) => nodes.slice(from, to).map((n, i) => (i === 0 ? "" : link(links[from + i - 1])) + node(n)).join("");
   if (cloud === undefined) return `<div class="flow">${row(0, nodes.length)}</div>`;
@@ -68,6 +74,18 @@ body::before { content: ""; position: absolute; inset: 0;
 .cloud { position: relative; display: flex; align-items: center; border: 3px dashed rgba(255,255,255,.55); border-radius: 28px; padding: 28px 22px; }
 .cloud-label { position: absolute; left: 24px; top: -15px; padding: 0 10px; font-size: 18px; letter-spacing: .14em; text-transform: uppercase; background: rgba(0,0,0,.18); border-radius: 8px; }
 .flow ~ .caption { top: 420px; }
+.rows { flex-direction: column; align-items: flex-start; gap: 26px; top: 150px; }
+.row { display: flex; align-items: center; }
+.row-label { width: 150px; font-size: 20px; letter-spacing: .14em; text-transform: uppercase; opacity: .8; }
+.flow-row { display: flex; align-items: center; }
+.rows .node { padding: 14px 20px; border-radius: 18px; }
+.rows .node .title { font-size: 30px; }
+.rows .node .sub { font-size: 19px; margin-top: 4px; }
+.rows .link { width: 90px; }
+.rows .link i { width: 66px; }
+.stack { position: relative; box-shadow: 9px -9px 0 -3px rgba(255,255,255,.18), 9px -9px 0 0 rgba(255,255,255,.55), 18px -18px 0 -3px rgba(255,255,255,.12), 18px -18px 0 0 rgba(255,255,255,.35); margin: 18px 18px 0 0; }
+.count { position: absolute; right: -30px; top: -34px; font: 700 22px/1 "Mono"; padding: 8px 12px; border-radius: 999px; background: #fff; color: ${from}; }
+.rows ~ .caption { top: 430px; }
 .caption { position: absolute; left: 72px; top: 400px; width: 900px; font-size: 40px; line-height: 1.25; opacity: .95; }
 .brand { position: absolute; left: 72px; bottom: 48px; font-size: 24px; opacity: .7; }
 </style></head><body>

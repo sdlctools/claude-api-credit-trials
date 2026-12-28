@@ -40,7 +40,12 @@ export const COVERS = {
   "10-web-research": { group: "models", stat: "41", caption: "real tools found by web search across 5 runs, none invented", tags: ["haiku", "opus"] },
   "11-code-exec-skills": { group: "models", stat: "$0.003", caption: "an analysis in the code sandbox on Haiku 5.5; a deck $0.07", tags: ["sandbox", "haiku", "opus"] },
   "12-vision-pdf": { group: "models", stat: "486.5/489", caption: "fields read right from screenshots and PDFs on Haiku 5.5 low", tags: ["haiku", "opus"] },
-  "13-haiku-merge": { group: "models", stat: "9/9", caption: "findings from six Haiku reviews merged, for $0.15", tags: ["review", "haiku", "opus"] },
+  "13-haiku-merge": { group: "models", tags: ["review", "haiku", "opus"],
+    flow: { rows: [
+      { label: "Breadth", nodes: [{ title: "Haiku review", sub: "the same code", stack: 6 }, { title: "Merge", sub: "by Haiku" }, { title: "One list", sub: "deduplicated" }], links: ["", ""] },
+      { label: "Depth", nodes: [{ title: "Opus review", sub: "one run" }, { title: "Its list", sub: "fewer found" }], links: [""] },
+    ] },
+    caption: "Six Haiku reviews merged by Haiku found more than one Opus review, for a third of its price" },
   "14-haiku-scale": { group: "scale", stat: "20,000", caption: "small extractions for $1, at most 25 requests in flight", tags: ["batch", "haiku"] },
   "15-long-conversations": { group: "scale", stat: "7–9×", caption: "cheaper long conversations with prompt caching", tags: ["caching", "opus"] },
   "16-fast-mode": { group: "scale", stat: "2.8×", caption: "faster output from Opus 5.5 in fast mode, for twice the price", tags: ["opus"] },
@@ -50,8 +55,12 @@ export const COVERS = {
 export const coverAlt = (folder) => {
   const cover = COVERS[folder];
   if (cover === undefined) return "";
-  const what = cover.flow === undefined ? cover.stat : `a diagram, ${cover.flow.nodes.map((node) => node.title).join(" → ")}`;
-  return `Trial ${folder.slice(0, 2)}, ${GROUPS[cover.group].name.toLowerCase()}: ${what}; ${cover.caption}.`;
+  const flowText = (flow) => flow.nodes.map((node) => (node.stack ? `${node.stack} × ${node.title}` : node.title)).join(" → ");
+  const what = cover.flow === undefined ? cover.stat
+    : cover.flow.rows === undefined ? `a diagram, ${flowText(cover.flow)}`
+    : `a diagram comparing ${cover.flow.rows.map((row) => `${row.label.toLowerCase()} (${flowText(row)})`).join(" with ")}`;
+  // A number's caption goes on after it; a diagram's caption is a sentence of its own.
+  return `Trial ${folder.slice(0, 2)}, ${GROUPS[cover.group].name.toLowerCase()}: ${what}${cover.flow === undefined ? "; " : ". "}${cover.caption}.`;
 };
 
 /** The one **series**: every trial, in the order they ran, since each builds on the ones before (`/blog/series/<slug>`). */
