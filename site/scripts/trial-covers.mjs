@@ -42,7 +42,10 @@ export const COVERS = {
   "09-model-ladder": { group: "models", stat: "3%", caption: "of Opus high's cost: Haiku 5.5 low passes well-specified work", tags: ["haiku", "opus", "sonnet", "fable"] },
   "10-web-research": { group: "models", stat: "41", caption: "real tools found by web search across 5 runs, none invented", tags: ["haiku", "opus"] },
   "11-code-exec-skills": { group: "models", stat: "$0.003", caption: "an analysis in the code sandbox on Haiku 5.5; a deck $0.07", tags: ["sandbox", "haiku", "opus"] },
-  "12-vision-pdf": { group: "models", stat: "486.5/489", caption: "fields read right from screenshots and PDFs on Haiku 5.5 low", tags: ["haiku", "opus"] },
+  "12-vision-pdf": { group: "models", tags: ["haiku", "opus"],
+    flow: { nodes: [{ title: "Screenshot or PDF", sub: "charts, tables, scans" }, { title: "Haiku 5.5", sub: "reads the image" }, { title: "Typed fields", sub: "JSON, schema-checked" }],
+      links: ["image", "schema"] },
+    caption: "Screenshots, charts and PDFs, scans too, read into typed JSON fields by a small model" },
   "13-haiku-merge": { group: "models", tags: ["review", "haiku", "opus"],
     flow: { rows: [
       { label: "Breadth", nodes: [{ title: "Haiku review", sub: "the same code", stack: 6 }, { title: "Merge", sub: "by Haiku" }, { title: "One list", sub: "deduplicated" }], links: ["", ""] },

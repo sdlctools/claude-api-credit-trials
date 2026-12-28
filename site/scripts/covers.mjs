@@ -104,6 +104,11 @@ ${flow === undefined ? `<div class="stat${mono ? "" : " name"}" id="stat">${esca
   // A diagram wider than the cover shrinks to fit it.
   const flow = document.querySelector(".flow");
   if (flow !== null && flow.scrollWidth > 1056) { flow.style.transformOrigin = "left center"; flow.style.transform = "scale(" + 1056 / flow.scrollWidth + ")"; }
+  // ... and stands in the middle of the band between the top line and the caption.
+  if (flow !== null) {
+    const band = { top: 140, bottom: caption.offsetTop - 20 };
+    flow.style.top = Math.round(band.top + (band.bottom - band.top - flow.getBoundingClientRect().height) / 2) + "px";
+  }
 </script>
 </body></html>`;
 };
