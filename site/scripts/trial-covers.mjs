@@ -1,5 +1,5 @@
 // Each trial's cover: its headline number (`stat`), a grid of choices (`grid`: rows by columns, the cells that `ran`
-// and the `picks` marked) or a diagram of what it does (`flow`: boxes left to right, the
+// and the `picks` marked), a fork (`fork`: one box, labelled arrows to `branches`, the `pick` filled) or a diagram of what it does (`flow`: boxes left to right, the
 // labels on the arrows between them, and `cloud` framing the boxes `from` one `to` another), a caption, its group (topic) and tags. The
 // numbers are the trials' own (their line in ../README.md). `covers.mjs` draws them as ../NN-<slug>/cover.png;
 // `sync-trials.mjs` gives the trial's article that image, with `coverAlt` as its words.
@@ -24,7 +24,10 @@ export const GROUPS = {
 export const COVERS = {
   "00-initial-research": { group: "setup", stat: "$100", caption: "a month of API credit with a Max plan ($200 on Ultra, per seat on Team)", tags: [] },
   "01-ant-sign-in": { group: "setup", stat: "$0.01", caption: "the first calls, on the Billing page within minutes", tags: [] },
-  "02-claude-p": { group: "setup", stat: "$0.05–0.07", caption: "a bug fix by headless Claude Code (claude -p)", tags: ["headless", "sonnet", "opus"] },
+  "02-claude-p": { group: "setup", tags: ["headless", "sonnet", "opus"],
+    fork: { from: { title: "claude -p", sub: "headless Claude Code" },
+      branches: [{ label: "ANTHROPIC_PROFILE set", title: "Console org", sub: "the API credit pays", pick: true }, { label: "nothing set", title: "claude.ai login", sub: "your plan's own limits" }] },
+    caption: "Headless Claude Code spends the API credit when the ant profile is set on the command; no key needed" },
   "03-lean-claude-p": { group: "setup", stat: "20K → 6.4K", caption: "tokens of fixed context: the same fix 39–50% cheaper", tags: ["headless", "cost"] },
   "04-batch-api": { group: "jobs", stat: "−50%", caption: "the same 40 requests as a batch: $0.33 → $0.16", tags: ["batch", "cost"] },
   "05-code-review": { group: "jobs", tags: ["review", "batch", "caching", "opus", "fable"],
@@ -76,6 +79,10 @@ export const coverAlt = (folder) => {
   const cover = COVERS[folder];
   if (cover === undefined) return "";
   const flowText = (flow) => flow.nodes.map((node) => (node.stack ? `${node.stack} × ${node.title}` : node.title)).join(" → ");
+  if (cover.fork !== undefined) {
+    const ways = cover.fork.branches.map((branch) => `${branch.label}, ${branch.title} (${branch.sub})`).join("; ");
+    return `Trial ${folder.slice(0, 2)}, ${GROUPS[cover.group].name.toLowerCase()}: a fork from ${cover.fork.from.title}: ${ways}. ${cover.caption}.`;
+  }
   if (cover.grid !== undefined) {
     const picks = cover.grid.picks.map((pick) => `${pick.cell} effort for ${pick.note}`).join(", ");
     return `Trial ${folder.slice(0, 2)}, ${GROUPS[cover.group].name.toLowerCase()}: a grid of models by effort, ${cover.grid.ran.length} of them tried; the picks: ${picks}. ${cover.caption}.`;
