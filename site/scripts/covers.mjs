@@ -98,6 +98,9 @@ ${flow === undefined ? `<div class="stat${mono ? "" : " name"}" id="stat">${esca
   // The headline number as large as fits beside the watermark.
   const stat = document.getElementById("stat");
   for (let size = 160; stat !== null && stat.scrollWidth > 1000 && size > 60; size -= 4) stat.style.fontSize = size + "px";
+  // A caption longer than two lines shrinks until it takes two, clear of the brand line.
+  const caption = document.querySelector(".caption");
+  for (let size = 40; caption.offsetHeight > 2.6 * size * 1.25 && size > 26; size -= 2) caption.style.fontSize = size + "px";
   // A diagram wider than the cover shrinks to fit it.
   const flow = document.querySelector(".flow");
   if (flow !== null && flow.scrollWidth > 1056) { flow.style.transformOrigin = "left center"; flow.style.transform = "scale(" + 1056 / flow.scrollWidth + ")"; }
