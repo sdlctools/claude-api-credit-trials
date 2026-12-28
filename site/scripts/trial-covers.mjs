@@ -1,7 +1,8 @@
 // Each trial's cover: its headline number (`stat`), a grid of choices (`grid`: rows by columns, the cells that `ran`
 // and the `picks` marked), a fork (`fork`: one box, labelled arrows to `branches`, the `pick` filled), bars
 // (`bars`: labelled values on one scale, the `pick` filled), lists side by side (`lists`: a title, a mark, items) or a diagram of what it does (`flow`: boxes left to right, the
-// labels on the arrows between them, and `cloud` framing the boxes `from` one `to` another), a caption, its group (topic) and tags. The
+// labels on the arrows between them, a box with `pick` filled, `stack: n` drawn as a pile, `rows` for a comparison,
+// and `cloud` framing the boxes `from` one `to` another), a caption, its group (topic) and tags. The
 // numbers are the trials' own (their line in ../README.md). `covers.mjs` draws them as ../NN-<slug>/cover.png;
 // `sync-trials.mjs` gives the trial's article that image, with `coverAlt` as its words.
 
@@ -85,7 +86,12 @@ export const COVERS = {
       { label: "Depth", nodes: [{ title: "Opus review", sub: "one run" }, { title: "Its list", sub: "fewer found" }], links: [""] },
     ] },
     caption: "Six Haiku reviews merged by Haiku found more than one Opus review, for a third of its price" },
-  "14-haiku-scale": { group: "scale", stat: "20,000", caption: "small extractions for $1, at most 25 requests in flight", tags: ["batch", "haiku"] },
+  "14-haiku-scale": { group: "scale", tags: ["batch", "haiku"],
+    flow: { rows: [
+      { label: "Live", nodes: [{ title: "Your requests", sub: "small, many", stack: "1000s" }, { title: "25 in flight", sub: "per org, all models", pick: true }, { title: "Answers", sub: "~1,250 a minute" }], links: ["", ""] },
+      { label: "Batch", nodes: [{ title: "One batch", sub: "any size" }, { title: "No cap", sub: "half the price" }, { title: "Answers", sub: "within minutes" }], links: ["", ""] },
+    ] },
+    caption: "At scale the limit is requests in flight, not tokens; a batch has no cap and costs half" },
   "15-long-conversations": { group: "scale", stat: "7–9×", caption: "cheaper long conversations with prompt caching", tags: ["caching", "opus"] },
   "16-fast-mode": { group: "scale", stat: "2.8×", caption: "faster output from Opus 5.5 in fast mode, for twice the price", tags: ["opus"] },
 };

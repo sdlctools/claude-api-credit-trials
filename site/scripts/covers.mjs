@@ -35,8 +35,8 @@ const flowHtml = ({ nodes, links, cloud, rows }) => {
     return `<div class="flow rows">${rows.map((one) => `<div class="row"><span class="row-label">${escape(one.label)}</span>${flowHtml(one).replace('class="flow"', 'class="flow-row"')}</div>`).join("")}</div>`;
   }
   // A box with `stack: n` is n of the same, drawn as a pile with its count.
-  const node = ({ title, sub, stack }) =>
-    `<div class="node${stack ? " stack" : ""}">${stack ? `<span class="count">×${stack}</span>` : ""}<div class="title">${escape(title)}</div><div class="sub">${escape(sub)}</div></div>`;
+  const node = ({ title, sub, stack, pick }) =>
+    `<div class="node${stack ? " stack" : ""}${pick ? " pick" : ""}">${stack ? `<span class="count">×${stack}</span>` : ""}<div class="title">${escape(title)}</div><div class="sub">${escape(sub)}</div></div>`;
   const link = (text) => `<div class="link"><span>${escape(text ?? "")}</span><i></i></div>`;
   const row = (from, to) => nodes.slice(from, to).map((n, i) => (i === 0 ? "" : link(links[from + i - 1])) + node(n)).join("");
   if (cloud === undefined) return `<div class="flow">${row(0, nodes.length)}</div>`;
