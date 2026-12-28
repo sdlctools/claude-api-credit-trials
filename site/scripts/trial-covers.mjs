@@ -1,5 +1,6 @@
 // Each trial's cover: its headline number (`stat`), a grid of choices (`grid`: rows by columns, the cells that `ran`
-// and the `picks` marked), a fork (`fork`: one box, labelled arrows to `branches`, the `pick` filled) or a diagram of what it does (`flow`: boxes left to right, the
+// and the `picks` marked), a fork (`fork`: one box, labelled arrows to `branches`, the `pick` filled), bars
+// (`bars`: labelled values on one scale, the `pick` filled) or a diagram of what it does (`flow`: boxes left to right, the
 // labels on the arrows between them, and `cloud` framing the boxes `from` one `to` another), a caption, its group (topic) and tags. The
 // numbers are the trials' own (their line in ../README.md). `covers.mjs` draws them as ../NN-<slug>/cover.png;
 // `sync-trials.mjs` gives the trial's article that image, with `coverAlt` as its words.
@@ -28,7 +29,14 @@ export const COVERS = {
     fork: { from: { title: "claude -p", sub: "headless Claude Code" },
       branches: [{ label: "ANTHROPIC_PROFILE set", title: "Console org", sub: "the API credit pays", pick: true }, { label: "nothing set", title: "claude.ai login", sub: "your plan's own limits" }] },
     caption: "Headless Claude Code spends the API credit when the ant profile is set on the command; no key needed" },
-  "03-lean-claude-p": { group: "setup", stat: "20K → 6.4K", caption: "tokens of fixed context: the same fix 39–50% cheaper", tags: ["headless", "cost"] },
+  "03-lean-claude-p": { group: "setup", tags: ["headless", "cost"],
+    bars: { unit: "tokens of fixed context per run", items: [
+      { label: "default", value: 19987 },
+      { label: "--tools Read,Edit,Bash", value: 7440, pick: true },
+      { label: "+ 4 more flags", value: 6416 },
+      { label: "+ own system prompt", value: 3486 },
+    ] },
+    caption: "Limiting its built-in tools cuts most of claude -p's fixed context; the same fix costs 40–50% less" },
   "04-batch-api": { group: "jobs", stat: "−50%", caption: "the same 40 requests as a batch: $0.33 → $0.16", tags: ["batch", "cost"] },
   "05-code-review": { group: "jobs", tags: ["review", "batch", "caching", "opus", "fable"],
     flow: { nodes: [{ title: "The codebase", sub: "one cached prompt" }, { title: "Review", sub: "9 areas × 2 models", stack: 18 }, { title: "Merge", sub: "one list" }, { title: "Verify", sub: "claude -p runs code" }],
@@ -79,6 +87,10 @@ export const coverAlt = (folder) => {
   const cover = COVERS[folder];
   if (cover === undefined) return "";
   const flowText = (flow) => flow.nodes.map((node) => (node.stack ? `${node.stack} × ${node.title}` : node.title)).join(" → ");
+  if (cover.bars !== undefined) {
+    const items = cover.bars.items.map((item) => `${item.label} ${item.value.toLocaleString("en")}`).join(", ");
+    return `Trial ${folder.slice(0, 2)}, ${GROUPS[cover.group].name.toLowerCase()}: a bar chart of ${cover.bars.unit}: ${items}. ${cover.caption}.`;
+  }
   if (cover.fork !== undefined) {
     const ways = cover.fork.branches.map((branch) => `${branch.label}, ${branch.title} (${branch.sub})`).join("; ");
     return `Trial ${folder.slice(0, 2)}, ${GROUPS[cover.group].name.toLowerCase()}: a fork from ${cover.fork.from.title}: ${ways}. ${cover.caption}.`;

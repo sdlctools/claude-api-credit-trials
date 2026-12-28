@@ -46,6 +46,16 @@ const flowHtml = ({ nodes, links, cloud, rows }) => {
   return `<div class="flow">${before}<div class="cloud"><span class="cloud-label">${escape(cloud.label)}</span>${row(cloud.from, to)}</div>${after}</div>`;
 };
 
+/** Bars in place of the big line: one per item, on one scale, its value at its end, the pick filled, the unit under. */
+const barsHtml = ({ unit, items }) => {
+  const max = Math.max(...items.map((item) => item.value));
+  const short = (value) => (value >= 1000 ? `${(value / 1000).toFixed(1)}K` : String(value));
+  const rows = items
+    .map((item) => `<div class="b-label">${escape(item.label)}</div><div class="b-track"><div class="b-bar${item.pick ? " pick" : ""}" style="width: ${Math.round((item.value / max) * 100)}%"></div><span class="b-value">${short(item.value)}</span></div>`)
+    .join("");
+  return `<div class="flow bars"><div class="b-table">${rows}</div><div class="b-unit">${escape(unit)}</div></div>`;
+};
+
 /** A fork in place of the big line: one box on the left, a labelled arrow to each branch on the right, the pick filled. */
 const forkHtml = ({ from, branches }) => {
   const box = ({ title, sub }, extra = "") => `<div class="node${extra}"><div class="title">${escape(title)}</div><div class="sub">${escape(sub)}</div></div>`;
@@ -71,7 +81,7 @@ const gridHtml = ({ rows, cols, ran, picks }) => {
 };
 
 /** One cover: a pill and a label at the top, the big line (a number in mono, a name, or a diagram), a caption, a faded watermark. */
-const page = ({ pill, label, big, mono, flow, grid, fork, caption, watermark, from, to }) => {
+const page = ({ pill, label, big, mono, flow, grid, fork, bars, caption, watermark, from, to }) => {
   return `<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face { font-family: "Mono"; src: url("${pathToFileURL(MONO)}") format("woff2"); font-weight: 100 800; }
 * { margin: 0; box-sizing: border-box; }
@@ -137,13 +147,23 @@ body::before { content: ""; position: absolute; inset: 0;
 .node.pick { background: #fff; color: ${from}; }
 .node.pick .sub { opacity: 1; }
 .fork ~ .caption { top: 430px; }
+.bars { flex-direction: column; align-items: flex-start; }
+.b-table { display: grid; grid-template-columns: 330px 640px; row-gap: 12px; align-items: center; }
+.b-label { font: 600 22px/1.2 "Mono"; opacity: .95; }
+.b-track { display: flex; align-items: center; gap: 14px; }
+.b-bar { height: 34px; border-radius: 8px; background: rgba(255,255,255,.35); border: 2px solid rgba(255,255,255,.8); }
+.b-bar.pick { background: #fff; border-color: #fff; }
+.b-value { font: 700 26px/1 "Mono"; white-space: nowrap; }
+.b-unit { margin-top: 14px; margin-left: 330px; font-size: 20px; letter-spacing: .1em; text-transform: uppercase; opacity: .8; }
+.bars ~ .caption { top: 430px; }
 .caption { position: absolute; left: 72px; top: 400px; width: 900px; font-size: 40px; line-height: 1.25; opacity: .95; }
+.nb { white-space: nowrap; }
 .brand { position: absolute; left: 72px; bottom: 48px; font-size: 24px; opacity: .7; }
 </style></head><body>
 <div class="watermark">${escape(watermark)}</div>
 <div class="top"><span class="pill">${escape(pill)}</span><span class="group">${escape(label)}</span></div>
-${fork !== undefined ? forkHtml(fork) : grid !== undefined ? gridHtml(grid) : flow === undefined ? `<div class="stat${mono ? "" : " name"}" id="stat">${escape(big)}</div>` : flowHtml(flow)}
-<div class="caption">${escape(caption)}</div>
+${bars !== undefined ? barsHtml(bars) : fork !== undefined ? forkHtml(fork) : grid !== undefined ? gridHtml(grid) : flow === undefined ? `<div class="stat${mono ? "" : " name"}" id="stat">${escape(big)}</div>` : flowHtml(flow)}
+<div class="caption">${escape(caption).replace(/claude -p/g, '<span class="nb">claude -p</span>')}</div>
 <div class="brand">Claude API credit trials</div>
 <script>
   // The headline number as large as fits beside the watermark.
@@ -168,9 +188,9 @@ ${fork !== undefined ? forkHtml(fork) : grid !== undefined ? gridHtml(grid) : fl
 const range = (folders) => (folders.length === 1 ? folders[0].slice(0, 2) : `${folders[0].slice(0, 2)}–${folders.at(-1).slice(0, 2)}`);
 const trials = Object.keys(COVERS).sort();
 const jobs = [
-  ...Object.entries(COVERS).map(([folder, { group, stat, flow, grid, fork, caption }]) => ({
+  ...Object.entries(COVERS).map(([folder, { group, stat, flow, grid, fork, bars, caption }]) => ({
     ...GROUPS[group], name: folder, out: join(REPO, folder, "cover.png"),
-    pill: `TRIAL ${folder.slice(0, 2)}`, label: GROUPS[group].name, big: stat, mono: true, flow, grid, fork, caption, watermark: folder.slice(0, 2),
+    pill: `TRIAL ${folder.slice(0, 2)}`, label: GROUPS[group].name, big: stat, mono: true, flow, grid, fork, bars, caption, watermark: folder.slice(0, 2),
   })),
   ...Object.entries(GROUPS).map(([key, group]) => {
     const folders = trials.filter((folder) => COVERS[folder].group === key);
