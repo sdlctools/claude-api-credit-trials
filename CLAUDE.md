@@ -19,9 +19,11 @@ A trial's README is the one source of its page: `site/scripts/sync-trials.mjs` t
 It starts with `<!-- date: YYYY-MM-DD -->` (the day it ran; GitHub hides the line) and its `# ` title. Each README:
 the question and the short answer first, then setup, the exact commands, a results table (tokens, time, cost),
 findings, spend, and what's next, with Mermaid diagrams where a flow helps. Then add its line to `README.md`, and its
-cover: its headline number, a caption, a group and tags in `site/scripts/trial-covers.mjs` (numbers from the trial
-itself; the group is its topic on the site, and it joins the series of all trials by its number),
-then `node site/scripts/covers.mjs NN-<slug>` (needs a local Chrome) and look at the PNG before committing it.
+cover in `site/scripts/trial-covers.mjs`: a caption, a group (its topic on the site; it joins the series of all trials
+by its number) and tags shared with at least one other trial. **A cover shows what the trial does** (a `flow`, `fork`,
+`grid`, `bars` or `lists`); a big number (`stat`) only when it is the trial's general finding (Batch's −50%), never
+one run's cost or score. Then `node site/scripts/covers.mjs NN-<slug>` (needs a local Chrome), look at the PNG at full
+size and at card size, and commit it.
 
 ## Rules
 

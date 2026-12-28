@@ -1,10 +1,13 @@
-// Each trial's cover: its headline number (`stat`), a grid of choices (`grid`: rows by columns, the cells that `ran`
-// and the `picks` marked), a fork (`fork`: one box, labelled arrows to `branches`, the `pick` filled), bars
-// (`bars`: labelled values on one scale, the `pick` filled), lists side by side (`lists`: a title, a mark, items) or a diagram of what it does (`flow`: boxes left to right, the
-// labels on the arrows between them, a box with `pick` filled, `stack: n` drawn as a pile, `rows` for a comparison,
-// and `cloud` framing the boxes `from` one `to` another), a caption, its group (topic) and tags. The
-// numbers are the trials' own (their line in ../README.md). `covers.mjs` draws them as ../NN-<slug>/cover.png;
-// `sync-trials.mjs` gives the trial's article that image, with `coverAlt` as its words.
+// Each trial's cover shows what the trial does, as one of these (`covers.mjs` draws it as ../NN-<slug>/cover.png):
+// - `flow`: boxes left to right, a label on each arrow; a box may be filled (`pick`) or a pile (`stack: n`); `cloud`
+//   frames the boxes `from` one `to` another; `rows` sets two flows one under the other, for a comparison;
+// - `fork`: one box, labelled arrows to its `branches`, the `pick` filled;
+// - `grid`: rows by columns, the cells that `ran` outlined, the `picks` filled with a mark and a key;
+// - `bars`: labelled values on one scale, the `pick` filled, the `unit` under;
+// - `lists`: side by side, each a title, a mark and its items;
+// - `stat`: one big number, only when it is the trial's general finding (Batch's −50%), never one run's cost or score.
+// Each also has a caption (its finding, in words), its group (its topic on the site) and tags shared with another
+// trial. `sync-trials.mjs` makes the cover the article's `image`, with `coverAlt` as its words.
 
 /**
  * The groups, in order: each a **topic** of the site, a folder `articles/<slug>/` written by `sync-trials.mjs` (what a

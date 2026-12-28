@@ -22,7 +22,8 @@ differs from the template:
     and the draft fixture the dist check needs; `order: 90`, after the trials' topics). The template's other sample
     topics and its example series are not here.
 - **Covers:** `scripts/trial-covers.mjs` → `scripts/covers.mjs` draws them in headless Chrome, committed (the build needs
-  no browser): each trial's `../NN-<slug>/cover.png` (its headline number), each topic's `covers/topic-<slug>.png` and
+  no browser): each trial's `../NN-<slug>/cover.png` (what it does: a diagram, fork, grid, bars or lists; a number only for a
+  general finding), each topic's `covers/topic-<slug>.png` and
   the series' `covers/series.png`. The generator makes each one the page's `image`: its cover, card picture and share
   image.
 - **English only** in the articles; the app's Hebrew interface stays and falls back to the English text.

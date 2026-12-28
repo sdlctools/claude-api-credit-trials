@@ -18,7 +18,8 @@ commands, a table of tokens, time and cost, the findings and what it spent; the 
 The trials were driven from an interactive Claude Code session on a separate subscription, which the credit doesn't
 cover; the credit was spent only through the tools it does cover. Prices are the list prices of December 2026.
 
-The same trials as a website: [`site/`](site/), deployed to GitHub Pages.
+The same trials as a website, by topic and as one series in the order they ran, each with a cover that shows what it
+does: https://sdlctools.github.io/claude-api-credit-trials/ (source in [`site/`](site/), deployed to GitHub Pages).
 
 | Folder                                         | What                                                        | Status |
 | ---------------------------------------------- | ----------------------------------------------------------- | ------ |
