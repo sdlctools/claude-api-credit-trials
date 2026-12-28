@@ -74,7 +74,7 @@ describe("the shell", () => {
     const user = userEvent.setup();
     renderApp("/settings/appearance");
     await user.click(screen.getByRole("link", { name: "Blog" }));
-    await waitFor(() => expect(screen.getByRole("heading", { level: 1, name: "Blog" })).toHaveFocus());
+    await waitFor(() => expect(screen.getByRole("heading", { level: 1, name: "All articles" })).toHaveFocus());
   });
 
   it("sends the skip link's focus to main", async () => {
@@ -165,8 +165,10 @@ describe("under the breakpoint", () => {
   });
 });
 
+// This site's start page (`articles/start.mdx`), English only.
+const START_TITLE = "Spending a Claude plan's monthly API credit";
+
 describe("the home page", () => {
-  const START_TITLE = "Spending a Claude plan's monthly API credit";
   it("is the start page (`articles/start.mdx`) as an article: its own h1 and sections, the docs alone in the sidebar", async () => {
     renderApp("/");
     expect(await screen.findByRole("heading", { level: 1, name: START_TITLE })).toBeInTheDocument();
@@ -175,24 +177,24 @@ describe("the home page", () => {
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
     // No trail above it: it is the root.
     expect(screen.queryByRole("navigation", { name: "Where this is in the Blog" })).toBeNull();
-    expect(await screen.findByRole("heading", { level: 2, name: "What we learned" })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { level: 2, name: "How to read a trial" })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { level: 2, name: "Where to begin" })).toBeInTheDocument();
     const nav = screen.getByRole("navigation", { name: "Main navigation" });
-    expect(within(nav).getByRole("link", { name: "Trials" })).toHaveAttribute("href", "/blog/trials");
-    // `<NavCards folder="trials" />`, live: a card per trial, the first one among them.
-    const cards = within(await screen.findByTestId("blog-nav-cards")).getAllByRole("link");
-    expect(cards.map((card) => card.getAttribute("href"))).toEqual(expect.arrayContaining(["/blog/trials/00-initial-research"]));
+    expect(within(nav).getByRole("link", { name: "Getting set up" })).toHaveAttribute("href", "/blog/getting-set-up");
     expect(within(nav).queryByRole("link", { name: "Blog" })).toBeNull();
     // Alone at the root, it has no folder's articles under its sections.
     expect(screen.queryByTestId("blog-article-sections-related")).toBeNull();
   });
 
-  it("is in English under Hebrew, marked as English: the start page has no Hebrew file", async () => {
+  it("is in English under Hebrew, marked so, as this site's start page has no Hebrew file", async () => {
     await i18n.changeLanguage("he");
     renderApp("/");
-    // The article's own h1 (it replaces the shell's hidden one once its chunk has loaded): the English title, marked.
-    await waitFor(() => expect(screen.getByRole("heading", { level: 1, name: START_TITLE }).querySelector("[lang='en'][dir='ltr']")).not.toBeNull());
-    expect(await screen.findByRole("heading", { level: 2, name: "What we learned" })).toBeInTheDocument();
+    // Its body, English, once the lazy page has loaded; then its one h1, marked English too.
+    const section = await screen.findByRole("heading", { level: 2, name: "Where to begin" });
+    expect(section.closest("[lang='en']")).not.toBeNull();
+    const h1 = screen.getByRole("heading", { level: 1, name: START_TITLE });
+    expect(h1.querySelector("[lang='en'][dir='ltr']")).not.toBeNull();
+    // The shell around it is Hebrew.
+    expect(screen.getByRole("navigation", { name: "ניווט ראשי" })).toBeInTheDocument();
   });
 
   it("has a page's structure and no WCAG A / AA violations", async () => {

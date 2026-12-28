@@ -14,6 +14,7 @@ describe("MediaCard", () => {
           description="The hall's new season, in pictures."
           eyebrow="News"
           image={{ src: "/hall.png", alt: "The hall in spring" }}
+          note="Part 1 of 4 · The season"
           meta="Dec 5, 2026"
           tags={<span>photos</span>}
           link={{ component: RouterLink, to: "/news/spring" }}
@@ -25,7 +26,7 @@ describe("MediaCard", () => {
     expect(link).toHaveAttribute("href", "/news/spring");
     expect(within(link).getByRole("img", { name: "The hall in spring" })).toHaveAttribute("src", "/hall.png");
     expect(within(link).getByRole("heading", { level: 3, name: "Spring in the hall" })).toBeInTheDocument();
-    for (const words of ["News", "The hall's new season, in pictures.", "Dec 5, 2026", "photos"]) expect(link).toHaveTextContent(words);
+    for (const words of ["News", "The hall's new season, in pictures.", "Part 1 of 4 · The season", "Dec 5, 2026", "photos"]) expect(link).toHaveTextContent(words);
     expect(screen.queryByTestId("probe-band")).toBeNull();
     await expectNoAxeViolations(container);
   });
@@ -43,6 +44,16 @@ describe("MediaCard", () => {
     fireEvent.click(screen.getByRole("button", { name: "Archive" }));
     expect(onClick).toHaveBeenCalledTimes(1);
     expect(screen.getByRole("heading", { level: 2, name: "Archive" })).toBeInTheDocument();
+  });
+
+  it("is the same card as a row: one link named by its title, its picture or its band kept", () => {
+    const { rerender } = render(<MediaCard layout="row" title="Spring" eyebrow="Part 1" image={{ src: "/hall.png", alt: "The hall" }} link={{ href: "#spring" }} testId="probe" />);
+    const link = screen.getByRole("link", { name: "Spring" });
+    expect(within(link).getByRole("img", { name: "The hall" })).toBeInTheDocument();
+    expect(link).toHaveTextContent("Part 1");
+    expect(link).toHaveStyle({ flexDirection: "row" });
+    rerender(<MediaCard layout="row" title="Spring" icon={<svg />} link={{ href: "#spring" }} testId="probe" />);
+    expect(screen.getByTestId("probe-band")).toBeInTheDocument();
   });
 
   it("has no foot without meta or tags", () => {

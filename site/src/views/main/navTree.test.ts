@@ -13,6 +13,7 @@ import {
   foldSingleEntryFolders,
   navLabelOf,
   navTree,
+  scopedNavTree,
   type NavTreeNode,
 } from "./navTree";
 
@@ -97,13 +98,32 @@ describe("folderPath and folderChain", () => {
   });
 });
 
+// This site's topics (generated from the trials, in their `order`), then the template's Writing (order 90).
+const BLOG_TOPIC_IDS = ["getting-set-up", "batches-and-real-jobs", "agents", "models-and-tools", "scale-and-speed", "writing-an-article"].map((slug) => `blog/${slug}`);
+
 describe("folderContents and allFolderIds", () => {
   it("is a folder's sub-folders and screens without the folder itself, and every folder id under them", () => {
     const contents = folderContents("blog");
     expect(contents.some((node) => node.id === "blog")).toBe(false);
-    expect(contents.filter((node) => node.kind === "folder").map((node) => node.id)).toEqual(["blog/trials", "blog/writing-an-article"]);
-    expect(allFolderIds(contents)).toEqual(["blog/trials", "blog/writing-an-article"]);
+    expect(contents.filter((node) => node.kind === "folder").map((node) => node.id)).toEqual(BLOG_TOPIC_IDS);
+    expect(allFolderIds(contents)).toEqual(BLOG_TOPIC_IDS);
     expect(folderContents("nope")).toEqual([]);
+  });
+});
+
+describe("scopedNavTree", () => {
+  it("is the Blog's own page, its topics, its series by name — each kind a group — then Development; no tags", () => {
+    const rows = scopedNavTree("blog").map((node) => [node.group, `${node.kind}:${node.id}`]);
+    expect(rows).toEqual([
+      [undefined, "screen:/blog"],
+      ...BLOG_TOPIC_IDS.map((id) => ["topics", `folder:${id}`]),
+      ["series", "screen:/blog/series/all-the-trials"],
+      [undefined, "folder:development"],
+    ]);
+  });
+
+  it("adds no row of its own for a folder that names none", () => {
+    expect(ids(scopedNavTree("top", tree()))).toEqual(["folder:group", "screen:/leaf", "folder:kept", "screen:/top", "folder:pinned"]);
   });
 });
 
@@ -176,23 +196,26 @@ describe("the shipped tree", () => {
   it("files the Blog's articles in its folders, read off the articles: each folder a page, the draft marked", () => {
     const blog = navTree().find((node) => node.id === "blog")!;
     expect(blog.to).toBe("/blog");
-    // The series after the folders: one row, whose articles stay in their folders.
-    expect(ids(blog.children)).toEqual(["folder:blog/trials", "folder:blog/writing-an-article", "screen:/blog/series"]);
-    expect(blog.children![2]).toMatchObject({ label: { en: "Series" } });
-    const [trials, writing] = blog.children!;
-    // English only: Hebrew falls back to the English name. The trials are generated and more come, so only the first is named.
-    expect(trials).toMatchObject({ to: "/blog/trials", label: { en: "Trials" } });
-    expect(trials.label?.he).toBeUndefined();
-    expect(ids(trials.children)).toEqual(expect.arrayContaining(["screen:/blog/trials/00-initial-research"]));
-    expect(writing).toMatchObject({ to: "/blog/writing-an-article", label: { en: "Writing an article", he: "כתיבת מאמר" } });
+    // The series after the folders, each a row that stands for its parts; its articles stay in their folders.
+    expect(ids(blog.children)).toEqual([...BLOG_TOPIC_IDS.map((id) => `folder:${id}`), "screen:/blog/series/all-the-trials"]);
+    // This site's series is English only: no Hebrew label of its own.
+    expect(blog.children![6]).toMatchObject({
+      label: { en: "All the trials, in order" },
+      detail: { key: "nav.seriesParts", count: 17 },
+      covers: expect.arrayContaining(["/blog/getting-set-up/00-initial-research", "/blog/agents/08-agent-sdk", "/blog/scale-and-speed/16-fast-mode"]),
+    });
+    expect(blog.children![6].label).not.toHaveProperty("he");
+    const agents = blog.children![2];
+    const writing = blog.children![5];
+    expect(agents).toMatchObject({ to: "/blog/agents", label: { en: "Agents" } });
+    expect(ids(agents.children)).toEqual(["screen:/blog/agents/07-managed-agents", "screen:/blog/agents/08-agent-sdk"]);
+    expect(writing).toMatchObject({ to: "/blog/writing-an-article", label: { en: "Writing", he: "כתיבה" } });
     expect(ids(writing.children)).toEqual([
-      "screen:/blog/writing-an-article/the-blog-and-its-tools",
       "screen:/blog/writing-an-article/guide",
       "screen:/blog/writing-an-article/components",
       "screen:/blog/writing-an-article/diagrams",
       "screen:/blog/writing-an-article/mdx-editor",
       "screen:/blog/writing-an-article/a-draft",
-      "screen:/blog/writing-an-article/agent-guide",
     ]);
     expect(writing.children!.filter((node) => node.draft).map((node) => node.id)).toEqual(["/blog/writing-an-article/a-draft"]);
     expect(folderPath("/blog/writing-an-article/guide")).toEqual(["blog", "blog/writing-an-article"]);

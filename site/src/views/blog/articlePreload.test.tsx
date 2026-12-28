@@ -24,10 +24,10 @@ const renderBody = (path: string) =>
 
 describe("an article's body, preloaded", () => {
   it("renders in the first commit, with no loading state", async () => {
-    await preloadBlogDocuments("writing-an-article/agent-guide", "en");
-    renderBody("writing-an-article/agent-guide");
+    await preloadBlogDocuments("writing-an-article/guide", "en");
+    renderBody("writing-an-article/guide");
     // Synchronously after render: no `findBy`, no waiting.
-    expect(screen.getByRole("heading", { level: 2, name: "1. Files and addresses" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 2, name: "1. The file" })).toBeInTheDocument();
     expect(screen.queryByRole("status")).toBeNull();
   });
 

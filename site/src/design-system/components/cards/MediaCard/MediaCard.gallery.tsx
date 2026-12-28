@@ -1,5 +1,6 @@
 import ArticleRoundedIcon from "@mui/icons-material/ArticleRounded";
 import Chip from "@mui/material/Chip";
+import Stack from "@mui/material/Stack";
 import { useTheme, type Theme } from "@mui/material/styles";
 
 import type { GalleryModule } from "../../../gallery/types";
@@ -28,7 +29,7 @@ const gallery: GalleryModule = {
         <WithHook hook={useTheme} args={[]}>{(theme: Theme) => (
         <CardGrid size="comfortable" testId="gallery-media-cards">
           <MediaCard title="Spring in the hall" eyebrow="News" description="The hall's new season, in pictures: the garden, the new chairs and the opening night."
-            image={{ src: picture(theme, "primary", "info"), alt: "" }} meta="Dec 5, 2026" tags={tags("photos", "events")} link={{ href: "#spring" }} testId="gallery-media-card-spring" />
+            image={{ src: picture(theme, "primary", "info"), alt: "" }} note="Part 1 of 4 · The season" meta="Dec 5, 2026" tags={tags("photos", "events")} link={{ href: "#spring" }} testId="gallery-media-card-spring" />
           <MediaCard title="A longer title that runs over two lines and is cut after the second one" eyebrow="Guides"
             description="Three lines of description at most: whatever runs past them is cut with an ellipsis, so every card in a row ends its text at the same place, however much the author wrote."
             image={{ src: picture(theme, "secondary", "warning"), alt: "" }} meta="Nov 28, 2026" link={{ href: "#long" }} testId="gallery-media-card-long" />
@@ -46,6 +47,19 @@ const gallery: GalleryModule = {
           <MediaCard title="אביב באולם" eyebrow="חדשות" description="העונה החדשה של האולם, בתמונות." image={{ src: picture(theme, "success", "info"), alt: "" }}
             meta="5 בדצמבר 2026" onClick={() => {}} testId="gallery-media-card-he" />
         </CardGrid>
+        )}</WithHook>
+      ),
+    },
+    {
+      name: "As rows (layout=\"row\"): the picture at the start, for a list",
+      render: () => (
+        <WithHook hook={useTheme} args={[]}>{(theme: Theme) => (
+        <Stack spacing={2}>
+          <MediaCard layout="row" title="Spring in the hall" eyebrow="Part 1" description="The hall's new season, in pictures: the garden, the new chairs and the opening night."
+            image={{ src: picture(theme, "primary", "info"), alt: "" }} meta="Dec 5, 2026" tags={tags("photos", "events")} link={{ href: "#row-spring" }} testId="gallery-media-row-spring" />
+          <MediaCard layout="row" title="Notes without a picture" eyebrow="Part 2" description="The band stands in for it." icon={<ArticleRoundedIcon />} meta="Nov 2, 2026"
+            link={{ href: "#row-notes" }} testId="gallery-media-row-notes" />
+        </Stack>
         )}</WithHook>
       ),
     },

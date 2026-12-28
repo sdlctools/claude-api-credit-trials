@@ -3,7 +3,9 @@ title: The author guide
 summary: Where an article's file goes, the frontmatter that describes it, and what it may embed.
 order: 10
 date: 2026-11-28
-tags: [blog, mdx, guide]
+tags: [mdx, images, translation]
+image: ./guide-cover.png
+imageAlt: "An article's file with its metadata marked at the top, and an arrow from it to the page it becomes."
 ---
 
 import sample from "./sample-image.png";
@@ -38,11 +40,11 @@ tags: [start]
 | `title` | yes | yes | The page's heading, its title in the browser, its row in the sidebar, its card |
 | `summary` | yes, for an article | yes | One line under the title on the index pages |
 | `description` | no | yes | The page's description for search and sharing; without one, the summary |
-| `image`, `imageAlt` | no | yes | The picture a shared link and the article's card show (section 6), and what it shows, in words |
+| `image`, `imageAlt` | no | yes | The article's cover (section 6): on its page, on its card and on a shared link; and what it shows, in words |
 | `order` | no | no | Pins the article to the top of its folder, lowest first; a folder's place among its siblings |
-| `date` | no | no | The day it is published, `YYYY-MM-DD`. Unpinned articles follow, newest first |
+| `date` | no | no | The day it is published, `YYYY-MM-DD`. Unpinned articles follow, newest first; the RSS feed holds the dated ones |
 | `updated` | no | no | The day it last changed in substance |
-| `tags` | no | no | Words to find it by, in the list's search |
+| `tags` | no | no | Words to find it by: on its card and under its title, where each opens its page, `/blog/tags/<tag>`; and in the search of [all articles](/blog). Write a tag the same way everywhere |
 | `draft` | no | no | `true` keeps it out of the built app (section 8) |
 | `redirectFrom` | no | no | Old addresses under `/blog/` that lead here (section 8) |
 
@@ -56,6 +58,18 @@ Its body may wait: a translation with frontmatter alone shows its Hebrew title o
 
 ## 4. Folders
 
+Three things group articles, and each answers its own question:
+
+| | Answers | Rule |
+| --- | --- | --- |
+| **Folder**, a topic | What is it about? | Every article is in one |
+| **Series** | What do I read next? | Only where the order matters; one at most |
+| **Tag** | What else mentions this? | Any number; useful once several articles share it |
+
+The search needs nothing from you: it reads the titles, the summaries, the tags and the whole text, and leads to the section it found. Headings that say what is under them make its results easy to choose from.
+
+Most articles are in a topic and nothing else. If the parts of a series could be read in any order, it is a topic or a tag, not a series.
+
 A folder is a directory. Its `index.mdx` names it — `title`, `summary`, and `order` among its sibling folders — and whatever it says below its frontmatter introduces the folder on its own page; `index.he.mdx` translates it. A folder is a page of its own: `/blog/getting-started` lists what is in it, and so does its row in the sidebar. The Blog's own `index.mdx`, at the top of `articles/`, introduces the Blog.
 
 ### Series
@@ -64,7 +78,7 @@ A series is a set of articles to read in order. They stay where they are, in one
 
 ```mdx
 ---
-title: Your first article
+title: Write your first article
 summary: From a first look at the site to an article of your own.
 articles:
   - getting-started/first-steps
@@ -74,9 +88,13 @@ articles:
 An introduction, if it needs one.
 ```
 
-The order of the list is the order of the parts, so a part added in the middle is one more line. Each article then says which part it is under its title, lists the parts beside its text and ends with the one before and the one after. The series has a page, `/blog/series/<name>`, and `/blog/series` shows them all.
+A series may be as long as it needs: the page of all articles shows a long one's first four parts and the way to the rest, and an article lists the parts around it. In a folder, the parts of a series stand in their order too, unless an article has an `order` of its own.
 
-A series takes a folder's keys as well (`description`, `order`, `image`), and `<name>.he.mdx` translates it, without the list. An article is in one series at most. A path that names no article, or an article listed in two series, stops the build. A draft in the list is left out of the built app like any other.
+The order of the list is the order of the parts, so a part added in the middle is one more line. Each article then says which part it is under its title, lists the parts beside its text and ends with the one before and the one after. The series has a page, `/blog/series/<name>`, and `/blog/series` shows them all, each as a list or as cards.
+
+This site has one, [All the trials, in order](/blog/series/all-the-trials): every trial, in the order they ran. The page of [all articles](/blog) opens with the first series, by `order`, as the place for a new reader to start: give that place to the one a newcomer should read.
+
+A series takes a folder's keys as well: `description`, `order`, and `image` with `imageAlt`, a PNG or JPEG beside its file that is the picture on its card and the one a shared link shows (section 6). The file `<name>.he.mdx` translates it, without the list. An article is in one series at most. A path that names no article, or an article listed in two series, stops the build. A draft in the list is left out of the built app like any other.
 
 ## 5. Headings, links and tables
 
@@ -100,7 +118,7 @@ import sample from "./sample-image.png";
 
 `alt` is required: what the picture shows, for a reader who cannot see it (`alt=""` for a decorative one). The image is built with the article and loaded only when it comes into view.
 
-The **share image** is different: the picture a link to the article shows elsewhere. It is the frontmatter's `image`, a PNG or JPEG beside the file, named from it (`./cover.png`), 1200 × 630, with `imageAlt`. Without one, an article shares its folder's, then the Blog's. The build checks the file is there. The article's own image is also the picture on top of its card in the card view and in `<NavCards>` and `<RecentArticles>`; without one, the card shows a tinted band.
+The **cover** is different: it is the frontmatter's `image`, a PNG or JPEG beside the file, named from it (`./cover.png`), 1200 × 630, with `imageAlt`. It opens the article's page, tops its card and is the picture a link to it shows elsewhere, so there is no need to show it again in the text. The build checks the file is there. An article without one shares its folder's, then the Blog's, and its card shows a tinted band. A folder's own `image` is the picture on the folder's card.
 
 ## 7. What it may embed
 
@@ -111,7 +129,7 @@ The components are used by name, with no `import`:
 | `ArticleImage` | `<ArticleImage src={photo} alt="…" />` | An image with its caption, as above |
 | `EmbedRow` | `<EmbedRow>…</EmbedRow>` | Embeds side by side, one column each; one column on a narrow screen |
 | `Callout` | `<Callout type="tip">…</Callout>` | A note, tip, warning or danger set apart from the text; `title` for its own heading, Markdown inside |
-| `NavCards` | `<NavCards folder="trials" />` | Every article of a folder (or of the whole Blog) as cards |
+| `NavCards` | `<NavCards folder="agents" />` | Every article of a folder (or of the whole Blog) as cards |
 | `RecentArticles` | `<RecentArticles count={3} />` | The most recent dated articles as cards |
 | `Tabs`, `Tab` | `<Tabs label="…"><Tab label="yarn">…</Tab></Tabs>` | The same thing several ways, a tab each, Markdown in each; `label` names the strip |
 | `Steps` | `<Steps>` around a numbered list | A procedure: each item a numbered step, its first line the step's title |
@@ -123,9 +141,9 @@ Each one is shown live beside its code in the [Components gallery](/blog/writing
 
 The list lives in one place, `MDX_EMBEDS` in `src/views/blog/mdxComponents.tsx`. A tag that is not there fails the page, so a new component is an entry in that list and a row in this table.
 
-Here is `<NavCards folder="trials" />`:
+Here is `<NavCards folder="agents" />`:
 
-<NavCards folder="trials" />
+<NavCards folder="agents" />
 
 ## 8. Drafts and old addresses
 

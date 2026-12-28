@@ -50,6 +50,8 @@ const mount = (entry = "/dev/mdx-editor/edit") =>
     </AppThemeWithLang>,
   );
 
+// The template's own guides, kept here: a published article with a Hebrew translation, a cover beside it and tags.
+const DIAGRAMS = "/dev/mdx-editor/edit?article=writing-an-article%2Fdiagrams";
 const GUIDE = "/dev/mdx-editor/edit?article=writing-an-article%2Fguide";
 // Hidden from the accessibility tree too — behind an open dialog, which a section's test reads it through.
 const source = () => screen.getByRole("textbox", { name: "MDX source", hidden: true }) as HTMLTextAreaElement;
@@ -223,9 +225,7 @@ describe("the MDX editor", () => {
     mount(GUIDE);
     expect(await screen.findByTestId("mdx-editor-notice")).toHaveTextContent("Opened writing-an-article/guide.mdx.");
     expect(source().value).toContain('import sample from "./sample-image.png";');
-    // The frontmatter went to Metadata: the source no longer opens with it (the guide's body has a `---` example of its own, in a fence).
-    expect(source().value.startsWith("---")).toBe(false);
-    expect(source().value).not.toContain("title: The author guide");
+    expect(source().value).not.toMatch(/^---/);
     expect(screen.getByTestId("mdx-editor-editing")).toHaveTextContent("Editing writing-an-article/guide.mdx");
     expect(screen.getByTestId("mdx-editor-dirty")).toHaveTextContent("No changes");
     await waitFor(() => expect(screen.getByTestId("where")).toHaveTextContent(/^\/dev\/mdx-editor\/edit$/));
@@ -321,27 +321,41 @@ describe("the MDX editor's Metadata", () => {
 
   it("gives a translation its own words only, and shows what the English file says", async () => {
     const user = userEvent.setup();
-    mount("/dev/mdx-editor/edit?article=writing-an-article%2Fguide.he");
-    await screen.findByText("Opened writing-an-article/guide.he.mdx.");
+    mount("/dev/mdx-editor/edit?article=writing-an-article%2Fdiagrams.he");
+    await screen.findByText("Opened writing-an-article/diagrams.he.mdx.");
     await user.click(metadataTab());
-    expect(screen.getByRole("textbox", { name: "Title (required)" })).toHaveValue("המדריך לכותבים");
+    expect(screen.getByRole("textbox", { name: "Title (required)" })).toHaveValue("ציור תרשימים");
     expect(screen.queryByTestId("mdx-editor-meta-date")).not.toBeInTheDocument();
-    expect(screen.getByTestId("mdx-editor-meta-english")).toHaveTextContent("From the English file: order 10 · date 2026-11-28 · tags blog, mdx, guide.");
+    expect(screen.getByTestId("mdx-editor-meta-english")).toHaveTextContent("From the English file: order 12 · date 2026-12-09 · tags components, images.");
   });
 
   it("gives a series its articles, picked from the Blog's, and none of an article's own keys", async () => {
     const user = userEvent.setup();
-    mount("/dev/mdx-editor/edit?article=series%2Fagents");
-    await screen.findByText("Opened series/agents.mdx.");
+    mount("/dev/mdx-editor/edit?article=series%2Fall-the-trials");
+    await screen.findByText("Opened series/all-the-trials.mdx.");
     await user.click(metadataTab());
     expect(screen.queryByTestId("mdx-editor-meta-date")).not.toBeInTheDocument();
     expect(screen.queryByTestId("mdx-editor-meta-issues")).not.toBeInTheDocument();
     const articles = screen.getByTestId("mdx-editor-meta-articles");
-    expect(articles).toHaveTextContent("trials/08-agent-sdk");
+    expect(articles).toHaveTextContent("agents/08-agent-sdk");
     await user.click(within(articles).getByRole("combobox"));
     await user.click(await screen.findByRole("option", { name: "writing-an-article/guide" }));
     await user.click(screen.getByRole("button", { name: "YAML" }));
-    expect((screen.getByRole("textbox", { name: "Metadata YAML" }) as HTMLTextAreaElement).value).toMatch(/articles:\n( {2}- .+\n){2} {2}- writing-an-article\/guide\n/);
+    // Added at the end, after the series' last part.
+    expect((screen.getByRole("textbox", { name: "Metadata YAML" }) as HTMLTextAreaElement).value).toMatch(/articles:\n {2}- getting-set-up\/00-initial-research\n( {2}- .+\n)+ {2}- scale-and-speed\/16-fast-mode\n {2}- writing-an-article\/guide\n/);
+  });
+
+  it("suggests the tags in use, and takes a new one", async () => {
+    const user = userEvent.setup();
+    mount(DIAGRAMS);
+    await screen.findByText("Opened writing-an-article/diagrams.mdx.");
+    await user.click(metadataTab());
+    const tags = screen.getByTestId("mdx-editor-meta-tags");
+    await user.click(within(tags).getByRole("combobox"));
+    await user.click(await screen.findByRole("option", { name: "translation" }));
+    await user.type(within(tags).getByRole("combobox"), "brand-new{Enter}");
+    await user.click(screen.getByRole("button", { name: "YAML" }));
+    expect((screen.getByRole("textbox", { name: "Metadata YAML" }) as HTMLTextAreaElement).value).toContain("tags: [ components, images, translation, brand-new ]");
   });
 
   it("offers to move a --- block pasted into Content into Metadata", async () => {
@@ -409,20 +423,20 @@ describe("the MDX editor's Save", () => {
     const user = userEvent.setup();
     const service = stubService({
       "writing-an-article/index.mdx": "x",
-      "writing-an-article/guide.mdx": "old",
+      "writing-an-article/diagrams.mdx": "old",
       "writing-an-article/taken.mdx": "theirs",
-      "writing-an-article/sample-image.png": "png",
+      "writing-an-article/diagrams-cover.png": "png",
       "guides/index.mdx": "x",
     });
-    mount(GUIDE);
-    await screen.findByText("Opened writing-an-article/guide.mdx.");
+    mount(DIAGRAMS);
+    await screen.findByText("Opened writing-an-article/diagrams.mdx.");
     await user.click(screen.getByRole("button", { name: "Save as…" }));
     const dialog = await screen.findByRole("dialog", { name: "Save the article" });
     const name = within(dialog).getByRole("textbox", { name: "File name" });
-    expect(name).toHaveValue("guide");
+    expect(name).toHaveValue("diagrams");
     // Somewhere its image is not: refused before anything is written — the build would refuse the article.
     await user.click(within(dialog).getByRole("treeitem", { name: "Guides (guides/)" }));
-    expect(within(dialog).getByTestId("mdx-editor-save-missing")).toHaveTextContent("./sample-image.png — read from guides/");
+    expect(within(dialog).getByTestId("mdx-editor-save-missing")).toHaveTextContent("./diagrams-cover.png — read from guides/");
     expect(within(dialog).getByRole("button", { name: "Save" })).toBeDisabled();
     await user.click(within(dialog).getByRole("treeitem", { name: "writing-an-article (writing-an-article/)" }));
     expect(within(dialog).queryByTestId("mdx-editor-save-missing")).not.toBeInTheDocument();
@@ -437,7 +451,7 @@ describe("the MDX editor's Save", () => {
 
     expect(await screen.findByText("Saved src/views/blog/articles/writing-an-article/taken.mdx.")).toBeInTheDocument();
     expect(service.writes.map(({ path, overwrite }) => ({ path, overwrite }))).toEqual([{ path: "writing-an-article/taken.mdx", overwrite: true }]);
-    expect(service.files.get("writing-an-article/guide.mdx")).toBe("old");
+    expect(service.files.get("writing-an-article/diagrams.mdx")).toBe("old");
   });
 
   it("offers a new sub-folder, and refuses a translation with no English file beside it", async () => {
@@ -481,16 +495,16 @@ describe("the MDX editor's Ctrl+S", () => {
   const cmdS = () => fireEvent.keyDown(document.body, { key: "s", metaKey: true });
 
   it("saves the changed article — Cmd+S too — and prevents the browser's save dialogue while the editor lives", async () => {
-    const service = stubService({ "writing-an-article/guide.mdx": "old" });
-    const { unmount } = mount(GUIDE);
-    await screen.findByText("Opened writing-an-article/guide.mdx.");
+    const service = stubService({ "writing-an-article/diagrams.mdx": "old" });
+    const { unmount } = mount(DIAGRAMS);
+    await screen.findByText("Opened writing-an-article/diagrams.mdx.");
     // Unchanged: nothing written, the browser's dialogue prevented all the same.
     expect(ctrlS()).toBe(false);
     expect(service.writes).toEqual([]);
     setSource("## Rewritten");
     expect(ctrlS()).toBe(false);
-    expect(await screen.findByText("Saved src/views/blog/articles/writing-an-article/guide.mdx.")).toBeInTheDocument();
-    expect(service.writes).toEqual([{ path: "writing-an-article/guide.mdx", content: expect.stringContaining("## Rewritten"), overwrite: true }]);
+    expect(await screen.findByText("Saved src/views/blog/articles/writing-an-article/diagrams.mdx.")).toBeInTheDocument();
+    expect(service.writes).toEqual([{ path: "writing-an-article/diagrams.mdx", content: expect.stringContaining("## Rewritten"), overwrite: true }]);
 
     setSource("## Rewritten, again");
     expect(cmdS()).toBe(false);
@@ -501,9 +515,9 @@ describe("the MDX editor's Ctrl+S", () => {
 
   it("does nothing while a section's dialogue is open — then saves once it is closed", async () => {
     const user = userEvent.setup();
-    const service = stubService({ "writing-an-article/guide.mdx": "old" });
-    mount(GUIDE);
-    await screen.findByText("Opened writing-an-article/guide.mdx.");
+    const service = stubService({ "writing-an-article/diagrams.mdx": "old" });
+    mount(DIAGRAMS);
+    await screen.findByText("Opened writing-an-article/diagrams.mdx.");
     setSource("## Rewritten");
     await user.click(screen.getByRole("button", { name: "Components" }));
     const dialog = await screen.findByRole("dialog", { name: "Components" });
@@ -512,18 +526,18 @@ describe("the MDX editor's Ctrl+S", () => {
     await user.click(within(dialog).getByRole("button", { name: "Close" }));
     await noDialog();
     ctrlS();
-    expect(await screen.findByText("Saved src/views/blog/articles/writing-an-article/guide.mdx.")).toBeInTheDocument();
+    expect(await screen.findByText("Saved src/views/blog/articles/writing-an-article/diagrams.mdx.")).toBeInTheDocument();
   });
 });
 
 describe("the MDX editor and git", () => {
   it("says whether git has the file, and lists what it has not got, by folder", async () => {
     const user = userEvent.setup();
-    stubService({ "writing-an-article/guide.mdx": "x", "writing-an-article/index.mdx": "x" }, [
-      { path: "writing-an-article/guide.mdx", state: "changed", bytes: 900 },
+    stubService({ "writing-an-article/diagrams.mdx": "x", "writing-an-article/index.mdx": "x" }, [
+      { path: "writing-an-article/diagrams.mdx", state: "changed", bytes: 900 },
       { path: "club/photo.png", state: "new", bytes: 2048 },
     ]);
-    mount(GUIDE);
+    mount(DIAGRAMS);
     expect(await screen.findByTestId("mdx-editor-git-file")).toHaveTextContent("Git: changed since the last commit");
     await user.click(screen.getByRole("button", { name: "2 files not synced" }));
     const dialog = await screen.findByRole("dialog", { name: "Not synced with git" });
@@ -587,16 +601,16 @@ describe("the MDX editor's Components", () => {
     const user = userEvent.setup();
     const confirm = vi.spyOn(window, "confirm").mockReturnValue(true);
     mount();
-    const body = '## Body\n\n<NavCards folder="getting-started" />\n\n<RecentArticles count={2} />\n\n<ArticleImage src="/x.png" alt="Not a component" />\n';
+    const body = '## Body\n\n<NavCards folder="agents" />\n\n<RecentArticles count={2} />\n\n<ArticleImage src="/x.png" alt="Not a component" />\n';
     setSource(body);
     source().setSelectionRange(body.indexOf("count"), body.indexOf("count"));
     const dialog = await openSection(user, "Components");
     const list = listIn(dialog, "The article's components");
-    expect(within(list).getAllByRole("button").map((row) => row.textContent)).toEqual(["<NavCards>folder=getting-started", "<RecentArticles>count=2", "Add a component"]);
+    expect(within(list).getAllByRole("button").map((row) => row.textContent)).toEqual(["<NavCards>folder=agents", "<RecentArticles>count=2", "Add a component"]);
     expect(within(list).getByRole("button", { name: /^<RecentArticles>/ })).toHaveAttribute("aria-current", "true");
 
     await user.click(within(list).getByRole("button", { name: /^<NavCards>/ }));
-    const pane = within(dialog).getByRole("region", { name: "The component <NavCards> — folder=getting-started" });
+    const pane = within(dialog).getByRole("region", { name: "The component <NavCards> — folder=agents" });
     const code = within(pane).getByRole("textbox", { name: "Code — <NavCards>" });
     await user.click(within(pane).getByRole("combobox", { name: "Folder" }));
     await user.click(await screen.findByRole("option", { name: "The whole Blog" }));
@@ -624,9 +638,9 @@ describe("the MDX editor's Images", () => {
 
   it("adds an image beside the article — its alt text asked for, its look set — then edits it in place", async () => {
     const user = userEvent.setup();
-    const service = stubService({ "writing-an-article/guide.mdx": "x" });
-    mount(GUIDE);
-    await screen.findByText("Opened writing-an-article/guide.mdx.");
+    const service = stubService({ "writing-an-article/diagrams.mdx": "x" });
+    mount(DIAGRAMS);
+    await screen.findByText("Opened writing-an-article/diagrams.mdx.");
     setSource("## The hall");
 
     const dialog = await openSection(user, "Images");
@@ -684,26 +698,25 @@ describe("the MDX editor's Images", () => {
 });
 
 describe("the MDX editor's Delete article", () => {
-  it("deletes the article with its translations, and the image it imports if ticked — the text kept, unsaved", async () => {
+  it("deletes the article with its translations, and its cover if ticked — the text kept, unsaved", async () => {
     const user = userEvent.setup();
-    // The MDX editor's own article: its seven screenshots are imported once each (the guide imports its image again in a code example).
     const service = stubService(
-      { "writing-an-article/mdx-editor.mdx": 'import editor from "./mdx-editor-editor.png";', "writing-an-article/mdx-editor.he.mdx": "x", "writing-an-article/mdx-editor-editor.png": "png" },
-      [{ path: "writing-an-article/mdx-editor.he.mdx", state: "new" }],
+      { "writing-an-article/diagrams.mdx": "x", "writing-an-article/diagrams.he.mdx": "x", "writing-an-article/diagrams-cover.png": "png" },
+      [{ path: "writing-an-article/diagrams.he.mdx", state: "new" }],
     );
-    mount("/dev/mdx-editor/edit?article=writing-an-article%2Fmdx-editor");
-    await screen.findByText("Opened writing-an-article/mdx-editor.mdx.");
+    mount(DIAGRAMS);
+    await screen.findByText("Opened writing-an-article/diagrams.mdx.");
     await more(user, "Delete article…");
     const dialog = await screen.findByRole("dialog", { name: "Delete the article?" });
-    expect(await within(dialog).findByTestId("mdx-editor-delete-translations")).toHaveTextContent("writing-an-article/mdx-editor.he.mdx");
-    const image = await within(dialog).findByRole("checkbox", { name: "Delete writing-an-article/mdx-editor-editor.png too" });
+    expect(await within(dialog).findByTestId("mdx-editor-delete-translations")).toHaveTextContent("writing-an-article/diagrams.he.mdx");
+    const image = await within(dialog).findByRole("checkbox", { name: "Delete writing-an-article/diagrams-cover.png too" });
     await waitFor(() => expect(image).toBeEnabled());
-    expect(within(dialog).getByTestId("mdx-editor-delete-not-in-git")).toHaveTextContent("writing-an-article/mdx-editor.he.mdx has never been committed");
+    expect(within(dialog).getByTestId("mdx-editor-delete-not-in-git")).toHaveTextContent("writing-an-article/diagrams.he.mdx has never been committed");
     await user.click(image);
     await user.click(within(dialog).getByRole("button", { name: "Delete 3 files" }));
 
     await noDialog();
-    expect(service.deletes).toEqual([{ paths: ["writing-an-article/mdx-editor.mdx", "writing-an-article/mdx-editor.he.mdx", "writing-an-article/mdx-editor-editor.png"], folders: [] }]);
+    expect(service.deletes).toEqual([{ paths: ["writing-an-article/diagrams.mdx", "writing-an-article/diagrams.he.mdx", "writing-an-article/diagrams-cover.png"], folders: [] }]);
     expect(screen.getByTestId("mdx-editor-editing")).toHaveTextContent("A new article — not saved yet");
     expect(screen.getByTestId("mdx-editor-dirty")).toHaveTextContent("Unsaved changes");
   });

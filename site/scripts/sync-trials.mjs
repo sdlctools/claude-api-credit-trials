@@ -1,7 +1,7 @@
-// Turns the trial write-ups (../NN-<slug>/README.md) into the site's articles
-// (src/views/blog/articles/trials/NN-<slug>.mdx). The READMEs stay the one
-// source: the articles are generated, gitignored, and rewritten whenever Vite
-// loads its config (yarn dev, build, test), so the site never lags them.
+// Turns the trial write-ups (../NN-<slug>/README.md) into the site's articles, each in its topic's folder
+// (src/views/blog/articles/<topic>/NN-<slug>.mdx, the groups of trial-covers.mjs), with the topics' own pages and the
+// one series of them all (articles/series/<slug>.mdx). The READMEs stay the one source: everything here is generated,
+// gitignored, and rewritten whenever Vite loads its config (yarn dev, build, test), so the site never lags them.
 //
 // What changes on the way from Markdown to MDX:
 // - the "# " title moves into the frontmatter (an article may have no h1 of its
@@ -11,25 +11,37 @@
 //   the repository goes to that file on GitHub (REPO_URL); a link outside the
 //   repository keeps its text and loses the link;
 // - a screenshot is copied beside the article and shown with <ArticleImage>;
-// - the trial's cover.png (scripts/covers.mjs), if any, becomes the article's `image`: its card's picture and share image.
+// - the trial's cover.png (scripts/covers.mjs), if any, becomes the article's `image`: its card's picture and share image;
+// - its tags come from trial-covers.mjs, and its old address (/blog/trials/NN-<slug>) leads to the new one.
 //
 // Run by hand: node scripts/sync-trials.mjs
 import { execFileSync } from "node:child_process";
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
-import { basename, dirname, join, posix } from "node:path";
+import { basename, join, posix } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { COVERS, GROUPS, coverAlt } from "./trial-covers.mjs";
+import { COVERS, GROUPS, SERIES, coverAlt } from "./trial-covers.mjs";
 
 const SITE = fileURLToPath(new URL("..", import.meta.url));
 const REPO = join(SITE, "..");
-const OUT = join(SITE, "src/views/blog/articles/trials");
-/** The series (`articles/series/`): one per group of `trial-covers.mjs`; its `index.mdx` is written by hand. */
-const SERIES = join(SITE, "src/views/blog/articles/series");
+const ARTICLES = join(SITE, "src/views/blog/articles");
+/** The series' folder: the one series is generated; its `index.mdx` is written by hand. */
+const SERIES_DIR = join(ARTICLES, "series");
+/** The topics' and the series' covers (`covers.mjs`), copied beside their files. */
+const COVER_DIR = join(SITE, "covers");
+/** Where the trials sat before topics: their old addresses lead to the new ones. */
+const OLD_FOLDER = "trials";
 /** Where readers find the files the trials link to. */
 export const REPO_URL = "https://github.com/sdlctools/claude-api-credit-trials";
 const BRANCH = "main";
 const TRIAL_DIR = /^(\d{2})-[a-z0-9-]+$/;
+
+/** A trial's topic: the slug of its group in trial-covers.mjs, which every trial must have. */
+export const topicOf = (folder) => {
+  const group = GROUPS[COVERS[folder]?.group];
+  if (group === undefined) throw new Error(`sync-trials: ${folder} has no group: add it to scripts/trial-covers.mjs`);
+  return group.slug;
+};
 
 /** The repository's tracked files, so a link never points at a file GitHub doesn't have. */
 const trackedFiles = () => {
@@ -92,8 +104,8 @@ const linkTarget = (href, folder, tracked) => {
   const hash = anchor === undefined ? "" : `#${anchor}`;
   if (target.startsWith("..")) return undefined;
   const trial = /^(\d{2}-[a-z0-9-]+)(\/README\.md)?$/.exec(target);
-  if (trial !== null && TRIAL_DIR.test(trial[1]) && existsSync(join(REPO, trial[1], "README.md"))) return `/blog/trials/${trial[1]}${hash}`;
-  if (target === "README.md" || target === ".") return "/blog/trials";
+  if (trial !== null && TRIAL_DIR.test(trial[1]) && existsSync(join(REPO, trial[1], "README.md"))) return `/blog/${topicOf(trial[1])}/${trial[1]}${hash}`;
+  if (target === "README.md" || target === ".") return "/blog";
   const isDir = existsSync(join(REPO, target)) && statSync(join(REPO, target)).isDirectory();
   if (tracked !== undefined && !isDir && !tracked.has(target)) return undefined;
   return `${REPO_URL}/${isDir ? "tree" : "blob"}/${BRANCH}/${target}${hash}`;
@@ -173,74 +185,120 @@ const writeIfChanged = (file, text) => {
   if (!existsSync(file) || readFileSync(file, "utf8") !== text) writeFileSync(file, text);
 };
 
-/**
- * The series: one per group, its trials in trial order (`/blog/series/<slug>`). Every other `.mdx` in `series/` but
- * the hand-written `index.mdx` (and its translations) is removed: the groups are the one source.
- */
-const writeSeries = (folders) => {
-  mkdirSync(SERIES, { recursive: true });
-  const written = new Set();
-  Object.entries(GROUPS).forEach(([key, group], index) => {
-    const parts = folders.filter((folder) => COVERS[folder]?.group === key);
-    if (parts.length === 0) return;
-    const range = parts.length === 1 ? parts[0].slice(0, 2) : `${parts[0].slice(0, 2)}–${parts.at(-1).slice(0, 2)}`;
-    const text = [
-      "---",
-      `title: ${JSON.stringify(group.name)}`,
-      `summary: ${JSON.stringify(group.summary)}`,
-      `order: ${(index + 1) * 10}`,
-      "articles:",
-      ...parts.map((folder) => `  - trials/${folder}`),
-      "---",
-      "",
-      `Trials ${range}, in the order they ran. Each page opens with its question and the short answer; the parts below link to them in turn.`,
-      "",
-    ].join("\n");
-    writeIfChanged(join(SERIES, `${group.slug}.mdx`), text);
-    written.add(`${group.slug}.mdx`);
-  });
-  for (const name of readdirSync(SERIES)) if (!written.has(name) && !/^index(\.[a-z]{2})?\.mdx$/.test(name)) rmSync(join(SERIES, name));
+/** A file copied only when its bytes changed. */
+const copyIfChanged = (from, to) => {
+  if (!existsSync(to) || !readFileSync(to).equals(readFileSync(from))) copyFileSync(from, to);
 };
 
-/** Writes the articles; a file is only rewritten when its text changed, so watchers stay quiet. */
+/** The two-digit range of some trial folders: "07–08", or "05" alone. */
+const rangeOf = (parts) => (parts.length === 1 ? parts[0].slice(0, 2) : `${parts[0].slice(0, 2)}–${parts.at(-1).slice(0, 2)}`);
+
+/** A topic's own page (`<topic>/index.mdx`): its name, summary, place and cover, and a line on its trials. */
+const topicIndex = (group, order, parts, cover) =>
+  [
+    "---",
+    `title: ${JSON.stringify(group.name)}`,
+    `summary: ${JSON.stringify(group.summary)}`,
+    `order: ${order}`,
+    ...(cover ? ["image: ./folder-cover.png", `imageAlt: ${JSON.stringify(`Topic: ${group.name}, trials ${rangeOf(parts)}.`)}`] : []),
+    "---",
+    "",
+    `This topic holds trials ${rangeOf(parts)}. To read every trial in the order they ran, follow the series [${SERIES.name}](/blog/series/${SERIES.slug}).`,
+    "",
+  ].join("\n");
+
+/**
+ * The one series, every trial in the order they ran (`series/<slug>.mdx`). Every other `.mdx` and picture in
+ * `series/` but the hand-written `index.mdx` (and its translations) is removed: trial-covers.mjs is the one source.
+ */
+const writeSeries = (folders) => {
+  mkdirSync(SERIES_DIR, { recursive: true });
+  const written = new Set();
+  const cover = join(COVER_DIR, "series.png");
+  if (existsSync(cover)) {
+    copyIfChanged(cover, join(SERIES_DIR, `${SERIES.slug}.png`));
+    written.add(`${SERIES.slug}.png`);
+  }
+  const text = [
+    "---",
+    `title: ${JSON.stringify(SERIES.name)}`,
+    `summary: ${JSON.stringify(SERIES.summary)}`,
+    "order: 10",
+    ...(existsSync(cover) ? [`image: ./${SERIES.slug}.png`, `imageAlt: ${JSON.stringify(`The series ${SERIES.name}: trials ${rangeOf(folders)}.`)}`] : []),
+    "articles:",
+    ...folders.map((folder) => `  - ${topicOf(folder)}/${folder}`),
+    "---",
+    "",
+    `Trials ${rangeOf(folders)}, in the order they ran. Each page opens with its question and the short answer, and later trials build on what earlier ones found.`,
+    "",
+  ].join("\n");
+  writeIfChanged(join(SERIES_DIR, `${SERIES.slug}.mdx`), text);
+  written.add(`${SERIES.slug}.mdx`);
+  for (const name of readdirSync(SERIES_DIR)) if (!written.has(name) && !/^index(\.[a-z]{2})?\.mdx$/.test(name)) rmSync(join(SERIES_DIR, name));
+};
+
+/** Writes the topics, their articles and the series; a file is only rewritten when it changed, so watchers stay quiet. */
 export function syncTrials() {
-  mkdirSync(OUT, { recursive: true });
   const tracked = trackedFiles();
   const summaries = indexSummaries();
-  const written = new Set(["index.mdx"]);
   const folders = readdirSync(REPO).filter((name) => TRIAL_DIR.test(name) && existsSync(join(REPO, name, "README.md"))).sort();
+  /** Every file written, per topic folder: anything else in those folders is stale and goes. */
+  const written = new Map(Object.values(GROUPS).map((group) => [group.slug, new Set()]));
+  Object.values(GROUPS).forEach((group, index) => {
+    const parts = folders.filter((folder) => topicOf(folder) === group.slug);
+    const dir = join(ARTICLES, group.slug);
+    if (parts.length === 0) return;
+    mkdirSync(dir, { recursive: true });
+    const cover = join(COVER_DIR, `topic-${group.slug}.png`);
+    if (existsSync(cover)) {
+      copyIfChanged(cover, join(dir, "folder-cover.png"));
+      written.get(group.slug).add("folder-cover.png");
+    }
+    writeIfChanged(join(dir, "index.mdx"), topicIndex(group, (index + 1) * 10, parts, existsSync(cover)));
+    written.get(group.slug).add("index.mdx");
+  });
   for (const folder of folders) {
+    const topic = topicOf(folder);
+    const dir = join(ARTICLES, topic);
     const markdown = readFileSync(join(REPO, folder, "README.md"), "utf8");
     const { heading, body, images } = convert(markdown, folder, tracked);
     const summary = summaries.get(folder) ?? titleOf(heading);
+    const hasCover = existsSync(join(REPO, folder, "cover.png"));
+    const tags = COVERS[folder]?.tags ?? [];
     const frontmatter = [
       "---",
       `title: ${JSON.stringify(`${folder.slice(0, 2)} — ${titleOf(heading)}`)}`,
       `summary: ${JSON.stringify(summary)}`,
       `order: ${Number(folder.slice(0, 2)) + 1}`,
       `date: ${dateOf(folder, markdown)}`,
-      // Its cover (`covers.mjs`): the picture on its card and its share image.
-      ...(existsSync(join(REPO, folder, "cover.png")) ? [`image: ./${folder}--cover.png`, `imageAlt: ${JSON.stringify(coverAlt(folder))}`] : []),
+      ...(tags.length > 0 ? [`tags: [${tags.join(", ")}]`] : []),
+      // Its cover (`covers.mjs`): over its text, on its card and as its share image.
+      ...(hasCover ? [`image: ./${folder}--cover.png`, `imageAlt: ${JSON.stringify(coverAlt(folder))}`] : []),
+      `redirectFrom: [${OLD_FOLDER}/${folder}]`,
       "---",
       "",
     ];
     const imports = images.filter(({ id }) => id !== undefined).map(({ id, name }) => `import ${id} from "./${name}";`);
     const text = [...frontmatter, ...(imports.length > 0 ? [...imports, ""] : []), body.trimEnd(), ""].join("\n");
-    if (existsSync(join(REPO, folder, "cover.png"))) images.push({ from: join(REPO, folder, "cover.png"), name: `${folder}--cover.png`, id: undefined });
+    if (hasCover) images.push({ from: join(REPO, folder, "cover.png"), name: `${folder}--cover.png`, id: undefined });
     for (const { from, name } of images) {
-      if (!existsSync(join(OUT, name)) || !readFileSync(join(OUT, name)).equals(readFileSync(from))) copyFileSync(from, join(OUT, name));
-      written.add(name);
+      copyIfChanged(from, join(dir, name));
+      written.get(topic).add(name);
     }
-    const file = join(OUT, `${folder}.mdx`);
-    if (!existsSync(file) || readFileSync(file, "utf8") !== text) writeFileSync(file, text);
-    written.add(`${folder}.mdx`);
+    writeIfChanged(join(dir, `${folder}.mdx`), text);
+    written.get(topic).add(`${folder}.mdx`);
   }
-  for (const name of readdirSync(OUT)) if (!written.has(name)) rmSync(join(OUT, name));
+  for (const [topic, names] of written) {
+    const dir = join(ARTICLES, topic);
+    if (existsSync(dir)) for (const name of readdirSync(dir)) if (!names.has(name)) rmSync(join(dir, name));
+  }
+  // Before topics, the trials sat in one generated folder: nothing of it may stay.
+  rmSync(join(ARTICLES, OLD_FOLDER), { recursive: true, force: true });
   writeSeries(folders);
   return folders;
 }
 
 if (process.argv[1] !== undefined && fileURLToPath(import.meta.url) === process.argv[1]) {
   const folders = syncTrials();
-  console.log(`sync-trials: ${folders.length} articles in ${posix.relative(posix.join(REPO), OUT) || dirname(OUT)}`);
+  console.log(`sync-trials: ${folders.length} articles in ${Object.keys(GROUPS).length} topics, and the series ${SERIES.slug}`);
 }

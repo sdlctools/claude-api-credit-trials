@@ -40,6 +40,16 @@ const en = {
     blogArticle: "Article",
     /** The page listing the Blog's series: its own title is shown; this names the kind. */
     blogSeries: "Series",
+    /** The Blog's own page, first in the docs' sidebar. */
+    allArticles: "All articles",
+    /** The sidebar's groups. */
+    groups: { topics: "Topics", series: "Series" },
+    /** After the series the sidebar names, when there are more. */
+    allSeries: "All series",
+    /** Under a series' name. */
+    seriesParts_one: "{{count}} part",
+    seriesParts_two: "{{count}} parts, in order",
+    seriesParts_other: "{{count}} parts, in order",
     designSystem: "Design system",
     mdxArticles: "Articles (MDX editor)",
     mdxEditor: "MDX editor",
@@ -51,6 +61,7 @@ const en = {
     openNav: "Open navigation",
     collapseNav: "Collapse navigation",
     settings: "Settings",
+    search: "Search",
     expandNav: "Expand navigation",
     /** The header's link to the site's source repository (`SHELL_OPTIONS.repositoryUrl`); opens in a new tab. */
     sourceCode: "Source code on GitHub (opens in a new tab)",
@@ -81,10 +92,26 @@ const en = {
     home: "Go to the home page",
   },
   blog: {
-    title: "Blog",
+    /** The Blog's own page, and the first step of every trail in it. */
+    title: "All articles",
     breadcrumbs: "Where this is in the Blog",
-    folders: "Folders",
+    folders: "Topics",
+    /** The Blog's own page: its series first, then its articles by topic. */
+    overview: {
+      startTitle: "New here? Read these in order",
+      startHint: "A series: the parts build on each other.",
+      moreSeries: "More series",
+      topicsTitle: "Looking for something? Browse by topic",
+      topicsHint: "Every article is here once, under its topic.",
+      /** Instead of topicsHint, once a topic shows only its first articles. */
+      topicsHintCut: "Every article is in one topic. The first of each are here; its page has them all.",
+      allSeries: "All {{count}} series",
+      otherArticles: "Other articles",
+      allIn: "All {{count}} articles in {{topic}}",
+    },
     articlesHeading: "Articles",
+    /** After the few articles shown around the one being read. */
+    allArticles: "All {{count}} articles",
     articles_one: "{{count}} article",
     /** Hebrew's dual; English never picks it, but the catalogs keep the same keys. */
     articles_two: "{{count}} articles",
@@ -105,15 +132,53 @@ const en = {
     collapseSection: "Collapse {{name}}",
     published: "Published {{date}}",
     updated: "Updated {{date}}",
+    tags: "Tags",
+    /** The link to the RSS feed, on the Blog's page. */
+    feed: "RSS feed",
+    tagPages: { summary: "Every subject the articles are filed under.", description: "Every article tagged {{tag}}.", all: "All tags" },
+    /** At an article's end, over the ones before and after it in its folder. */
+    moreIn: "More in {{folder}}",
+    previous: "Previous article",
+    next: "Next article",
     view: { label: "View", list: "List", cards: "Cards" },
     /** An article in a series, and the series' own pages. */
     series: {
       /** Before the series' name, a link. */
       of: "Series:",
+      /** After "Part 2 of 4", before the series' name, a link. */
+      in: "in the series",
+      /** A series' kind, over its name. */
+      kind_one: "Series · {{count}} part",
+      kind_two: "Series · {{count}} parts, in order",
+      kind_other: "Series · {{count}} parts, in order",
+      start: "Start with part 1",
+      allParts: "All {{count}} parts",
+      /** Over the parts before and after an article. */
+      onward: "Continue the series",
       part: "Part {{part}} of {{total}}",
-      previous: "Previous part",
-      next: "Next part",
+      /** Over a part's title on the series' page. */
+      partNumber: "Part {{part}}",
       parts: "In this series",
+      all: "All series",
+    },
+    /** The search: a page's own (`ArticleSearch`) and the one over any page (`SearchDialog`). */
+    search: {
+      title: "Search",
+      close: "Close the search",
+      placeholder: "Words from a title or the text",
+      hint: "Searches the titles, the tags and the text of every article.",
+      results: "Search results",
+      found_one: "{{count}} article found",
+      found_two: "{{count}} articles found",
+      found_other: "{{count}} articles found",
+      seeAll: "See the results on the page of all articles",
+      clearAll: "Clear all",
+      topic: "Topic",
+      anyTopic: "Any topic",
+      sort: "Sort by",
+      sorts: { best: "Best match", newest: "Newest", title: "Title" },
+      /** The articles' text could not be loaded. */
+      partial: "The articles' text couldn't be loaded: only titles, summaries and tags were searched.",
     },
     lobby: {
       caption: "Every folder and article",

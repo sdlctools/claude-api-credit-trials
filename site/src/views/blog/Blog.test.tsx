@@ -11,11 +11,15 @@ import AppThemeWithLang from "../../theme/AppThemeWithLang";
 import { expectNoAxeViolations } from "../../test/axe";
 import { renderApp } from "../../test/renderApp";
 import BlogArticle from "./BlogArticle";
-import BlogIndex, { VIEW_KEY } from "./BlogIndex";
+import BlogIndex from "./BlogIndex";
 import BlogPage from "./BlogPage";
-import { blogFolderContents } from "./articles";
+import { VIEW_KEY } from "./blogView";
+import { BLOG_ARTICLES, blogFolderContents, type BlogSeries } from "./articles";
 import { Callout, RecentArticles } from "./embeds";
 import { mdxComponents, MDX_EMBEDS } from "./mdxComponents";
+import { SeriesList } from "./SeriesList";
+import { seriesPartsOf } from "./seriesParts";
+import { SeriesPath } from "./SeriesPath";
 
 /* The Blog's screens over its shipped articles (`articles/`): the index as a list and as cards, an article and its sections, the one route. */
 
@@ -35,76 +39,125 @@ const renderAt = (path: string, which: "index" | "article") =>
   );
 
 const GUIDE = "/blog/writing-an-article/guide";
-const AGENT_GUIDE = "/blog/writing-an-article/agent-guide";
 const DRAFT = "/blog/writing-an-article/a-draft";
-const TOUR = "/blog/writing-an-article/the-blog-and-its-tools";
 const EDITOR_GUIDE = "/blog/writing-an-article/mdx-editor";
 const DIAGRAMS = "/blog/writing-an-article/diagrams";
 const COMPONENTS = "/blog/writing-an-article/components";
-// The trials are generated from the repository's READMEs (English only, more to come): only the folder and the first are named.
-const TRIALS = "/blog/trials";
-const FIRST_TRIAL = "/blog/trials/00-initial-research";
+// This site's own: the trials (generated, English only), in five topics, and the one series of them all, in order.
+const MANAGED_AGENTS = "/blog/agents/07-managed-agents";
+const AGENT_SDK = "/blog/agents/08-agent-sdk";
+const MODEL_LADDER = "/blog/models-and-tools/09-model-ladder";
+const FIRST_TRIAL = "/blog/getting-set-up/00-initial-research";
+const SECOND_TRIAL = "/blog/getting-set-up/01-ant-sign-in";
+const PENULTIMATE_TRIAL = "/blog/scale-and-speed/15-long-conversations";
+const LAST_TRIAL = "/blog/scale-and-speed/16-fast-mode";
+const SERIES_NAME = "All the trials, in order";
+const SERIES_PARTS = 17;
 
 beforeEach(async () => {
   await i18n.changeLanguage("en");
 });
 
 describe("the Blog's index", () => {
-  it("is its introduction, then its folders as cards", async () => {
-    renderAt("/blog?view=cards", "index");
-    expect(screen.getByRole("heading", { level: 1, name: "Blog" })).toBeInTheDocument();
-    expect(await screen.findByText(/Every page here is generated from a write-up in the repository/)).toBeInTheDocument();
-    const folders = within(screen.getByTestId("blog-folders")).getAllByRole("link");
-    expect(folders.map((c) => c.getAttribute("href"))).toEqual([TRIALS, "/blog/writing-an-article"]);
-    expect(screen.getByRole("link", { name: "Open Writing an article" })).toHaveAttribute("href", "/blog/writing-an-article");
+  it("says how much there is, then the series to start with as a path, then the topics, a row of articles each", async () => {
+    const { container } = renderAt("/blog", "index");
+    expect(screen.getByRole("heading", { level: 1, name: "All articles" })).toBeInTheDocument();
+    expect(screen.getByText(new RegExp(`^${BLOG_ARTICLES.length} articles · The trials, by topic`))).toBeInTheDocument();
+    const path = screen.getByTestId("blog-start-series");
+    expect(path).toHaveTextContent(`Series · ${SERIES_PARTS} parts, in order`);
+    // A long series: its first parts, then the way to them all.
+    const steps = within(path).getAllByRole("listitem").map((part) => within(part).getByRole("link").getAttribute("href"));
+    expect(steps.slice(0, 2)).toEqual([FIRST_TRIAL, SECOND_TRIAL]);
+    expect(within(path).getByRole("link", { name: `All ${SERIES_PARTS} parts` })).toHaveAttribute("href", "/blog/series/all-the-trials");
+    expect(within(path).getByRole("link", { name: "Start with part 1" })).toHaveAttribute("href", FIRST_TRIAL);
+    const cardsOf = (topic: string) => within(screen.getByTestId(`blog-topic-${topic}-articles`)).getAllByRole("link").map((card) => card.getAttribute("href"));
+    expect(cardsOf("agents")).toEqual([MANAGED_AGENTS, AGENT_SDK]);
+    // A row of a topic's articles, then the way to the rest — five here, with the draft.
+    expect(cardsOf("writing-an-article")).toEqual([GUIDE, COMPONENTS, DIAGRAMS, EDITOR_GUIDE]);
+    expect(screen.getByRole("link", { name: "All 5 articles in Writing" })).toHaveAttribute("href", "/blog/writing-an-article");
+    expect(screen.getByText(/The first of each are here/)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Writing" })).toHaveAttribute("href", "/blog/writing-an-article");
+    expect(screen.getByRole("link", { name: "Agents" })).toHaveAttribute("href", "/blog/agents");
+    // A card names its series, and only a card in one does.
+    expect(screen.getByTestId("blog-topic-agents-articles-agents/08-agent-sdk")).toHaveTextContent(`Part 9 of ${SERIES_PARTS} · ${SERIES_NAME}`);
+    expect(screen.getByTestId("blog-topic-writing-an-article-articles-writing-an-article/guide")).not.toHaveTextContent("Part");
+    await expectNoAxeViolations(container);
   });
 
   it("opens a folder: the trail back and its articles, the draft marked", () => {
     renderAt("/blog/writing-an-article?view=cards", "index");
-    expect(screen.getByRole("heading", { level: 1, name: "Writing an article" })).toBeInTheDocument();
-    expect(within(screen.getByTestId("blog-index-crumbs")).getByRole("link", { name: "Blog" })).toHaveAttribute("href", "/blog");
+    expect(screen.getByRole("heading", { level: 1, name: "Writing" })).toBeInTheDocument();
+    expect(within(screen.getByTestId("blog-index-crumbs")).getByRole("link", { name: "All articles" })).toHaveAttribute("href", "/blog");
     const cards = within(screen.getByTestId("blog-articles")).getAllByRole("link");
-    expect(cards.map((c) => c.getAttribute("href"))).toEqual([TOUR, GUIDE, COMPONENTS, DIAGRAMS, EDITOR_GUIDE, DRAFT, AGENT_GUIDE]);
+    expect(cards.map((c) => c.getAttribute("href"))).toEqual([GUIDE, COMPONENTS, DIAGRAMS, EDITOR_GUIDE, DRAFT]);
     expect(screen.getByTestId(`blog-draft-${DRAFT.slice("/blog/".length)}`)).toHaveTextContent("Draft");
   });
 
   it("draws each article as a blog's card: its own picture (or the band), its summary, date and tags, named by its title", async () => {
-    const { container } = renderAt("/blog/writing-an-article?view=cards", "index");
-    const card = screen.getByTestId("blog-articles-writing-an-article/mdx-editor");
-    expect(within(card).getByRole("link", { name: "Using the MDX editor" })).toHaveAttribute("href", EDITOR_GUIDE);
-    expect(within(card).getByRole("img", { name: /The MDX editor — an article's MDX source/ }).getAttribute("src")).toMatch(/mdx-editor-editor/);
-    expect(within(card).getByRole("heading", { level: 3, name: "Using the MDX editor" })).toBeInTheDocument();
-    for (const words of ["Write, preview and save", "Dec 9, 2026", "editor", "mdx", "guide"]) expect(card).toHaveTextContent(words);
+    const { container, unmount } = renderAt("/blog/writing-an-article?view=cards", "index");
+    const card = screen.getByTestId("blog-articles-writing-an-article/guide");
+    expect(within(card).getByRole("link", { name: "The author guide" })).toHaveAttribute("href", GUIDE);
+    expect(within(card).getByRole("img", { name: /^An article's file/ }).getAttribute("src")).toMatch(/guide-cover/);
+    expect(within(card).getByRole("heading", { level: 3, name: "The author guide" })).toBeInTheDocument();
+    for (const words of ["Where an article's file goes", "Nov 28, 2026", "translation"]) expect(card).toHaveTextContent(words);
     // One folder's cards need no folder name over their titles.
-    expect(within(card).queryByText("Writing an article")).toBeNull();
-    // No `image` in its frontmatter: the tinted band, and no picture.
-    const plain = screen.getByTestId("blog-articles-writing-an-article/guide");
-    expect(within(plain).getByTestId("blog-articles-writing-an-article/guide-band")).toBeInTheDocument();
-    expect(within(plain).queryByRole("img")).toBeNull();
+    expect(within(card).queryByText("Writing")).toBeNull();
     await expectNoAxeViolations(container);
+    unmount();
+    // A trial's card: its own cover, its tags.
+    renderAt("/blog/agents?view=cards", "index");
+    const trial = screen.getByTestId("blog-articles-agents/08-agent-sdk");
+    expect(within(trial).getByRole("link", { name: /^08 — / })).toHaveAttribute("href", AGENT_SDK);
+    expect(within(trial).getByRole("img", { name: /^Trial 08/ }).getAttribute("src")).toMatch(/08-agent-sdk--cover/);
+    expect(trial).toHaveTextContent("haiku");
+    expect(within(trial).queryByText("Agents")).toBeNull();
+  });
+
+  it("gives every published article a picture, and one without an `image` the tinted band", () => {
+    renderAt("/blog/writing-an-article?view=cards", "index");
+    for (const path of [GUIDE, COMPONENTS, DIAGRAMS, EDITOR_GUIDE]) {
+      expect(within(screen.getByTestId(`blog-articles-${path.slice("/blog/".length)}`)).getByRole("img").getAttribute("alt"), path).not.toBe("");
+    }
+    const plain = screen.getByTestId("blog-articles-writing-an-article/a-draft");
+    expect(within(plain).getByTestId("blog-articles-writing-an-article/a-draft-band")).toBeInTheDocument();
+    expect(within(plain).queryByRole("img")).toBeNull();
+  });
+
+  it("links its language's RSS feed where the site's address is known, and only on the Blog's own page", async () => {
+    const { unmount } = renderAt("/blog", "index");
+    expect(screen.queryByTestId("blog-feed")).toBeNull();
+    unmount();
+    vi.stubEnv("VITE_SITE_URL", "https://example.org");
+    await i18n.changeLanguage("he");
+    const blog = renderAt("/blog", "index");
+    expect(screen.getByRole("link", { name: "פיד RSS" })).toHaveAttribute("href", "/he/rss.xml");
+    blog.unmount();
+    renderAt("/blog/agents", "index");
+    expect(screen.queryByTestId("blog-feed")).toBeNull();
+    vi.unstubAllEnvs();
   });
 
   it("names each card's folder over its title when the cards come from several folders (RecentArticles)", () => {
     render(
       <AppThemeWithLang>
         <MemoryRouter>
-          <RecentArticles count={100} />
+          <RecentArticles count={20} />
         </MemoryRouter>
       </AppThemeWithLang>,
     );
     const grid = screen.getByTestId("blog-recent-articles");
-    expect(within(grid).getByTestId("blog-recent-articles-trials/00-initial-research")).toHaveTextContent("Trials");
-    expect(within(grid).getByTestId("blog-recent-articles-writing-an-article/guide")).toHaveTextContent("Writing an article");
+    expect(within(grid).getByTestId("blog-recent-articles-agents/08-agent-sdk")).toHaveTextContent("Agents");
+    expect(within(grid).getByTestId("blog-recent-articles-writing-an-article/components")).toHaveTextContent("Writing");
   });
 
-  it("is in Hebrew under Hebrew — the folders' own Hebrew names, and the Blog's English introduction where it has no Hebrew one", async () => {
+  it("is in Hebrew under Hebrew", async () => {
     await i18n.changeLanguage("he");
-    renderAt("/blog?view=cards", "index");
-    expect(screen.getByRole("heading", { level: 1, name: "בלוג" })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "פתיחת כתיבת מאמר" })).toBeInTheDocument();
-    // The Blog's index is English only: its introduction falls back to English, marked as English.
-    const intro = await screen.findByText(/Every page here is generated from a write-up in the repository/);
-    expect(intro.closest("[lang='en']")).not.toBeNull();
+    renderAt("/blog", "index");
+    expect(screen.getByRole("heading", { level: 1, name: "כל המאמרים" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "כתיבה" })).toHaveAttribute("href", "/blog/writing-an-article");
+    expect(screen.getByRole("link", { name: "להתחיל בחלק 1" })).toHaveAttribute("href", FIRST_TRIAL);
+    // This site's topics have no Hebrew names: English, marked so.
+    expect(screen.getByRole("link", { name: "Agents" }).querySelector("[lang='en'][dir='ltr']")).not.toBeNull();
   });
 });
 
@@ -112,22 +165,22 @@ describe("the Blog's list", () => {
   const table = () => screen.getByRole("table", { name: "Every folder and article" });
   const links = () => within(table()).getAllByRole("link").map((a) => a.getAttribute("href"));
 
-  it("opens as the list: every folder and article under the page, folders open, each name a link", async () => {
-    const { container } = renderAt("/blog", "index");
-    expect(screen.queryByTestId("blog-folders")).not.toBeInTheDocument();
-    expect(within(table()).getByRole("button", { name: "Collapse Writing an article" })).toHaveAttribute("aria-expanded", "true");
-    expect(within(table()).getByRole("link", { name: "Open Writing an article" })).toHaveAttribute("href", "/blog/writing-an-article");
-    expect(links()).toEqual(expect.arrayContaining([GUIDE, FIRST_TRIAL, TRIALS]));
+  it("as a list: every folder and article under the page, folders open, each name a link", async () => {
+    const { container } = renderAt("/blog?view=list", "index");
+    expect(screen.queryByTestId("blog-topic-writing-an-article")).not.toBeInTheDocument();
+    expect(within(table()).getByRole("button", { name: "Collapse Writing" })).toHaveAttribute("aria-expanded", "true");
+    expect(within(table()).getByRole("link", { name: "Open Writing" })).toHaveAttribute("href", "/blog/writing-an-article");
+    expect(links()).toEqual(expect.arrayContaining([GUIDE, AGENT_SDK, "/blog/agents"]));
     await expectNoAxeViolations(container);
   });
 
   it("closes and opens a folder by its arrow or its row, and all of them at once", async () => {
     const user = userEvent.setup();
-    renderAt("/blog", "index");
-    await user.click(within(table()).getByRole("button", { name: "Collapse Writing an article" }));
+    renderAt("/blog?view=list", "index");
+    await user.click(within(table()).getByRole("button", { name: "Collapse Writing" }));
     expect(links()).not.toContain(GUIDE);
     // a click on the folder's row, off its name's link
-    await user.click(within(table()).getByRole("link", { name: "Open Writing an article" }).closest("tr")!.querySelectorAll("td")[2]);
+    await user.click(within(table()).getByRole("link", { name: "Open Writing" }).closest("tr")!.querySelectorAll("td")[2]);
     expect(links()).toContain(GUIDE);
     await user.click(screen.getByRole("button", { name: "Collapse all" }));
     expect(links()).not.toContain(GUIDE);
@@ -135,34 +188,22 @@ describe("the Blog's list", () => {
     expect(links()).toContain(GUIDE);
   });
 
-  it("searches, opening the folders it finds in", async () => {
-    const user = userEvent.setup();
-    renderAt("/blog", "index");
-    await user.click(screen.getByRole("button", { name: "Collapse all" }));
-    await user.type(screen.getByRole("searchbox", { name: "Search the articles" }), "frontmatter");
-    await waitFor(() => expect(links()).toContain(GUIDE));
-    expect(links()).not.toContain(FIRST_TRIAL);
-    expect(screen.getByRole("button", { name: "Collapse all" })).toBeDisabled();
-    await user.clear(screen.getByRole("searchbox", { name: "Search the articles" }));
-    await user.type(screen.getByRole("searchbox", { name: "Search the articles" }), "no such words");
-    expect(await within(table()).findByText("No article matches the search")).toBeInTheDocument();
-  });
-
   it("lists only what is under a folder's page", () => {
-    renderAt("/blog/writing-an-article", "index");
-    expect([...links()].sort()).toEqual([TOUR, GUIDE, COMPONENTS, DIAGRAMS, EDITOR_GUIDE, DRAFT, AGENT_GUIDE].sort());
+    renderAt("/blog/agents?view=list", "index");
+    expect([...links()].sort()).toEqual([MANAGED_AGENTS, AGENT_SDK]);
   });
 
   it("switches to the cards and remembers it", async () => {
     const user = userEvent.setup();
-    const { unmount } = renderAt("/blog", "index");
+    const { unmount } = renderAt("/blog?view=list", "index");
     await user.click(screen.getByRole("button", { name: "Cards" }));
-    expect(screen.getByTestId("blog-folders")).toBeInTheDocument();
+    expect(screen.getByTestId("blog-topic-writing-an-article")).toBeInTheDocument();
+    // This site's storage prefix (the template's is `app.`).
     expect(VIEW_KEY).toBe("credits.blog.view");
     expect(localStorage.getItem(VIEW_KEY)).toBe("cards");
     unmount();
     renderAt("/blog", "index");
-    expect(screen.getByTestId("blog-folders")).toBeInTheDocument();
+    expect(screen.getByTestId("blog-topic-writing-an-article")).toBeInTheDocument();
     expect(screen.queryByRole("table")).not.toBeInTheDocument();
   });
 });
@@ -172,27 +213,53 @@ describe("a Blog article", () => {
     const { container } = renderAt(GUIDE, "article");
     expect(screen.getByRole("heading", { level: 1, name: "The author guide" })).toBeInTheDocument();
     expect(screen.getByTestId("article-dates")).toHaveTextContent("Published Nov 28, 2026");
+    // Its tags, each a link to its own page.
+    const tags = within(screen.getByRole("list", { name: "Tags" })).getAllByRole("link");
+    expect(tags.map((tag) => [tag.textContent, tag.getAttribute("href")])).toEqual(["mdx", "images", "translation"].map((tag) => [`#${tag}`, `/blog/tags/${tag}`]));
     expect(await screen.findByRole("heading", { level: 2, name: "2. The frontmatter" })).toBeInTheDocument();
     expect(screen.getAllByRole("table").length).toBeGreaterThanOrEqual(2);
     expect(container.querySelector("pre")).toHaveTextContent("title: My topic");
     expect(screen.getAllByText("src/views/blog/mdxComponents.tsx")[0].tagName).toBe("CODE");
-    // `<NavCards folder="trials" />`, live: a card per trial, each a link to its page.
-    expect(within(screen.getByTestId("blog-nav-cards")).getAllByRole("link").map((link) => link.getAttribute("href"))).toContain("/blog/trials/00-initial-research");
     await expectNoAxeViolations(container);
   });
 
-  it("embeds an image beside it, named, with its caption, and draws a mermaid fence as a diagram", async () => {
-    const { container } = renderAt(GUIDE, "article");
-    expect(screen.getByRole("heading", { level: 1, name: "The author guide" })).toBeInTheDocument();
-    const picture = await screen.findByRole("img", { name: /A small sketch of the app's window: a blue header/ });
+  it("draws an embed live: the components gallery's `<NavCards folder=\"agents\" />`", async () => {
+    renderAt(COMPONENTS, "article");
+    const cards = await screen.findByTestId("blog-nav-cards");
+    expect(within(cards).getByRole("link", { name: /^08 — / })).toHaveAttribute("href", AGENT_SDK);
+    expect(within(cards).getByRole("link", { name: /^07 — / })).toHaveAttribute("href", MANAGED_AGENTS);
+  });
+
+  it("embeds an image beside it, named, with its caption", async () => {
+    renderAt(GUIDE, "article");
+    const picture = await screen.findByRole("img", { name: /A small sketch of the app's window/ });
     expect(picture.getAttribute("src")).toMatch(/sample-image.*\.png/);
-    expect(screen.getByTestId("article-image-caption")).toHaveTextContent("An image beside the article, at 60% of the column, rounded and bordered.");
-    // The one live diagram (the other fence is an example inside a longer one, shown as code).
+    expect(screen.getByTestId("article-image-caption")).toHaveTextContent("An image beside the article");
+  });
+
+  it("opens with its own cover, once, and draws a mermaid fence as a diagram", async () => {
+    // A trial: its cover, and its one diagram.
+    const { container } = renderAt(MANAGED_AGENTS, "article");
+    expect(screen.getByRole("heading", { level: 1, name: /^07 — / })).toBeInTheDocument();
+    expect(screen.getByTestId("article-cover")).toHaveAttribute("alt", expect.stringMatching(/^Trial 07/));
     await waitFor(() => expect(screen.getByTestId("article-diagram")).toHaveAttribute("data-state", "rendered"));
-    expect(screen.getByRole("img", { name: "Writing, checking, publishing" })).toBeInTheDocument();
+    expect(container.querySelectorAll("img[src*=cover]")).toHaveLength(1);
+    expect(screen.getByRole("img", { name: "Setup" })).toBeInTheDocument();
     // A link into the app, written from the root, goes through the router.
-    expect(within(screen.getByTestId("article-body")).getByRole("link", { name: "Components gallery" })).toHaveAttribute("href", COMPONENTS);
+    expect(screen.getByRole("link", { name: "trial 08" })).toHaveAttribute("href", AGENT_SDK);
     await expectNoAxeViolations(container);
+  });
+
+  it("has no cover without an image of its own, though its folder has one", () => {
+    renderAt(DRAFT, "article");
+    expect(screen.queryByTestId("article-cover")).toBeNull();
+  });
+
+  it("ends with the articles before and after it in its folder", () => {
+    renderAt(EDITOR_GUIDE, "article");
+    const nav = screen.getByRole("navigation", { name: "More in Writing" });
+    expect(within(nav).getByRole("link", { name: /Drawing diagrams.*Previous article/ })).toHaveAttribute("href", DIAGRAMS);
+    expect(within(nav).getByRole("link", { name: /A draft.*Next article/ })).toHaveAttribute("href", DRAFT);
   });
 
   it("shows its sections in a drawer, h3s nested under their h2", async () => {
@@ -214,12 +281,12 @@ describe("a Blog article", () => {
   });
 
   it("lists its folder's articles under the sections, in the sidebar's order, itself marked", async () => {
-    renderAt(EDITOR_GUIDE, "article");
+    renderAt(DRAFT, "article");
     const drawer = await screen.findByTestId("blog-article-sections");
-    const nav = await within(drawer).findByRole("navigation", { name: "Writing an article" });
+    const nav = await within(drawer).findByRole("navigation", { name: "Writing" });
     const expected = blogFolderContents("writing-an-article").articles.map((article) => article.title.en);
     expect(within(nav).getAllByRole("link").map((link) => link.textContent)).toEqual(expected);
-    expect(within(nav).getByRole("link", { name: "Using the MDX editor" })).toHaveAttribute("aria-current", "page");
+    expect(within(nav).getByRole("link", { name: "A draft" })).toHaveAttribute("aria-current", "page");
     expect(within(nav).getByRole("link", { name: "Drawing diagrams" })).toHaveAttribute("href", DIAGRAMS);
     expect(within(nav).getByRole("link", { name: "Drawing diagrams" })).not.toHaveAttribute("aria-current");
     await expectNoAxeViolations(drawer);
@@ -227,10 +294,15 @@ describe("a Blog article", () => {
 
   it("names the folder and its articles in Hebrew under Hebrew", async () => {
     await i18n.changeLanguage("he");
-    renderAt(GUIDE, "article");
-    const nav = await screen.findByRole("navigation", { name: "כתיבת מאמר" });
-    expect(within(nav).getByRole("link", { name: "המדריך לכותבים" })).toHaveAttribute("aria-current", "page");
-    expect(within(nav).getByRole("link", { name: "הבלוג והכלים שלו" })).toHaveAttribute("href", TOUR);
+    const { unmount } = renderAt(EDITOR_GUIDE, "article");
+    const nav = await screen.findByRole("navigation", { name: "כתיבה" });
+    expect(within(nav).getByRole("link", { name: "שימוש בעורך ה-MDX" })).toHaveAttribute("aria-current", "page");
+    expect(within(nav).getByRole("link", { name: "המדריך לכותבים" })).toHaveAttribute("href", GUIDE);
+    unmount();
+    // A part of this site's series (no Hebrew words): the panel of its parts, named in English.
+    renderAt(AGENT_SDK, "article");
+    const parts = await screen.findByRole("navigation", { name: new RegExp(SERIES_NAME) });
+    expect(within(parts).getByRole("link", { name: /^9\. 08 — / })).toHaveAttribute("aria-current", "page");
   });
 
   it("is in Hebrew where it is written in Hebrew", async () => {
@@ -260,9 +332,7 @@ describe("a Blog article", () => {
 });
 
 describe("a series", () => {
-  // This site's series are generated from the trials' groups (scripts/trial-covers.mjs): "Getting set up" is 00–03.
-  const SERIES = "/blog/series/getting-set-up";
-  const [T00, T01, T02, T03] = ["00-initial-research", "01-ant-sign-in", "02-claude-p", "03-lean-claude-p"].map((name) => `/blog/trials/${name}`);
+  const SERIES = "/blog/series/all-the-trials";
   const renderPage = (path: string) =>
     render(
       <AppThemeWithLang>
@@ -274,52 +344,168 @@ describe("a series", () => {
   const hrefs = (inside: HTMLElement) => within(inside).getAllByRole("link").map((link) => link.getAttribute("href"));
 
   it("is on each article of it: the part under the title, the parts in the panel, the ones before and after at the end", async () => {
-    const { container } = renderPage(T01);
-    const line = await screen.findByTestId("article-series");
-    expect(line).toHaveTextContent("Series: Getting set up · Part 2 of 4");
-    expect(within(line).getByRole("link", { name: "Getting set up" })).toHaveAttribute("href", SERIES);
-    const panel = await screen.findByRole("navigation", { name: "Getting set up" });
-    expect(hrefs(panel)).toEqual([T00, T01, T02, T03]);
-    expect(within(panel).getByRole("link", { name: /^2\. 01 — ant sign-in/ })).toHaveAttribute("aria-current", "page");
-    const onward = screen.getByRole("navigation", { name: "Series: Getting set up" });
-    expect(hrefs(onward)).toEqual([T00, T02]);
-    expect(within(onward).getByRole("link", { name: /00 — Initial research.*Previous part/ })).toBeInTheDocument();
-    expect(within(onward).getByRole("link", { name: /02 — Headless Claude Code.*Next part/ })).toBeInTheDocument();
+    const { container } = renderPage(AGENT_SDK);
+    const line = screen.getByTestId("article-series");
+    expect(line).toHaveTextContent(`Part 9 of ${SERIES_PARTS} in the series ${SERIES_NAME}`);
+    expect(within(line).getByRole("link", { name: SERIES_NAME })).toHaveAttribute("href", SERIES);
+    // A long series: the panel lists the parts around this one, then the way to them all.
+    const panel = await screen.findByRole("navigation", { name: `Series: ${SERIES_NAME}` });
+    expect(hrefs(panel)).toEqual(expect.arrayContaining([MANAGED_AGENTS, AGENT_SDK, MODEL_LADDER]));
+    expect(hrefs(panel)).not.toContain(FIRST_TRIAL);
+    expect(within(panel).getByRole("link", { name: /^9\. 08 — / })).toHaveAttribute("aria-current", "page");
+    const onward = screen.getByRole("navigation", { name: "Continue the series" });
+    expect(hrefs(onward)).toEqual([MANAGED_AGENTS, MODEL_LADDER]);
+    expect(within(onward).getByRole("link", { name: /^07 — .*Part 8/ })).toBeInTheDocument();
+    expect(within(onward).getByRole("link", { name: /^09 — .*Part 10/ })).toBeInTheDocument();
     await expectNoAxeViolations(container);
   });
 
-  it("starts with no previous part and ends with no next one", async () => {
-    const { unmount } = renderPage(T00);
-    expect(hrefs(await screen.findByTestId("article-series-nav"))).toEqual([T01]);
+  it("starts with no previous part and ends with no next one", () => {
+    const { unmount } = renderPage(FIRST_TRIAL);
+    expect(hrefs(screen.getByTestId("article-nav"))).toEqual([SECOND_TRIAL]);
     unmount();
-    renderPage(T03);
-    expect(hrefs(await screen.findByTestId("article-series-nav"))).toEqual([T02]);
+    renderPage(LAST_TRIAL);
+    expect(hrefs(screen.getByTestId("article-nav"))).toEqual([PENULTIMATE_TRIAL]);
   });
 
   it("is not on an article in none", () => {
-    renderPage(AGENT_GUIDE);
+    renderPage(DRAFT);
     expect(screen.queryByTestId("article-series")).toBeNull();
-    expect(screen.queryByTestId("article-series-nav")).toBeNull();
+    expect(screen.queryByRole("navigation", { name: /^Series|^Continue/ })).toBeNull();
   });
 
-  it("has a page: the trail, its introduction and its articles, numbered in order", async () => {
-    const { container } = renderPage(SERIES);
-    expect(screen.getByRole("heading", { level: 1, name: "Getting set up" })).toBeInTheDocument();
+  it("has a page: the trail, its cover, its introduction and its articles in order, each with its own cover", async () => {
+    const { container } = renderPage(`${SERIES}?view=list`);
+    expect(screen.getByRole("heading", { level: 1, name: SERIES_NAME })).toBeInTheDocument();
     expect(hrefs(screen.getByTestId("blog-series-crumbs"))).toEqual(["/blog", "/blog/series"]);
-    expect(await screen.findByText(/Trials 00–03, in the order they ran/)).toBeInTheDocument();
+    expect(await screen.findByText(/^Trials 00–16, in the order they ran/)).toBeInTheDocument();
     const parts = screen.getByTestId("blog-series-parts");
     expect(parts.tagName).toBe("OL");
-    expect(hrefs(parts)).toEqual([T00, T01, T02, T03]);
+    expect(hrefs(parts)).toHaveLength(SERIES_PARTS);
+    expect([hrefs(parts)[0], hrefs(parts).at(-1)]).toEqual([FIRST_TRIAL, LAST_TRIAL]);
+    expect(within(parts).getAllByRole("img")).toHaveLength(SERIES_PARTS);
+    const numbers = within(parts).getAllByRole("listitem").map((part) => within(part).getByText(/^Part \d+$/).textContent);
+    expect(numbers).toEqual(Array.from({ length: SERIES_PARTS }, (_, at) => `Part ${at + 1}`));
+    expect(screen.getByTestId("blog-series-cover")).toHaveAttribute("alt", expect.stringMatching(/^The series All the trials/));
     await expectNoAxeViolations(container);
   });
 
-  it("is a card on the page of them all, its words in English under Hebrew (the series have no Hebrew files)", async () => {
+  it("switches between the list and the cards, the choice shared with the Blog's other pages", async () => {
+    const user = userEvent.setup();
+    const { container, unmount } = renderPage(`${SERIES}?view=list`);
+    await user.click(screen.getByRole("button", { name: "Cards" }));
+    const parts = screen.getByTestId("blog-series-parts");
+    expect(parts).toHaveAttribute("data-size", "comfortable");
+    expect(hrefs(parts)).toHaveLength(SERIES_PARTS);
+    expect(hrefs(parts)[0]).toBe(FIRST_TRIAL);
+    expect(within(parts).getAllByRole("img")).toHaveLength(SERIES_PARTS);
+    expect(within(parts).getByTestId("blog-series-parts-agents/08-agent-sdk")).toHaveTextContent("Part 9");
+    await expectNoAxeViolations(container);
+    expect(localStorage.getItem(VIEW_KEY)).toBe("cards");
+    unmount();
+    renderPage("/blog/series");
+    expect(screen.getByTestId("blog-series-cards")).toHaveAttribute("data-size", "comfortable");
+    await user.click(screen.getByRole("button", { name: "List" }));
+    expect(screen.getByTestId("blog-series-cards").tagName).toBe("UL");
+  });
+
+  it("is a card on the page of them all, under Hebrew in English where it has no Hebrew words", async () => {
     await i18n.changeLanguage("he");
     const { container } = renderPage("/blog/series");
-    expect(screen.getByRole("heading", { level: 1, name: "Series" })).toBeInTheDocument();
-    const card = screen.getByTestId("blog-series-card-series/getting-set-up");
-    expect(within(card).getByRole("link", { name: "Getting set up" })).toHaveAttribute("href", SERIES);
-    expect(card).toHaveTextContent("4 מאמרים");
+    // This site's series and their page are English only: their words in English, marked so; the interface's in Hebrew.
+    const h1 = screen.getByRole("heading", { level: 1, name: "Series" });
+    expect(h1.querySelector("[lang='en'][dir='ltr']")).not.toBeNull();
+    const card = screen.getByTestId("blog-series-cards-series/all-the-trials");
+    expect(within(card).getByRole("link", { name: SERIES_NAME })).toHaveAttribute("href", SERIES);
+    // Its own cover, named in the words it has.
+    expect(within(card).getByRole("img", { name: /^The series All the trials/ }).getAttribute("src")).toMatch(/all-the-trials.*\.png/);
+    expect(card).toHaveTextContent(`${SERIES_PARTS} מאמרים`);
+    expect(within(screen.getByTestId("blog-series-cards")).getAllByRole("link").map((link) => link.getAttribute("href"))).toEqual([SERIES]);
+    await expectNoAxeViolations(container);
+  });
+});
+
+describe("a long series", () => {
+  const long = (parts: number): BlogSeries => ({
+    path: "series/long",
+    title: { en: "Long" },
+    summary: { en: "S" },
+    articles: Array.from({ length: parts }, (_, at) => ({ path: `x/part-${at + 1}`, title: { en: `Part number ${at + 1}` }, summary: { en: "S" }, draft: false, languages: ["en"] })),
+  });
+  const draw = (series: BlogSeries) =>
+    render(
+      <AppThemeWithLang>
+        <MemoryRouter>
+          <SeriesPath series={series} testId="path" />
+        </MemoryRouter>
+      </AppThemeWithLang>,
+    );
+  const steps = () => within(screen.getByRole("list")).getAllByRole("link").map((link) => link.textContent);
+
+  it("is a path of its first parts, then one step to them all; one of five is whole", async () => {
+    const { container, unmount } = draw(long(24));
+    expect(steps()).toEqual(["Part number 1", "Part number 2", "Part number 3", "Part number 4", "All 24 parts"]);
+    expect(screen.getByRole("link", { name: "All 24 parts" })).toHaveAttribute("href", "/blog/series/long");
+    expect(screen.getByText("+20")).toBeInTheDocument();
+    await expectNoAxeViolations(container);
+    unmount();
+    draw(long(5));
+    expect(steps()).toHaveLength(5);
+  });
+
+  it("lists beside an article the parts around it, numbered as they are, then the way to all", () => {
+    const panel = (index: number, parts = 24) => seriesPartsOf({ series: long(parts), index, language: "en" }, "Series:", "All 24 parts").items;
+    expect(panel(8).map((item) => item.id)).toEqual(["x-part-7", "x-part-8", "x-part-9", "x-part-10", "x-part-11", "all"]);
+    expect(panel(8).filter((item) => "current" in item && item.current).map((item) => item.id)).toEqual(["x-part-9"]);
+    expect(panel(0, 7)).toHaveLength(7);
+  });
+
+  it("is named with the others by name and length, not drawn as an article's card", async () => {
+    const { container } = render(
+      <AppThemeWithLang>
+        <MemoryRouter>
+          <SeriesList series={[long(12)]} testId="more" />
+        </MemoryRouter>
+      </AppThemeWithLang>,
+    );
+    expect(screen.getByTestId("more")).toHaveTextContent("Long12 parts, in orderS");
+    expect(within(screen.getByTestId("more")).getByRole("link", { name: "Long" })).toHaveAttribute("href", "/blog/series/long");
+    expect(screen.queryByRole("img")).toBeNull();
+    await expectNoAxeViolations(container);
+  });
+});
+
+describe("the Blog's tags", () => {
+  const renderPage = (path: string) =>
+    render(
+      <AppThemeWithLang>
+        <MemoryRouter initialEntries={[path]}>
+          <BlogPage />
+        </MemoryRouter>
+      </AppThemeWithLang>,
+    );
+
+  it("have a page each: its articles as a list or cards, with their covers", async () => {
+    const user = userEvent.setup();
+    const { container } = renderPage("/blog/tags/mdx");
+    expect(screen.getByRole("heading", { level: 1, name: "#mdx" })).toBeInTheDocument();
+    const listed = () => screen.getByTestId("blog-tag-articles");
+    expect(within(listed()).getAllByRole("link").map((link) => link.getAttribute("href"))).toEqual([COMPONENTS, EDITOR_GUIDE, GUIDE]);
+    expect(within(listed()).getAllByRole("img")).toHaveLength(3);
+    expect(listed()).toHaveAttribute("data-size", "comfortable");
+    await user.click(screen.getByRole("button", { name: "List" }));
+    expect(listed().tagName).toBe("UL");
+    expect(within(screen.getByTestId("blog-tag-crumbs")).getByRole("link", { name: "Tags" })).toHaveAttribute("href", "/blog/tags");
+    await expectNoAxeViolations(container);
+  });
+
+  it("are all on one page, each with its count", async () => {
+    const { container } = renderPage("/blog/tags");
+    const tags = within(screen.getByTestId("blog-tags"));
+    expect(tags.getByRole("link", { name: "#mdx (3)" })).toHaveAttribute("href", "/blog/tags/mdx");
+    // The trials' tags too.
+    expect(tags.getByRole("link", { name: /^#haiku \(\d+\)$/ })).toHaveAttribute("href", "/blog/tags/haiku");
+    expect(tags.getByRole("link", { name: "#agents (2)" })).toBeInTheDocument();
     await expectNoAxeViolations(container);
   });
 });
@@ -328,7 +514,7 @@ describe("the Blog's one route, in the shell", () => {
   it("serves a folder, an article and an old address from the same splat, titling each page", async () => {
     const { router } = renderApp("/blog/writing-an-article");
     expect(await screen.findByTestId("blog-index")).toBeInTheDocument();
-    await waitFor(() => expect(document.title).toBe("Writing an article — Blog — Claude API credit trials"));
+    await waitFor(() => expect(document.title).toBe("Writing — Blog — Claude API credit trials"));
     await router.navigate(GUIDE);
     expect(await screen.findByRole("heading", { level: 1, name: "The author guide" })).toBeInTheDocument();
     await waitFor(() => expect(document.title).toBe("The author guide — Blog — Claude API credit trials"));
@@ -346,18 +532,18 @@ describe("the Blog's one route, in the shell", () => {
 
   it("fills the sidebar with the docs alone — the Blog's folders and articles, Development pinned below", async () => {
     const user = userEvent.setup();
-    renderApp(GUIDE);
+    renderApp(AGENT_SDK);
     const nav = screen.getByRole("navigation", { name: "Main navigation" });
-    expect(within(nav).getByRole("link", { name: "The author guide" })).toHaveAttribute("aria-current", "page");
+    expect(within(nav).getByRole("link", { name: /^08 — / })).toHaveAttribute("aria-current", "page");
     // Scoped to the Blog (`handle.sidebarScope`): its contents, not its own row; Development (dev-only) at the foot.
     expect(within(nav).queryByRole("link", { name: "Blog" })).toBeNull();
-    expect(within(nav).getByRole("link", { name: "Trials" })).toHaveAttribute("href", TRIALS);
+    expect(within(nav).getByRole("link", { name: "Agents" })).toHaveAttribute("href", "/blog/agents");
+    expect(within(nav).getByRole("link", { name: "All articles" })).toHaveAttribute("href", "/blog");
     expect(within(nav).getByRole("button", { name: "Development" })).toHaveAttribute("aria-expanded", "false");
-    expect(within(nav).getByRole("button", { name: "Close Writing an article" })).toHaveAttribute("aria-expanded", "true");
+    expect(within(nav).getByRole("button", { name: "Close Agents" })).toHaveAttribute("aria-expanded", "true");
+    await user.click(within(nav).getByRole("button", { name: "Open Writing" }));
     expect(within(nav).getByRole("link", { name: /A draft/ })).toHaveAttribute("href", DRAFT);
     expect(within(nav).getByTestId("nav-draft-/blog/writing-an-article/a-draft")).toHaveTextContent("Draft");
-    await user.click(within(nav).getByRole("button", { name: "Open Trials" }));
-    expect(within(nav).getAllByRole("link").map((link) => link.getAttribute("href"))).toContain(FIRST_TRIAL);
   });
 });
 

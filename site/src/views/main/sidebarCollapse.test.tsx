@@ -36,7 +36,7 @@ describe("the collapsed sidebar", () => {
   });
 
   it("opens the Blog as a menu that starts with its own page, then every article by its folders", async () => {
-    renderRail("/blog/writing-an-article");
+    renderRail("/blog/agents");
     const blog = within(nav()).getByRole("button", { name: "Blog" });
     expect(blog).toHaveClass("Mui-selected");
     await userEvent.click(blog);
@@ -44,9 +44,9 @@ describe("the collapsed sidebar", () => {
     const items = within(menu).getAllByRole("menuitem");
     expect(items[0]).toHaveAccessibleName("Blog");
     expect(items[0]).toHaveAttribute("href", "/blog");
-    // The trials are generated, their titles taken from the READMEs: found by address alone.
-    expect(items.map((item) => item.getAttribute("href"))).toEqual(expect.arrayContaining(["/blog/trials/00-initial-research"]));
-    expect(within(menu).getByRole("menuitem", { name: "Writing an article / The author guide" })).toHaveAttribute("href", "/blog/writing-an-article/guide");
+    // A trial, under its topic: matched by its number, not its whole (generated) title.
+    expect(within(menu).getByRole("menuitem", { name: /^Agents \/ 08 — / })).toHaveAttribute("href", "/blog/agents/08-agent-sdk");
+    expect(within(menu).getByRole("menuitem", { name: "Writing / The author guide" })).toHaveAttribute("href", "/blog/writing-an-article/guide");
   });
 
   it("marks the folder holding the current screen, and that screen in its menu", async () => {
@@ -88,9 +88,9 @@ describe("collapsing the sidebar", () => {
     localStorage.setItem(SIDEBAR_STORAGE_KEY, "collapsed");
     const { router } = renderApp("/settings/appearance");
     await userEvent.click(within(nav()).getByRole("button", { name: "Blog" }));
-    await userEvent.click(screen.getByRole("menuitem", { name: "Writing an article / The author guide" }));
+    await userEvent.click(screen.getByRole("menuitem", { name: /^Agents \/ 08 — / }));
     // The Blog's route is lazy: the navigation lands once its screen has loaded.
-    await waitFor(() => expect(router.state.location.pathname).toBe("/blog/writing-an-article/guide"));
+    await waitFor(() => expect(router.state.location.pathname).toBe("/blog/agents/08-agent-sdk"));
     expect(isCollapsed()).toBe(true);
   });
 

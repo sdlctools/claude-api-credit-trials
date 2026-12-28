@@ -11,14 +11,19 @@ describe("staticPagePaths", () => {
   it("lists the front page and every published Blog page, each once", () => {
     const paths = staticPagePaths();
     expect(paths[0]).toBe("/");
-    expect(paths).toEqual(expect.arrayContaining(["/blog", "/blog/trials", "/blog/series", "/blog/series/agents", "/blog/trials/00-initial-research", "/blog/writing-an-article", "/blog/writing-an-article/guide"]));
+    expect(paths).toEqual(expect.arrayContaining(["/blog", "/blog/agents", "/blog/writing-an-article", "/blog/series", "/blog/series/all-the-trials", "/blog/tags", "/blog/tags/mdx", "/blog/tags/haiku", "/blog/agents/08-agent-sdk", "/blog/writing-an-article/guide"]));
     expect(new Set(paths).size).toBe(paths.length);
     expect(STATIC_PAGE_SOURCES.length).toBeGreaterThanOrEqual(2);
   });
 
   it("leaves a draft out, even where the manifest lists it (dev, tests)", () => {
     expect(blogStaticPaths()).not.toContain("/blog/writing-an-article/a-draft");
-    expect(blogRedirects()).toEqual([]);
+    // The moved articles' old addresses (each trial's under `trials/`); the draft's is not among them.
+    const redirects = blogRedirects();
+    expect(redirects).toContainEqual({ from: "/blog/trials/08-agent-sdk", to: "/blog/agents/08-agent-sdk" });
+    expect(redirects).toContainEqual({ from: "/blog/trials/00-initial-research", to: "/blog/getting-set-up/00-initial-research" });
+    expect(redirects.map(({ from }) => from)).not.toContain("/blog/writing-an-article/draft");
+    expect(redirects.every(({ from }) => from.startsWith("/blog/trials/")), "only the trials moved").toBe(true);
   });
 
   it("names only pages a route answers — never the not-found screen — unprefixed and with no trailing slash", () => {

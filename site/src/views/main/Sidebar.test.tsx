@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { render, screen, within } from "@testing-library/react";
+import { cleanup, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import FolderRoundedIcon from "@mui/icons-material/FolderRounded";
 import { Link, MemoryRouter } from "react-router";
@@ -8,7 +8,7 @@ import i18n from "../../i18n";
 import AppThemeWithLang from "../../theme/AppThemeWithLang";
 import { expectNoAxeViolations } from "../../test/axe";
 import SideBar from "./Sidebar";
-import type { NavTreeNode } from "./navTree";
+import { scopedNavTree, type NavTreeNode } from "./navTree";
 
 const renderAt = (path: string, tree?: NavTreeNode[], extra?: React.ReactNode, expandAll = false) =>
   render(
@@ -22,7 +22,11 @@ const renderAt = (path: string, tree?: NavTreeNode[], extra?: React.ReactNode, e
 
 const nav = () => screen.getByRole("navigation", { name: "Main navigation" });
 const folder = (name: string) => within(nav()).getByRole("button", { name });
-const link = (name: string) => within(nav()).queryByRole("link", { name });
+const link = (name: string | RegExp) => within(nav()).queryByRole("link", { name });
+
+// A trial of this site's (generated, English only): matched by its number, not its whole title.
+const AGENT_SDK = "/blog/agents/08-agent-sdk";
+const AGENT_SDK_TITLE = /^08 — /;
 
 describe("the shipped sidebar", () => {
   it("shows the top level: the Blog (a page of its own) and the Development folder", () => {
@@ -54,7 +58,7 @@ describe("the shipped sidebar", () => {
 
   it("follows a navigation to a screen under another folder", async () => {
     const user = userEvent.setup();
-    renderAt("/blog/writing-an-article/guide", undefined, <Link to="/dev/design">go to the gallery</Link>);
+    renderAt(AGENT_SDK, undefined, <Link to="/dev/design">go to the gallery</Link>);
     expect(folder("Close Blog")).toHaveAttribute("aria-expanded", "true");
     await user.click(screen.getByRole("link", { name: "go to the gallery" }));
     expect(folder("Development")).toHaveAttribute("aria-expanded", "true");
@@ -62,7 +66,7 @@ describe("the shipped sidebar", () => {
   });
 
   it("has no WCAG A / AA violations, folders open", async () => {
-    renderAt("/blog/writing-an-article/guide");
+    renderAt(AGENT_SDK);
     await expectNoAxeViolations(nav());
   });
 });
@@ -74,14 +78,19 @@ describe("the Blog in the sidebar", () => {
     expect(link("Blog")).toHaveAttribute("aria-current", "page");
     // Being on its page opens it: its sub-folders show, each a page of its own too.
     expect(folder("Close Blog")).toHaveAttribute("aria-expanded", "true");
-    expect(link("Trials")).toHaveAttribute("href", "/blog/trials");
-    expect(link("Writing an article")).toHaveAttribute("href", "/blog/writing-an-article");
-    expect(link("The author guide")).toBeNull();
-    await user.click(folder("Open Writing an article"));
-    expect(link("The author guide")).toHaveAttribute("href", "/blog/writing-an-article/guide");
+    expect(link("Agents")).toHaveAttribute("href", "/blog/agents");
+    expect(link(AGENT_SDK_TITLE)).toBeNull();
+    await user.click(folder("Open Agents"));
+    expect(link(AGENT_SDK_TITLE)).toHaveAttribute("href", AGENT_SDK);
     await user.click(folder("Close Blog"));
     expect(folder("Open Blog")).toHaveAttribute("aria-expanded", "false");
     expect(link("Blog")).toHaveAttribute("aria-current", "page");
+  });
+
+  it("opens the chain at the address a static host serves, ending in a slash", () => {
+    renderAt(`${AGENT_SDK}/`);
+    expect(folder("Close Agents")).toHaveAttribute("aria-expanded", "true");
+    expect(link(AGENT_SDK_TITLE)).toHaveAttribute("aria-current", "page");
   });
 
   it("opens the chain to an article, and marks a draft", () => {
@@ -95,12 +104,39 @@ describe("the Blog in the sidebar", () => {
     renderAt("/blog/writing-an-article/a-draft");
     const nav = () => screen.getByRole("navigation", { name: "ניווט ראשי" });
     expect(within(nav()).getByRole("link", { name: "בלוג" })).toHaveAttribute("href", "/blog");
-    expect(within(nav()).getByRole("link", { name: "כתיבת מאמר" })).toHaveAttribute("href", "/blog/writing-an-article");
+    expect(within(nav()).getByRole("link", { name: "כתיבה" })).toHaveAttribute("href", "/blog/writing-an-article");
     expect(within(nav()).getByRole("link", { name: "המדריך לכותבים" })).toBeInTheDocument();
     const draft = within(nav()).getByRole("link", { name: /A draft/ });
     expect(within(draft).getByText("A draft")).toHaveAttribute("lang", "en");
     expect(within(draft).getByText("A draft")).toHaveAttribute("dir", "ltr");
     await expectNoAxeViolations(nav());
+  });
+});
+
+describe("the docs' sidebar", () => {
+  const scoped = (path: string) => renderAt(path, scopedNavTree("blog"));
+
+  it("keeps the kinds apart: all articles first, then the topics and the series, each a list under its name", async () => {
+    scoped("/blog");
+    expect(link("All articles")).toHaveAttribute("aria-current", "page");
+    const topics = within(nav()).getByRole("list", { name: "Topics" });
+    expect(within(topics).getAllByRole("link").map((row) => row.textContent)).toEqual(["Getting set up", "Batches and real jobs", "Agents", "Models and tools", "Scale and speed", "Writing"]);
+    const series = within(nav()).getByRole("list", { name: "Series" });
+    expect(within(series).getAllByRole("link").map((row) => row.textContent)).toEqual(["All the trials, in order17 parts, in order"]);
+    expect(within(nav()).queryByRole("link", { name: "Tags" })).toBeNull();
+    await expectNoAxeViolations(nav());
+  });
+
+  it("marks the series while one of its parts is read — the article alone is the current page", () => {
+    scoped(AGENT_SDK);
+    const series = () => within(within(nav()).getByRole("list", { name: "Series" })).getByRole("link");
+    expect(within(series()).getByText("All the trials, in order")).toHaveStyle({ fontWeight: 700 });
+    expect(series()).not.toHaveAttribute("aria-current");
+    expect(link(AGENT_SDK_TITLE)).toHaveAttribute("aria-current", "page");
+    cleanup();
+    // An article in no series.
+    scoped("/blog/writing-an-article/mdx-editor");
+    expect(within(series()).getByText("All the trials, in order")).toHaveStyle({ fontWeight: 500 });
   });
 });
 

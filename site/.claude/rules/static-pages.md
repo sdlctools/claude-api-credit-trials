@@ -72,7 +72,7 @@ yarn check:static-build                                         holds dist/ to i
 - **Which pages: `staticPagePaths()` in `src/staticPages.ts`, the one list** — `STATIC_PAGE_SOURCES`, each a function
   returning unprefixed app paths: `["/"]` (the start page, `articles/start.mdx`, pre-rendered with its body through
   `startRoutePreload`), then `blogStaticPaths` (`views/blog/blogStaticPages.ts`: the
-  index, every folder, every series and their list, every published article). **A page joins with one line there**: a path, or its module's own
+  index, every folder, every series and every tag with their lists, every published article). **A page joins with one line there**: a path, or its module's own
   function (which may return `[]` when the build turns its feature off). Each path is written
   in every language. Only pages that are the same for every reader: never a record of the reader's, a form, a
   screen that reads `localStorage` to decide what it is. `staticPages.test.ts` holds each path to a real route.
@@ -88,6 +88,8 @@ yarn check:static-build                                         holds dist/ to i
   `404.html` is a copy of it. Never use a rendered page as a fallback.
 - **`sitemap.xml` and `robots.txt`** only with `VITE_SITE_URL`: every page that is its own canonical, with its
   alternates and `lastmod` (an article's `updated`/`date`).
+- **`rss.xml`** per language (`/he/rss.xml`), also only with `VITE_SITE_URL`: `views/blog/blogFeed.ts`. The pre-render
+  adds each page's `<link rel="alternate" type="application/rss+xml">` itself, unmarked, so the app leaves it in place.
 - **The Blog's old addresses** (`redirectFrom`, `blogRedirects()`): a refresh page at each (`<meta http-equiv=refresh>`
   and the canonical); on `swa`, real 301s instead.
 - **A page that fails to render, or a part that fell back to the browser, fails the build** — in practice a
@@ -120,6 +122,8 @@ stored language. To keep the swap invisible:
   `articles.ts`), so the first render has the text, never "Loading…". A plain build's empty `#root` renders at once.
 - Just before rendering, it removes the static `<title>` and every `[data-page-head]` tag: React 19 adds hoisted tags
   beside existing ones rather than adopting them, and the shell renders them all again.
+- **Words typed before the app is there** (`src/lib/typedAhead.ts`): a static page's search field takes typing at once, so
+  its words and focus are carried into the app's field after the first render.
 - Emotion's caches pick up the extracted `<style data-emotion>` tags at creation; the color-scheme script has
   already set `data-mui-color-scheme`.
 

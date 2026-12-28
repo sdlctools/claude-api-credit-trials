@@ -62,7 +62,7 @@ export const MDX_EMBEDS: readonly MdxEmbed[] = [
     name: "NavCards",
     component: NavCards,
     description: "Every article of a folder (`folder`, the whole Blog without it) as cards linking to each.",
-    example: '<NavCards folder="trials" />',
+    example: '<NavCards folder="agents" />',
   },
   {
     name: "RecentArticles",

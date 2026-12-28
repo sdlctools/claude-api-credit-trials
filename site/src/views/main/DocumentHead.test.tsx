@@ -68,28 +68,28 @@ describe("the document's head", () => {
 
   it("describes a Blog article from its frontmatter: title, description, dates, tags and its own image", async () => {
     vi.stubEnv("VITE_SITE_URL", "https://example.org");
-    renderApp("/blog/writing-an-article/mdx-editor");
-    await waitFor(() => expect(document.title).toBe("Using the MDX editor — Blog — Claude API credit trials"));
-    expect(content('meta[name="description"]')).toBe("A walkthrough of the MDX editor — the articles on disk, the source beside its live preview, the frontmatter as a form, components and images by form, and saving into the repository.");
+    renderApp("/blog/writing-an-article/guide");
+    await waitFor(() => expect(document.title).toBe("The author guide — Blog — Claude API credit trials"));
+    expect(content('meta[name="description"]')).toBe("Where an article's file goes, the frontmatter that describes it, and what it may embed.");
     expect(content('meta[property="og:type"]')).toBe("article");
-    expect(content('meta[property="og:title"]')).toBe("Using the MDX editor");
-    expect(content('meta[property="article:published_time"]')).toBe("2026-12-09");
-    expect(all('meta[property="article:tag"]')).toEqual(["editor", "mdx", "guide"]);
-    expect(content('meta[property="og:image"]')).toMatch(/^https:\/\/example\.org\/.*mdx-editor-editor.*\.png(\?.*)?$/);
-    expect(content('meta[property="og:image:alt"]')).toMatch(/^The MDX editor — an article's MDX source/);
-    expect(document.head.querySelector('link[rel="canonical"]')?.getAttribute("href")).toBe("https://example.org/blog/writing-an-article/mdx-editor/");
+    expect(content('meta[property="og:title"]')).toBe("The author guide");
+    expect(content('meta[property="article:published_time"]')).toBe("2026-11-28");
+    expect(all('meta[property="article:tag"]')).toEqual(["mdx", "images", "translation"]);
+    expect(content('meta[property="og:image"]')).toMatch(/^https:\/\/example\.org\/.*guide-cover.*\.png(\?.*)?$/);
+    expect(content('meta[property="og:image:alt"]')).toMatch(/^An article's file/);
+    expect(document.head.querySelector('link[rel="canonical"]')?.getAttribute("href")).toBe("https://example.org/blog/writing-an-article/guide/");
   });
 
   it("describes it in Hebrew: the Hebrew words, the Hebrew page's canonical, Hebrew's locale", async () => {
     vi.stubEnv("VITE_SITE_URL", "https://example.org");
     await i18n.changeLanguage("he");
-    renderApp("/blog/writing-an-article/mdx-editor");
-    await waitFor(() => expect(document.title).toBe("שימוש בעורך ה-MDX — בלוג — Claude API credit trials"));
-    expect(content('meta[name="description"]')).toBe("סיור בעורך ה-MDX — המאמרים שעל הדיסק, המקור לצד תצוגה מקדימה חיה, ה-frontmatter כטופס, רכיבים ותמונות דרך טפסים, ושמירה אל המאגר.");
+    renderApp("/blog/writing-an-article/guide");
+    await waitFor(() => expect(document.title).toBe("המדריך לכותבים — בלוג — Claude API credit trials"));
+    expect(content('meta[name="description"]')).toBe("היכן נמצא קובץ המאמר, ה-frontmatter שמתאר אותו, ומה אפשר להטמיע בו.");
     expect(content('meta[property="og:site_name"]')).toBe(he.app.brandText);
     expect(content('meta[property="og:locale"]')).toBe("he_IL");
-    expect(content('meta[property="og:image:alt"]')).toMatch(/^עורך ה-MDX/);
-    expect(document.head.querySelector('link[rel="canonical"]')?.getAttribute("href")).toBe("https://example.org/he/blog/writing-an-article/mdx-editor/");
+    expect(content('meta[property="og:image:alt"]')).toMatch(/^קובץ של מאמר/);
+    expect(document.head.querySelector('link[rel="canonical"]')?.getAttribute("href")).toBe("https://example.org/he/blog/writing-an-article/guide/");
   });
 
   it("gives a Hebrew screen the app's Hebrew description", async () => {

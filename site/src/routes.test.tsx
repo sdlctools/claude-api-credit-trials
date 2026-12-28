@@ -32,7 +32,8 @@ describe("the route table", () => {
     const folderPages = (nodes: readonly NavTreeNode[]): string[] =>
       nodes.flatMap((node) => [...(node.kind === "folder" && node.to !== undefined ? [node.to] : []), ...folderPages(node.children ?? [])]);
     const pages = folderPages(navTree()).filter((to) => to.startsWith("/blog"));
-    expect(pages).toEqual(["/blog", "/blog/trials", "/blog/writing-an-article"]);
+    // The Blog's index, this site's five topics of trials in their order, then the template's Writing.
+    expect(pages).toEqual(["/blog", "/blog/getting-set-up", "/blog/batches-and-real-jobs", "/blog/agents", "/blog/models-and-tools", "/blog/scale-and-speed", "/blog/writing-an-article"]);
     for (const to of [...pages, "/blog/writing-an-article/draft", "/blog/nowhere"]) {
       const matches = matchRoutes(appRoutes, to) ?? [];
       expect(matches[matches.length - 1]?.route.path, to).toBe("/blog/*");

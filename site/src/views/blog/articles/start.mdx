@@ -14,17 +14,25 @@ Claude's Max, Ultra and Team plans include a monthly **API credit**: $100 a mont
 
 Each trial asks one question, spends a few dollars at most (one real job spent $35), and records the commands, the tokens, the time and the cost, checked against the Console's Billing page. The work itself ran from an interactive Claude Code session on a separate Pro plan, which the credit doesn't cover; the credit was spent only through tools it does cover.
 
-They are also grouped in [five series](/blog/series), one per theme: getting set up, batches and real jobs, agents, models and tools, scale and speed.
+## Where to begin
 
-<NavCards folder="trials" />
+New here? Read the series [All the trials, in order](/blog/series/all-the-trials) from its first part: each trial builds on the ones before it. Looking for something in particular? [All articles](/blog) lists the trials by topic:
+
+- [Getting set up](/blog/getting-set-up) — what the credit covers, reaching it safely, a lean `claude -p` (trials 00–03).
+- [Batches and real jobs](/blog/batches-and-real-jobs) — the Batch API, a whole codebase reviewed, its findings fixed (04–06).
+- [Agents](/blog/agents) — Managed Agents and the Agent SDK (07–08).
+- [Models and tools](/blog/models-and-tools) — which model for which job; web search, code execution, vision, merged reviews (09–13).
+- [Scale and speed](/blog/scale-and-speed) — thousands of requests, long conversations, fast mode (14–16).
+
+Or follow a tag across topics, such as [haiku](/blog/tags/haiku) or [caching](/blog/tags/caching), or search every trial's text from the header.
 
 ## What we learned
 
-- **What the credit covers:** the API, the Batch API, the Playground, Managed Agents, the Agent SDK and headless Claude Code (`claude -p`), but not interactive Claude Code ([00](/blog/trials/00-initial-research), [02](/blog/trials/02-claude-p), [07](/blog/trials/07-managed-agents), [08](/blog/trials/08-agent-sdk)).
-- **Pick the model by the job:** Haiku 5.5 at low effort passes well-specified work for about 3% of what Opus 5.5 at high effort costs; judgment over real code needs Opus 5.5 at high effort ([09](/blog/trials/09-model-ladder)). Several Haiku reviews merged by Haiku can match one Opus review for a third of the price ([13](/blog/trials/13-haiku-merge)).
-- **Batches and caching:** a batch costs half; a large shared context, cached for an hour and warmed up first, is read for 5% of its price on Opus ([04](/blog/trials/04-batch-api), [05](/blog/trials/05-code-review)). Caching makes a long conversation 7–9 times cheaper ([15](/blog/trials/15-long-conversations)).
-- **Real jobs:** a two-model review of a whole codebase cost $35, and a fix written test-first by `claude -p` about $0.65 a finding ([05](/blog/trials/05-code-review), [06](/blog/trials/06-code-fix-pilot)).
-- **Limits:** the binding one is 25 requests in flight per organization, not the per-minute limits ([14](/blog/trials/14-haiku-scale)). Fast mode writes 2.8 times faster for twice the price ([16](/blog/trials/16-fast-mode)).
+- **What the credit covers:** the API, the Batch API, the Playground, Managed Agents, the Agent SDK and headless Claude Code (`claude -p`), but not interactive Claude Code ([00](/blog/getting-set-up/00-initial-research), [02](/blog/getting-set-up/02-claude-p), [07](/blog/agents/07-managed-agents), [08](/blog/agents/08-agent-sdk)).
+- **Pick the model by the job:** Haiku 5.5 at low effort passes well-specified work for about 3% of what Opus 5.5 at high effort costs; judgment over real code needs Opus 5.5 at high effort ([09](/blog/models-and-tools/09-model-ladder)). Several Haiku reviews merged by Haiku can match one Opus review for a third of the price ([13](/blog/models-and-tools/13-haiku-merge)).
+- **Batches and caching:** a batch costs half; a large shared context, cached for an hour and warmed up first, is read for 5% of its price on Opus ([04](/blog/batches-and-real-jobs/04-batch-api), [05](/blog/batches-and-real-jobs/05-code-review)). Caching makes a long conversation 7–9 times cheaper ([15](/blog/scale-and-speed/15-long-conversations)).
+- **Real jobs:** a two-model review of a whole codebase cost $35, and a fix written test-first by `claude -p` about $0.65 a finding ([05](/blog/batches-and-real-jobs/05-code-review), [06](/blog/batches-and-real-jobs/06-code-fix-pilot)).
+- **Limits:** the binding one is 25 requests in flight per organization, not the per-minute limits ([14](/blog/scale-and-speed/14-haiku-scale)). Fast mode writes 2.8 times faster for twice the price ([16](/blog/scale-and-speed/16-fast-mode)).
 
 ## How to read a trial
 
