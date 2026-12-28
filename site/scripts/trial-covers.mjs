@@ -1,6 +1,6 @@
 // Each trial's cover: its headline number (`stat`), a grid of choices (`grid`: rows by columns, the cells that `ran`
 // and the `picks` marked), a fork (`fork`: one box, labelled arrows to `branches`, the `pick` filled), bars
-// (`bars`: labelled values on one scale, the `pick` filled) or a diagram of what it does (`flow`: boxes left to right, the
+// (`bars`: labelled values on one scale, the `pick` filled), lists side by side (`lists`: a title, a mark, items) or a diagram of what it does (`flow`: boxes left to right, the
 // labels on the arrows between them, and `cloud` framing the boxes `from` one `to` another), a caption, its group (topic) and tags. The
 // numbers are the trials' own (their line in ../README.md). `covers.mjs` draws them as ../NN-<slug>/cover.png;
 // `sync-trials.mjs` gives the trial's article that image, with `coverAlt` as its words.
@@ -23,7 +23,12 @@ export const GROUPS = {
 };
 
 export const COVERS = {
-  "00-initial-research": { group: "setup", stat: "$100", caption: "a month of API credit with a Max plan ($200 on Ultra, per seat on Team)", tags: [] },
+  "00-initial-research": { group: "setup", tags: [],
+    lists: [
+      { title: "Pays for", mark: "✓", items: ["Messages and Batch API", "Console Playground", "Managed Agents", "Agent SDK", "claude -p, run yourself"] },
+      { title: "Doesn't", mark: "✗", items: ["Interactive Claude Code", "Claude Code in an IDE, app, CI", "Extra usage", "Bedrock, Vertex, Foundry", "Third-party apps"] },
+    ],
+    caption: "A Claude plan's monthly API credit pays for the API and headless tools, not interactive Claude Code" },
   "01-ant-sign-in": { group: "setup", tags: [],
     flow: { nodes: [{ title: "ant auth login", sub: "--profile maxcredits" }, { title: "Browser", sub: "pick the Console org" }, { title: "Named profile", sub: "8-hour token, no key" }, { title: "--profile calls", sub: "the API credit pays" }],
       links: ["", "", ""] },
@@ -90,6 +95,10 @@ export const coverAlt = (folder) => {
   const cover = COVERS[folder];
   if (cover === undefined) return "";
   const flowText = (flow) => flow.nodes.map((node) => (node.stack ? `${node.stack} × ${node.title}` : node.title)).join(" → ");
+  if (cover.lists !== undefined) {
+    const lists = cover.lists.map((list) => `${list.title.toLowerCase()}: ${list.items.join(", ")}`).join("; ");
+    return `Trial ${folder.slice(0, 2)}, ${GROUPS[cover.group].name.toLowerCase()}: two lists, ${lists}. ${cover.caption}.`;
+  }
   if (cover.bars !== undefined) {
     const items = cover.bars.items.map((item) => `${item.label} ${item.value.toLocaleString("en")}`).join(", ");
     return `Trial ${folder.slice(0, 2)}, ${GROUPS[cover.group].name.toLowerCase()}: a bar chart of ${cover.bars.unit}: ${items}. ${cover.caption}.`;
