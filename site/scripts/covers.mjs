@@ -28,13 +28,16 @@ const chrome = () => {
 
 const escape = (text) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
-/** A diagram in place of the big line: boxes left to right, a labelled arrow between each two, a dashed frame from one on. */
+/** A diagram in place of the big line: boxes left to right, a labelled arrow between each two, a dashed frame round some. */
 const flowHtml = ({ nodes, links, cloud }) => {
   const node = ({ title, sub }) => `<div class="node"><div class="title">${escape(title)}</div><div class="sub">${escape(sub)}</div></div>`;
   const link = (text) => `<div class="link"><span>${escape(text ?? "")}</span><i></i></div>`;
   const row = (from, to) => nodes.slice(from, to).map((n, i) => (i === 0 ? "" : link(links[from + i - 1])) + node(n)).join("");
   if (cloud === undefined) return `<div class="flow">${row(0, nodes.length)}</div>`;
-  return `<div class="flow">${row(0, cloud.from)}${link(links[cloud.from - 1])}<div class="cloud"><span class="cloud-label">${escape(cloud.label)}</span>${row(cloud.from, nodes.length)}</div></div>`;
+  const to = cloud.to ?? nodes.length;
+  const before = cloud.from === 0 ? "" : `${row(0, cloud.from)}${link(links[cloud.from - 1])}`;
+  const after = to >= nodes.length ? "" : `${link(links[to - 1])}${row(to, nodes.length)}`;
+  return `<div class="flow">${before}<div class="cloud"><span class="cloud-label">${escape(cloud.label)}</span>${row(cloud.from, to)}</div>${after}</div>`;
 };
 
 /** One cover: a pill and a label at the top, the big line (a number in mono, a name, or a diagram), a caption, a faded watermark. */
@@ -56,8 +59,8 @@ body::before { content: ""; position: absolute; inset: 0;
 .stat.name ~ .caption { top: 350px; }
 .flow { position: absolute; left: 72px; top: 170px; display: flex; align-items: center; }
 .node { border: 3px solid rgba(255,255,255,.9); border-radius: 22px; background: rgba(255,255,255,.12); padding: 20px 24px; min-width: 220px; }
-.node .title { font-size: 36px; font-weight: 700; line-height: 1.1; }
-.node .sub { font-size: 22px; opacity: .85; margin-top: 8px; }
+.node .title { font-size: 36px; font-weight: 700; line-height: 1.1; white-space: nowrap; }
+.node .sub { font-size: 22px; opacity: .85; margin-top: 8px; white-space: nowrap; }
 .link { display: flex; flex-direction: column; align-items: center; width: 110px; font-size: 20px; letter-spacing: .06em; opacity: .9; }
 .link span { margin-bottom: 6px; }
 .link i { display: block; position: relative; width: 84px; height: 3px; background: #fff; }
@@ -77,6 +80,9 @@ ${flow === undefined ? `<div class="stat${mono ? "" : " name"}" id="stat">${esca
   // The headline number as large as fits beside the watermark.
   const stat = document.getElementById("stat");
   for (let size = 160; stat !== null && stat.scrollWidth > 1000 && size > 60; size -= 4) stat.style.fontSize = size + "px";
+  // A diagram wider than the cover shrinks to fit it.
+  const flow = document.querySelector(".flow");
+  if (flow !== null && flow.scrollWidth > 1056) { flow.style.transformOrigin = "left center"; flow.style.transform = "scale(" + 1056 / flow.scrollWidth + ")"; }
 </script>
 </body></html>`;
 };

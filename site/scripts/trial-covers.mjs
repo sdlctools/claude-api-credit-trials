@@ -1,5 +1,5 @@
 // Each trial's cover: its headline number (`stat`) or a diagram of what it does (`flow`: boxes left to right, the
-// labels on the arrows between them, and `cloud` framing the boxes from one on), a caption, its group (topic) and tags. The
+// labels on the arrows between them, and `cloud` framing the boxes `from` one `to` another), a caption, its group (topic) and tags. The
 // numbers are the trials' own (their line in ../README.md). `covers.mjs` draws them as ../NN-<slug>/cover.png;
 // `sync-trials.mjs` gives the trial's article that image, with `coverAlt` as its words.
 
@@ -27,7 +27,10 @@ export const COVERS = {
   "03-lean-claude-p": { group: "setup", stat: "20K → 6.4K", caption: "tokens of fixed context: the same fix 39–50% cheaper", tags: ["headless", "cost"] },
   "04-batch-api": { group: "jobs", stat: "−50%", caption: "the same 40 requests as a batch: $0.33 → $0.16", tags: ["batch", "cost"] },
   "05-code-review": { group: "jobs", stat: "$35.31", caption: "a whole codebase reviewed by two models: 106 findings", tags: ["review", "batch", "caching", "opus", "fable"] },
-  "06-code-fix-pilot": { group: "jobs", stat: "$0.65", caption: "a finding fixed test-first by claude -p", tags: ["headless", "opus"] },
+  "06-code-fix-pilot": { group: "jobs", tags: ["headless", "opus"],
+    flow: { nodes: [{ title: "A finding", sub: "from the review" }, { title: "Failing test", sub: "written first" }, { title: "The fix", sub: "code, docs, commit" }, { title: "Your review", sub: "then merge" }],
+      links: ["", "", ""], cloud: { from: 1, to: 3, label: "claude -p, unattended" } },
+    caption: "Headless Claude Code fixes a finding test-first, unattended; you review it and merge" },
   "07-managed-agents": { group: "agents", tags: ["agents", "sandbox", "opus"],
     flow: { nodes: [{ title: "Your code", sub: "sends a task and files" }, { title: "Hosted agent", sub: "runs the loop" }, { title: "Sandbox", sub: "bash · read · write" }],
       links: ["task", "tools"], cloud: { from: 1, label: "Anthropic's cloud" } },
