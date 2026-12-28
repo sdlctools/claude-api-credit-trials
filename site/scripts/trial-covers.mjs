@@ -1,4 +1,5 @@
-// Each trial's cover: its headline number, what that number means, the group (topic) it belongs to and its tags. The
+// Each trial's cover: its headline number (`stat`) or a diagram of what it does (`flow`: boxes left to right, the
+// labels on the arrows between them, and `cloud` framing the boxes from one on), a caption, its group (topic) and tags. The
 // numbers are the trials' own (their line in ../README.md). `covers.mjs` draws them as ../NN-<slug>/cover.png;
 // `sync-trials.mjs` gives the trial's article that image, with `coverAlt` as its words.
 
@@ -27,7 +28,10 @@ export const COVERS = {
   "04-batch-api": { group: "jobs", stat: "−50%", caption: "the same 40 requests as a batch: $0.33 → $0.16", tags: ["batch", "cost"] },
   "05-code-review": { group: "jobs", stat: "$35.31", caption: "a whole codebase reviewed by two models: 106 findings", tags: ["review", "batch", "caching", "opus", "fable"] },
   "06-code-fix-pilot": { group: "jobs", stat: "$0.65", caption: "a finding fixed test-first by claude -p", tags: ["headless", "opus"] },
-  "07-managed-agents": { group: "agents", stat: "$0.08/h", caption: "a hosted sandbox, only while it works; idle is free", tags: ["agents", "sandbox", "opus"] },
+  "07-managed-agents": { group: "agents", tags: ["agents", "sandbox", "opus"],
+    flow: { nodes: [{ title: "Your code", sub: "sends a task and files" }, { title: "Hosted agent", sub: "runs the loop" }, { title: "Sandbox", sub: "bash · read · write" }],
+      links: ["task", "tools"], cloud: { from: 1, label: "Anthropic's cloud" } },
+    caption: "Anthropic runs the agent and a sandbox for its tools; you send the task and read the events" },
   "08-agent-sdk": { group: "agents", stat: "$0.0015", caption: "a bug fix by the Agent SDK on Haiku 5.5 ($0.055 on Opus)", tags: ["agents", "haiku", "opus"] },
   "09-model-ladder": { group: "models", stat: "3%", caption: "of Opus high's cost: Haiku 5.5 low passes well-specified work", tags: ["haiku", "opus", "sonnet", "fable"] },
   "10-web-research": { group: "models", stat: "41", caption: "real tools found by web search across 5 runs, none invented", tags: ["haiku", "opus"] },
@@ -42,7 +46,9 @@ export const COVERS = {
 /** The cover's words for a reader who can't see it. */
 export const coverAlt = (folder) => {
   const cover = COVERS[folder];
-  return cover === undefined ? "" : `Trial ${folder.slice(0, 2)}, ${GROUPS[cover.group].name.toLowerCase()}: ${cover.stat}, ${cover.caption}.`;
+  if (cover === undefined) return "";
+  const what = cover.flow === undefined ? cover.stat : `a diagram, ${cover.flow.nodes.map((node) => node.title).join(" → ")}`;
+  return `Trial ${folder.slice(0, 2)}, ${GROUPS[cover.group].name.toLowerCase()}: ${what}; ${cover.caption}.`;
 };
 
 /** The one **series**: every trial, in the order they ran, since each builds on the ones before (`/blog/series/<slug>`). */

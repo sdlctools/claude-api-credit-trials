@@ -28,8 +28,17 @@ const chrome = () => {
 
 const escape = (text) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
-/** One cover: a pill and a label at the top, the big line (a number in mono, or a name), a caption, a faded watermark. */
-const page = ({ pill, label, big, mono, caption, watermark, from, to }) => {
+/** A diagram in place of the big line: boxes left to right, a labelled arrow between each two, a dashed frame from one on. */
+const flowHtml = ({ nodes, links, cloud }) => {
+  const node = ({ title, sub }) => `<div class="node"><div class="title">${escape(title)}</div><div class="sub">${escape(sub)}</div></div>`;
+  const link = (text) => `<div class="link"><span>${escape(text ?? "")}</span><i></i></div>`;
+  const row = (from, to) => nodes.slice(from, to).map((n, i) => (i === 0 ? "" : link(links[from + i - 1])) + node(n)).join("");
+  if (cloud === undefined) return `<div class="flow">${row(0, nodes.length)}</div>`;
+  return `<div class="flow">${row(0, cloud.from)}${link(links[cloud.from - 1])}<div class="cloud"><span class="cloud-label">${escape(cloud.label)}</span>${row(cloud.from, nodes.length)}</div></div>`;
+};
+
+/** One cover: a pill and a label at the top, the big line (a number in mono, a name, or a diagram), a caption, a faded watermark. */
+const page = ({ pill, label, big, mono, flow, caption, watermark, from, to }) => {
   return `<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face { font-family: "Mono"; src: url("${pathToFileURL(MONO)}") format("woff2"); font-weight: 100 800; }
 * { margin: 0; box-sizing: border-box; }
@@ -45,18 +54,29 @@ body::before { content: ""; position: absolute; inset: 0;
 .stat { position: absolute; left: 68px; top: 190px; font: 800 160px/1 "Mono"; letter-spacing: -.03em; white-space: nowrap; }
 .stat.name { font: 800 120px/1.05 "Noto Sans", "DejaVu Sans", sans-serif; letter-spacing: -.02em; }
 .stat.name ~ .caption { top: 350px; }
+.flow { position: absolute; left: 72px; top: 170px; display: flex; align-items: center; }
+.node { border: 3px solid rgba(255,255,255,.9); border-radius: 22px; background: rgba(255,255,255,.12); padding: 20px 24px; min-width: 220px; }
+.node .title { font-size: 36px; font-weight: 700; line-height: 1.1; }
+.node .sub { font-size: 22px; opacity: .85; margin-top: 8px; }
+.link { display: flex; flex-direction: column; align-items: center; width: 110px; font-size: 20px; letter-spacing: .06em; opacity: .9; }
+.link span { margin-bottom: 6px; }
+.link i { display: block; position: relative; width: 84px; height: 3px; background: #fff; }
+.link i::after { content: ""; position: absolute; right: -2px; top: -7px; border: 8.5px solid transparent; border-left: 14px solid #fff; border-right: 0; }
+.cloud { position: relative; display: flex; align-items: center; border: 3px dashed rgba(255,255,255,.55); border-radius: 28px; padding: 28px 22px; }
+.cloud-label { position: absolute; left: 24px; top: -15px; padding: 0 10px; font-size: 18px; letter-spacing: .14em; text-transform: uppercase; background: rgba(0,0,0,.18); border-radius: 8px; }
+.flow ~ .caption { top: 420px; }
 .caption { position: absolute; left: 72px; top: 400px; width: 900px; font-size: 40px; line-height: 1.25; opacity: .95; }
 .brand { position: absolute; left: 72px; bottom: 48px; font-size: 24px; opacity: .7; }
 </style></head><body>
 <div class="watermark">${escape(watermark)}</div>
 <div class="top"><span class="pill">${escape(pill)}</span><span class="group">${escape(label)}</span></div>
-<div class="stat${mono ? "" : " name"}" id="stat">${escape(big)}</div>
+${flow === undefined ? `<div class="stat${mono ? "" : " name"}" id="stat">${escape(big)}</div>` : flowHtml(flow)}
 <div class="caption">${escape(caption)}</div>
 <div class="brand">Claude API credit trials</div>
 <script>
   // The headline number as large as fits beside the watermark.
   const stat = document.getElementById("stat");
-  for (let size = 160; stat.scrollWidth > 1000 && size > 60; size -= 4) stat.style.fontSize = size + "px";
+  for (let size = 160; stat !== null && stat.scrollWidth > 1000 && size > 60; size -= 4) stat.style.fontSize = size + "px";
 </script>
 </body></html>`;
 };
@@ -65,9 +85,9 @@ body::before { content: ""; position: absolute; inset: 0;
 const range = (folders) => (folders.length === 1 ? folders[0].slice(0, 2) : `${folders[0].slice(0, 2)}–${folders.at(-1).slice(0, 2)}`);
 const trials = Object.keys(COVERS).sort();
 const jobs = [
-  ...Object.entries(COVERS).map(([folder, { group, stat, caption }]) => ({
+  ...Object.entries(COVERS).map(([folder, { group, stat, flow, caption }]) => ({
     ...GROUPS[group], name: folder, out: join(REPO, folder, "cover.png"),
-    pill: `TRIAL ${folder.slice(0, 2)}`, label: GROUPS[group].name, big: stat, mono: true, caption, watermark: folder.slice(0, 2),
+    pill: `TRIAL ${folder.slice(0, 2)}`, label: GROUPS[group].name, big: stat, mono: true, flow, caption, watermark: folder.slice(0, 2),
   })),
   ...Object.entries(GROUPS).map(([key, group]) => {
     const folders = trials.filter((folder) => COVERS[folder].group === key);
