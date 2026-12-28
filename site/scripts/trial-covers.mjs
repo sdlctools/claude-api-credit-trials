@@ -1,4 +1,5 @@
-// Each trial's cover: its headline number (`stat`) or a diagram of what it does (`flow`: boxes left to right, the
+// Each trial's cover: its headline number (`stat`), a grid of choices (`grid`: rows by columns, the cells that `ran`
+// and the `picks` marked) or a diagram of what it does (`flow`: boxes left to right, the
 // labels on the arrows between them, and `cloud` framing the boxes `from` one `to` another), a caption, its group (topic) and tags. The
 // numbers are the trials' own (their line in ../README.md). `covers.mjs` draws them as ../NN-<slug>/cover.png;
 // `sync-trials.mjs` gives the trial's article that image, with `coverAlt` as its words.
@@ -42,7 +43,11 @@ export const COVERS = {
     flow: { nodes: [{ title: "Your program", sub: "Python, the Agent SDK" }, { title: "Agent loop", sub: "Claude Code inside" }, { title: "Your tools", sub: "in-process, hook-guarded" }, { title: "Typed result", sub: "JSON your code reads" }],
       links: ["", "", ""], cloud: { from: 0, to: 3, label: "your machine" } },
     caption: "The Agent SDK runs Claude Code inside your program, with your own tools, rules and typed output" },
-  "09-model-ladder": { group: "models", stat: "3%", caption: "of Opus high's cost: Haiku 5.5 low passes well-specified work", tags: ["haiku", "opus", "sonnet", "fable"] },
+  "09-model-ladder": { group: "models", tags: ["haiku", "opus", "sonnet", "fable"],
+    grid: { rows: ["Fable 5.2", "Opus 5.5", "Sonnet 5.5", "Haiku 5.5"], cols: ["low", "medium", "high"],
+      ran: ["Haiku 5.5 low", "Haiku 5.5 high", "Sonnet 5.5 low", "Sonnet 5.5 high", "Opus 5.5 low", "Opus 5.5 medium", "Opus 5.5 high", "Fable 5.2 high"],
+      picks: [{ cell: "Haiku 5.5 low", mark: "✓", note: "well-specified work" }, { cell: "Opus 5.5 high", mark: "★", note: "judging real code" }] },
+    caption: "Go to the bottom of the ladder for well-specified work; take Opus at high effort to judge real code" },
   "10-web-research": { group: "models", tags: ["haiku", "opus"],
     flow: { nodes: [{ title: "A question", sub: "with sources, please" }, { title: "Web search", sub: "finds pages" }, { title: "Web fetch", sub: "reads them" }, { title: "Cited answer", sub: "every claim sourced" }],
       links: ["", "", ""], cloud: { from: 1, to: 3, label: "run by Anthropic" } },
@@ -71,6 +76,10 @@ export const coverAlt = (folder) => {
   const cover = COVERS[folder];
   if (cover === undefined) return "";
   const flowText = (flow) => flow.nodes.map((node) => (node.stack ? `${node.stack} × ${node.title}` : node.title)).join(" → ");
+  if (cover.grid !== undefined) {
+    const picks = cover.grid.picks.map((pick) => `${pick.cell} effort for ${pick.note}`).join(", ");
+    return `Trial ${folder.slice(0, 2)}, ${GROUPS[cover.group].name.toLowerCase()}: a grid of models by effort, ${cover.grid.ran.length} of them tried; the picks: ${picks}. ${cover.caption}.`;
+  }
   const what = cover.flow === undefined ? cover.stat
     : cover.flow.rows === undefined ? `a diagram, ${flowText(cover.flow)}`
     : `a diagram comparing ${cover.flow.rows.map((row) => `${row.label.toLowerCase()} (${flowText(row)})`).join(" with ")}`;
