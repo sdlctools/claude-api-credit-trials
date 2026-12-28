@@ -24,7 +24,10 @@ export const GROUPS = {
 
 export const COVERS = {
   "00-initial-research": { group: "setup", stat: "$100", caption: "a month of API credit with a Max plan ($200 on Ultra, per seat on Team)", tags: [] },
-  "01-ant-sign-in": { group: "setup", stat: "$0.01", caption: "the first calls, on the Billing page within minutes", tags: [] },
+  "01-ant-sign-in": { group: "setup", tags: [],
+    flow: { nodes: [{ title: "ant auth login", sub: "--profile maxcredits" }, { title: "Browser", sub: "pick the Console org" }, { title: "Named profile", sub: "8-hour token, no key" }, { title: "--profile calls", sub: "the API credit pays" }],
+      links: ["", "", ""] },
+    caption: "Sign in with the ant CLI, no API key: calls with the profile spend the credit, on Billing within minutes" },
   "02-claude-p": { group: "setup", tags: ["headless", "sonnet", "opus"],
     fork: { from: { title: "claude -p", sub: "headless Claude Code" },
       branches: [{ label: "ANTHROPIC_PROFILE set", title: "Console org", sub: "the API credit pays", pick: true }, { label: "nothing set", title: "claude.ai login", sub: "your plan's own limits" }] },
