@@ -15,24 +15,27 @@ import anthropic
 import tasks
 
 HERE = pathlib.Path(__file__).resolve().parent
-RAW = HERE / "raw"
+RAW = HERE / "raw-5.6"
 RUNS = RAW / "runs"
+RAW55 = HERE / "raw"  # the 5.5 round; its Haiku 5.5 and Fable 5.2 runs are carried over by `report`
 
 # $ per 1M tokens: input, output, cache write (5 min, 1.25x), cache read
 PRICES = {
     "claude-haiku-5-5": (0.10, 0.50), "claude-sonnet-5-5": (2.0, 10.0),
+    "claude-sonnet-5-6": (2.0, 10.0), "claude-opus-5-6": (4.0, 20.0),
     "claude-opus-5-5": (4.0, 20.0), "claude-fable-5-2": (8.0, 40.0),
 }
-CACHE_READ = {"claude-haiku-5-5": 0.10, "claude-sonnet-5-5": 0.05, "claude-opus-5-5": 0.05, "claude-fable-5-2": 0.025}
+CACHE_READ = {"claude-haiku-5-5": 0.10, "claude-sonnet-5-5": 0.05, "claude-opus-5-5": 0.05, "claude-fable-5-2": 0.025,
+              "claude-sonnet-5-6": 0.05, "claude-opus-5-6": 0.05}
 
 CONFIGS = {  # name: (model, effort)
     "haiku-low": ("claude-haiku-5-5", "low"), "haiku-high": ("claude-haiku-5-5", "high"),
-    "sonnet-low": ("claude-sonnet-5-5", "low"), "sonnet-high": ("claude-sonnet-5-5", "high"),
-    "opus-low": ("claude-opus-5-5", "low"), "opus-medium": ("claude-opus-5-5", "medium"),
-    "opus-high": ("claude-opus-5-5", "high"), "fable-high": ("claude-fable-5-2", "high"),
+    "sonnet-low": ("claude-sonnet-5-6", "low"), "sonnet-high": ("claude-sonnet-5-6", "high"),
+    "opus-low": ("claude-opus-5-6", "low"), "opus-medium": ("claude-opus-5-6", "medium"),
+    "opus-high": ("claude-opus-5-6", "high"), "fable-high": ("claude-fable-5-2", "high"),
 }
-JUDGE = ("claude-opus-5-5", "medium")
-MAX_TOKENS = 32000
+JUDGE = ("claude-opus-5-5", "medium")  # the same judge in both rounds, so the scores compare
+MAX_TOKENS = 64000  # 32K in the 5.5 round
 
 client = anthropic.Anthropic(max_retries=6)
 
@@ -233,8 +236,11 @@ def grade(args):
 
 # ------------------------------------------------------------------ report
 def report(args):
-    runs = {(d["config"], d["task"], d["rep"]): d for d in (json.loads(f.read_text()) for f in RUNS.glob("*/*.json"))}
-    grades = {(g["config"], g["task"], g["rep"]): g for g in map(json.loads, open(RAW / "grades.jsonl"))}
+    kept = [f for f in (RAW55 / "runs").glob("*/*.json") if f.parent.name.startswith(("haiku", "fable"))]
+    runs = {(d["config"], d["task"], d["rep"]): d
+            for d in (json.loads(f.read_text()) for f in [*kept, *RUNS.glob("*/*.json")])}
+    grades = {(g["config"], g["task"], g["rep"]): g for p in (RAW55, RAW) for g in map(json.loads, open(p / "grades.jsonl"))
+              if p == RAW or g["config"].startswith(("haiku", "fable"))}
     names = list(tasks.TASKS)
     cfgs = [c for c in CONFIGS if any(k[0] == c for k in runs)]
 

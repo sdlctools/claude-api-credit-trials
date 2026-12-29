@@ -1,29 +1,40 @@
 <!-- date: 2026-12-05 -->
+<!-- updated: 2026-12-29 -->
 # Trial 10: web search and web fetch
+
+First run 2026-12-05 on the 5.5 models. Repeated 2026-12-29 on Opus 5.6 and Sonnet 5.6, with Haiku 5.5 and Opus 5.5 run again
+the same day, because the web had moved on by three weeks.
 
 **Question.** What does a job that uses the web cost on the credit: a quick fact lookup, and a research report
 with sources? Where does the money go (the search fee or tokens)? Which model is worth it? And does dynamic
 filtering, on by default in the newest tool versions, save anything?
 
-**Short answer.** It's cheap, and the cheap model did the research best.
-- **Fact lookup** (4 questions with known answers, 4 searches): every model answered 4 of 4. The cost was
-  **$0.046 on Haiku 5.5**, $0.09 on Sonnet 5.5 and $0.16 on Opus 5.5. On Haiku, the search fee ($10 per 1,000) is
-  88% of the bill.
+**Short answer.** It's cheap. For a list, Opus 5.6 finds the most in one run, and three Haiku runs find as much for less.
+- **Fact lookup** (4 questions with known answers, 4–5 searches): every model answered 4 of 4. The cost was
+  **$0.054 on Haiku 5.5**, $0.10 on Sonnet 5.6 and $0.21 on Opus 5.6. On Haiku, the search fee ($10 per 1,000) is
+  93% of the bill.
 - **Research survey:** open-source tools for Claude Code transcripts, checked against GitHub's API.
-  - **Haiku 5.5 high found 19 real tools for $0.073.** Opus 5.5 medium found 15 for $0.75, and Sonnet 5.5 high 11
-    for $0.32.
-  - All 5 runs together found **41 distinct real, on-topic repos**. No run found more than 46% of them, so a second
-    cheap run adds more than a pricier model does.
-  - Nothing was invented. The one GitHub repo that doesn't exist was named by 4 of the 5 runs, which found it through
-    search, so it was stale in the search index. Every license the API could check was right.
+
+  | Model | Real tools per run | Cost per run | All its runs together |
+  | ----- | ------------------ | ------------ | --------------------- |
+  | **Opus 5.6 medium** | **29, 21** | $0.69 | 42 for $1.39 |
+  | Opus 5.5 medium | 13, 13 | $0.48 | 17 for $0.96 |
+  | Sonnet 5.6 high | 13, 14 | $0.35 | 20 for $0.70 |
+  | **Haiku 5.5 high** | 14, 12, 11 | **$0.095** | **28 for $0.29** |
+
+- **Opus 5.6 is much better at this than Opus 5.5:** about twice the tools, for 1.45× the cost. In the first round no model
+  beat Haiku here.
+- **No run finds more than about a third of what's there.** The 10 runs found 84 different real repositories, and only 23 of
+  the first round's 41 are among them. More runs still add more than a pricier model does.
+- **Links need checking.** 9 of 10 runs listed one repository that doesn't exist. None was invented: eight came from a stale
+  search result, and one was a real name misspelled (`crubl` for `cruhl`).
 - **Dynamic filtering removes the citations.** When the model searches from code (the default for the
   `_20260318` tools), it reads the code's output, and the answer comes back with **0 API citations**. Its links
-  appear only as URLs in the text. With `allowed_callers: ["direct"]`, the same Opus job returned 39 citations, for
-  13% more ($0.84 against $0.75), and finished in half the time.
+  appear only as URLs in the text. With `allowed_callers: ["direct"]`, the same Opus 5.6 job returned 50 citations, in half
+  the time, for $1.02, about 50% more.
 - **Caching is the big lever.** In the server-side loop each step rereads the conversation; with top-level
-  `cache_control`, 93% of Opus's 653K input tokens were cache reads. Without caching the same tokens would have
-  cost about $2.92 instead of $0.65.
-- **Spend:** $2.40 for 8 runs. Billing went from $52.70 to $50.29, the same.
+  `cache_control`, 81–92% of the input was cache reads. Without caching the first Opus 5.6 run's tokens would have cost $1.67
+  instead of $0.67.
 
 ## Setup
 
@@ -31,7 +42,7 @@ filtering, on by default in the newest tool versions, save anything?
   one command.
   - Messages API, streaming, with `web_search_20260318` and `web_fetch_20260318`. Fetch has citations on and
     `max_content_tokens` 15000.
-  - Top-level `cache_control: {type: ephemeral}` (automatic caching) on every run but one.
+  - Top-level `cache_control: {type: ephemeral}` (automatic caching) on every run but one, in the first round.
   - `pause_turn` is handled, passing the container ID on, though no run paused.
   - The run's cost is tokens plus $0.01 per search. Code execution is free with the web tools, and web fetch has no
     fee of its own.
@@ -42,9 +53,10 @@ filtering, on by default in the newest tool versions, save anything?
   | haiku-low | Haiku 5.5 | low | on | on |
   | haiku-high | Haiku 5.5 | high | on | on |
   | haiku-high-nocache | Haiku 5.5 | high | on | **off** |
-  | sonnet-high | Sonnet 5.5 | high | on | on |
-  | opus-medium | Opus 5.5 | medium | on | on |
-  | opus-medium-direct | Opus 5.5 | medium | **off** (`allowed_callers: ["direct"]`) | on |
+  | sonnet-high | Sonnet 5.6 (first round 5.5) | high | on | on |
+  | opus-medium | Opus 5.6 (first round 5.5) | medium | on | on |
+  | opus-medium-direct | Opus 5.6 (first round 5.5) | medium | **off** (`allowed_callers: ["direct"]`) | on |
+  | opus55-medium | Opus 5.5, the second round's control | medium | on | on |
 
   Per trial 09, research goes to Sonnet high or Opus medium and mechanical work to Haiku. Haiku ran here too, as
   the cheap baseline.
@@ -52,7 +64,8 @@ filtering, on by default in the newest tool versions, save anything?
   - 4 questions, with search allowed up to 5 times and fetch up to 3.
   - Ground truth for three of them comes from Anthropic's own web search and web fetch pages, read in this trial:
     $10 per 1,000 searches, no fetch fee, `cited_text` up to 150 characters.
-  - The fourth is the latest Python release on python.org (3.15.2, of Oct 25, 2026), which I read myself.
+  - The fourth is the latest Python release on python.org, read there each time: 3.15.2 in the first round, 3.15.3 (of Dec 8,
+    2026) in the second.
 - **survey:**
   - Find the open-source tools that archive, search, browse or analyse Claude Code transcripts, aiming for 8 or
     more. For each, give the repo, a sentence on what it does, language, license and last activity, with a cited
@@ -70,90 +83,91 @@ filtering, on by default in the newest tool versions, save anything?
 ## Commands
 
 ```bash
-./run.sh run facts haiku-low;  ./run.sh run facts sonnet-high;  ./run.sh run facts opus-medium
-./run.sh run survey haiku-high
-for c in opus-medium opus-medium-direct sonnet-high haiku-high-nocache; do ./run.sh run survey $c & done; wait
-python3 check.py > raw/check.md      # gh api, read-only
+# second round
+for c in haiku-low sonnet-high opus-medium; do ./run.sh run facts $c; done
+for c in haiku-high haiku-high-2 haiku-high-3 sonnet-high sonnet-high-2 opus-medium opus-medium-2 \
+         opus-medium-direct opus55-medium opus55-medium-2; do ./run.sh run survey $c; done
+python3 check.py > raw-5.6/check.md      # gh api, read-only
 ./run.sh summary
 ```
 
 ## Results
 
-**Fact lookup:**
+**Fact lookup, 2026-12-29:**
 
 | Config | Right | Searches | Fetches | Cache write / read | Output | Time | Tokens | Searches | **Total** |
 | ------ | ----- | -------- | ------- | ------------------ | ------ | ---- | ------ | -------- | --------- |
-| Haiku 5.5 low | 4/4 | 4 | 0 | 39.5K / 8.0K | 1,051 | 7 s | $0.0055 | $0.04 | **$0.046** |
-| Sonnet 5.5 high | 4/4 | 4 | 0 | 13.1K / 38.7K | 1,365 | 17 s | $0.050 | $0.04 | **$0.090** |
-| Opus 5.5 medium | 4/4 | 4 | 1 | 17.6K / 42.8K | 1,384 | 20 s | $0.124 | $0.04 | **$0.164** |
+| Haiku 5.5 low | 4/4 | 5 | 2 | 12.1K / 89.8K | 2,539 | 23 s | $0.0037 | $0.05 | **$0.054** |
+| Sonnet 5.6 high | 4/4 | 4 | 2 | 15.3K / 30.7K | 1,670 | 18 s | $0.058 | $0.04 | **$0.098** |
+| Opus 5.6 medium | 4/4 | 5 | 3 | 16.2K / 72.4K | 3,462 | 41 s | $0.165 | $0.05 | **$0.215** |
 
-Haiku searched directly. Sonnet and Opus ran all their searches from code (dynamic filtering).
+The first round's costs were $0.046, $0.090 (Sonnet 5.5) and $0.164 (Opus 5.5), also 4/4 each.
 
-**Research survey:**
+**Research survey, 2026-12-29:**
+
+| Config | Searches / fetches | Input read (cache share) | Output | Time | Cost | Search share | Real tools | of the 84 | Citations |
+| ------ | ------------------ | ------------------------ | ------ | ---- | ---- | ------------ | ---------- | --------- | --------- |
+| Haiku 5.5 high | 5 / 10 | 324K (83%) | 22.8K | 103 s | $0.071 | 70% | 14 | 17% | 29 |
+| Haiku 5.5 high, run 2 | 8 / 9 | 461K (88%) | 19.1K | 196 s | $0.100 | 80% | 12 | 14% | 0 |
+| Haiku 5.5 high, run 3 | 10 / 1 | 300K (86%) | 12.3K | 126 s | $0.114 | 88% | 11 | 13% | 0 |
+| Sonnet 5.6 high | 10 / 10 | 329K (90%) | 11.0K | 113 s | $0.319 | 31% | 13 | 15% | 0 |
+| Sonnet 5.6 high, run 2 | 10 / 10 | 452K (90%) | 12.8K | 108 s | $0.383 | 26% | 14 | 17% | 0 |
+| **Opus 5.6 medium** | 10 / 10 | 350K (81%) | 13.8K | 182 s | $0.767 | 13% | **29** | **35%** | 0 |
+| **Opus 5.6 medium, run 2** | 10 / 10 | 314K (84%) | 10.9K | 120 s | $0.621 | 16% | **21** | **25%** | 0 |
+| Opus 5.6 medium, direct | 10 / 17 (5 fetched) | 320K (56%) | 8.7K | 68 s | $1.019 | 10% | 17 | 20% | **50** |
+| Opus 5.5 medium | 10 / 7 | 382K (91%) | 10.5K | 116 s | $0.543 | 18% | 13 | 15% | 0 |
+| Opus 5.5 medium, run 2 | 10 / 0 | 236K (92%) | 8.8K | 92 s | $0.414 | 24% | 13 | 15% | 0 |
+
+- **Checked against GitHub.** All 45 license claims that could be checked were right. Dates were mostly "unknown", as before.
+- **How Opus 5.6 finds more:** with the same 10 searches, it lists more of what they return. Its answers have 22–30 entries,
+  the other models' 12–15. The prompt asks for "as many distinct tools as you can; aim for 8 or more".
+- **The direct run asked for 17 fetches and got 5 pages:** 5 were answered `too_many_requests` and 7 went over the limit of 10. It
+  wrote the report anyway.
+- **All 84 repositories**, with GitHub's license, last push and description, are in
+  [`tools-found-5.6.md`](tools-found-5.6.md); the first round's 41 are in [`tools-found.md`](tools-found.md).
+
+**The first round's survey, 2026-12-05** (one run each; of the 41 repositories found that day):
 
 | Config | Searches / fetches | Input read (cache share) | Output | Time | Cost | Search share | Real tools | of the 41 | Citations | Calls from code |
 | ------ | ------------------ | ------------------------ | ------ | ---- | ---- | ------------ | ---------- | --------- | --------- | --------------- |
 | **Haiku high** | 5 / 6 | 415K (87% read) | 25.5K | 116 s | **$0.073** | 68% | **19** | **46%** | 39 | 6 of 11 |
 | Haiku high, no cache | 8 / 10 | 337K (uncached) | 17.7K | 107 s | $0.123 | 65% | 10 | 24% | 0 | 18 of 20 |
-| Sonnet high | 10 / 10 | 344K (90% read) | 9.7K | 95 s | $0.315 | 32% | 11 | 27% | 0 | 20 of 20 |
-| Opus medium | 10 / 5 | 653K (93% read) | 15.3K | 152 s | $0.746 | 13% | 15 | 37% | 0 | 15 of 15 |
-| Opus medium, direct | 10 / 4 | 366K (71% read) | 7.8K | 74 s | $0.845 | 12% | 13 | 32% | **39** | 0 of 14 |
-
-- **Checked against GitHub.** Every listed GitHub repo existed except `delexw/claude-code-trace`, which 4 runs
-  listed. Every checkable license was right: Haiku high 3/3, Haiku no-cache 7/7, Sonnet 5/5, Opus 5/5, Opus
-  direct 7/7.
-- **Dates were mostly "unknown".** Opus direct gave 7 and had 6 within a week. The others gave 0–4.
-- **The merged list** of all 41 repos, with GitHub's license, last push and description, is in
-  [`tools-found.md`](tools-found.md).
-- **Closest to the example project's own archive command** are `kxzongoing/lastword` ("a permanent, browsable archive … before they're
-  deleted"), `nickbenes/claude-archive`, `dogukannparlak/claude-session-archive` and
-  `skydiver/claude-code-archiver`. Only one run found each of them.
-- **The gap.** Haiku high's comparison names one that the example project could take on: no shared, versioned parser for the
-  JSONL format, which changes between Claude Code releases.
+| Sonnet 5.5 high | 10 / 10 | 344K (90% read) | 9.7K | 95 s | $0.315 | 32% | 11 | 27% | 0 | 20 of 20 |
+| Opus 5.5 medium | 10 / 5 | 653K (93% read) | 15.3K | 152 s | $0.746 | 13% | 15 | 37% | 0 | 15 of 15 |
+| Opus 5.5 medium, direct | 10 / 4 | 366K (71% read) | 7.8K | 74 s | $0.845 | 12% | 13 | 32% | **39** | 0 of 14 |
 
 ## Findings
 
 1. **Web lookups are cheap, and on small models the search fee dominates.** A 4-search fact check costs about
-   5¢ on Haiku, 88% of it the search fee. On Opus the fee is only 12–24%, and tokens make up the rest.
-2. **Use Haiku 5.5 high for research that lists or collects things.** It found the most real tools (19) for the
-   least money ($0.073, a tenth of Opus), and invented none. Opus's write-up was tidier, with more dates. That's not
-   worth 10× for a list like this.
-3. **Breadth comes from more runs, not a bigger model.** Each run found a different quarter to half of the 41
-   tools. The two Haiku runs together found 24 real tools for $0.20. The two Opus runs together found 22 for $1.59,
-   and the best single Opus run found 15. That's the same idea as [trial 13](../13-haiku-merge/) (several Haiku reviews merged) and could be
-   folded into it.
-4. **Dynamic filtering is a trade-off, not a free saving.**
-   - With it, Opus read *more* tokens (653K against 366K) and took twice as long. Because more of those tokens were
-     cache reads, it was still 12% cheaper.
-   - It returned **no citations**, because the model read code output, not search result blocks.
-   - When you need `cited_text` citations (a report a reader must be able to check), set
-     `allowed_callers: ["direct"]`. When you only need the answer, leave filtering on.
-   - Haiku mixed the two paths by itself and got citations from its direct calls.
-5. **Turn on caching for any tool loop.** Each step of the server-side loop rereads the conversation.
-   - With top-level `cache_control`, 87–93% of input was cache reads (5–10% of the input price).
-   - On Opus that turned a ~$2.92 bill into $0.65 of tokens. That's estimated from the run's own token counts;
-     there was no Opus run without caching.
-   - The Haiku run without caching cost 1.7× the cached one, but it also did more searches, so that's not a clean
-     comparison.
-6. **The tools behaved as documented.** Everything came back 200, with no `pause_turn`, no refusals and no search
-   errors. Web fetch's URL rule (only URLs already in the conversation) never got in the way, because every fetch
-   followed a search.
+   5¢ on Haiku, over 90% of it the search fee. On Opus the fee is 10–24%, and tokens make up the rest.
+2. **For research that lists or collects things, run Haiku 5.5 high three times and merge.** Three runs found 28 real tools for
+   $0.29. One Opus 5.6 run found 25 on average for $0.69.
+3. **For one run and one finished report, use Opus 5.6 medium.** It found about twice what any other single run did, and its
+   write-up is tidier. Two runs found 42.
+4. **Sonnet 5.6 fits neither case here:** Haiku's yield at 3–4 times the price.
+5. **Compare models on the same day.** The first round's Haiku run had found 19 tools and today's found 11–14, with the same
+   model and prompt. Against the old number, Opus 5.6's gain would have looked smaller than it is.
+6. **Dynamic filtering is a trade-off, not a free saving.** It returned **no citations**, because the model read code output,
+   not search result blocks. When you need `cited_text` citations (a report a reader must be able to check), set
+   `allowed_callers: ["direct"]`. When you only need the answer, leave filtering on: it was a third cheaper on Opus 5.6.
+   Haiku mixes the two paths by itself and sometimes returns citations.
+7. **Turn on caching for any tool loop.** With top-level `cache_control`, 81–92% of input was cache reads (5–10% of the input
+   price), which cut the first Opus 5.6 run's tokens from $1.67 to $0.67.
+8. **Check every link before you publish a list.** One missing repository in almost every run, from the same stale search
+   entry, is easy to catch with one API call each.
 
-**Limits.** One run per config, so the counts per run are noisy, and the merged 41 aren't the full population. The
-survey question suits search breadth. A question that needs judgment (synthesising conflicting sources) might rank
-the models differently.
+**Limits.** Two or three runs per model on one question, and it suits search breadth. A question that needs judgment
+(synthesising conflicting sources) might rank the models differently. Repositories were checked for existence, license and
+description, not tried out.
 
 ## Spend
 
 | Item | Cost |
 | ---- | ---- |
-| facts × 3 | $0.300 |
-| survey × 5 | $2.102 |
-| **Trial total** (55 searches: 12 in facts, 43 in the surveys; $0.55 of the total) | **$2.40** |
-
-- Billing: $52.70 → **$50.29** (the header rounds to $50.30), a drop of $2.41
-  ([screenshot](screenshots/01-billing-after-web.jpg)).
-- Spent so far in the research: **$49.71** of $100.
+| First round: facts × 3, survey × 5 (Billing: the same) | $2.40 |
+| Second round: facts × 3 | $0.367 |
+| Second round: survey × 10 | $4.351 |
+| **Second round** (107 searches, $1.07 of it) | **$4.72** |
 
 ## Next
 

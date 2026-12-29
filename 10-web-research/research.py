@@ -13,16 +13,22 @@ import json, pathlib, sys, time
 import anthropic
 
 HERE = pathlib.Path(__file__).resolve().parent
-RAW = HERE / "raw"
+RAW = HERE / "raw-5.6"  # the 5.5 round (and the Haiku runs) are in raw/
 
-PRICES = {"claude-haiku-5-5": (0.10, 0.50), "claude-sonnet-5-5": (2.0, 10.0), "claude-opus-5-5": (4.0, 20.0)}
-CACHE_READ = {"claude-haiku-5-5": 0.10, "claude-sonnet-5-5": 0.05, "claude-opus-5-5": 0.05}
+PRICES = {"claude-haiku-5-5": (0.10, 0.50), "claude-sonnet-5-6": (2.0, 10.0), "claude-opus-5-6": (4.0, 20.0),
+          "claude-opus-5-5": (4.0, 20.0)}
+CACHE_READ = {"claude-haiku-5-5": 0.10, "claude-sonnet-5-6": 0.05, "claude-opus-5-6": 0.05, "claude-opus-5-5": 0.05}
 SEARCH_USD = 0.01  # $10 per 1,000 searches; web fetch has no fee beyond tokens
 
 CONFIGS = {
     "haiku-low": ("claude-haiku-5-5", "low", True), "haiku-high": ("claude-haiku-5-5", "high", True),
-    "sonnet-high": ("claude-sonnet-5-5", "high", True),
-    "opus-medium": ("claude-opus-5-5", "medium", True), "opus-medium-direct": ("claude-opus-5-5", "medium", False),
+    "sonnet-high": ("claude-sonnet-5-6", "high", True),
+    "opus-medium": ("claude-opus-5-6", "medium", True), "opus-medium-direct": ("claude-opus-5-6", "medium", False),
+    "opus55-medium": ("claude-opus-5-5", "medium", True),  # same-day control for the 5.6 round
+    # repeats of the 5.6 round's survey: one run per config is too noisy to rank them
+    "opus-medium-2": ("claude-opus-5-6", "medium", True), "opus55-medium-2": ("claude-opus-5-5", "medium", True),
+    "haiku-high-2": ("claude-haiku-5-5", "high", True), "haiku-high-3": ("claude-haiku-5-5", "high", True),
+    "sonnet-high-2": ("claude-sonnet-5-6", "high", True),
     "haiku-high-nocache": ("claude-haiku-5-5", "high", True),  # same as haiku-high, without top-level cache_control
 }
 
@@ -71,7 +77,7 @@ def run(job, cfg):
     prompt, n_search, n_fetch = JOBS[job]
     client = anthropic.Anthropic(max_retries=4)
     messages = [{"role": "user", "content": prompt}]
-    params = dict(model=model, max_tokens=32000, output_config={"effort": effort},
+    params = dict(model=model, max_tokens=64000, output_config={"effort": effort},
                   tools=tools(not dynamic, n_search, n_fetch))
     if not cfg.endswith("nocache"):
         params["cache_control"] = {"type": "ephemeral"}

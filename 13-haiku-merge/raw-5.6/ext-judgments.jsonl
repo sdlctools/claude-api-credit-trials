@@ -1,0 +1,10 @@
+{"id": "run/B/opus-high-r0", "mids": ["M2", "M32", "M21", "M17", "M14", "M16", "M20", "none", "M31", "M15", "M29", "none"], "judge_cost_usd": 0.037992}
+{"id": "run/B/opus-high-r1", "mids": ["M20", "M16", "M32", "M2", "M21", "M14", "M17", "M15", "none", "M29", "M30", "none"], "judge_cost_usd": 0.038144}
+{"id": "run/B/opus-high-r2", "mids": ["M20", "M32", "M2", "M16", "M15", "M14", "M30", "M29", "M17", "M63", "M21", "none"], "judge_cost_usd": 0.034052}
+{"id": "run/B/sonnet-high-r0", "mids": ["M20", "M16", "M32", "M15", "M2", "none", "M14", "none", "M29", "M17", "M63", "none"], "judge_cost_usd": 0.033332}
+{"id": "run/B/sonnet-high-r1", "mids": ["M32", "M15", "M16", "M2", "M20", "M21", "M30", "M14", "none", "none", "M17", "M63"], "judge_cost_usd": 0.032824}
+{"id": "run/B/sonnet-high-r2", "mids": ["M20", "M16", "M32", "M15", "M30", "none", "none", "M29", "M2", "M17", "none", "none"], "judge_cost_usd": 0.037076}
+{"id": "run/B/sonnet-low-r0", "mids": ["M15", "M32", "M20", "M16", "M30", "none", "none", "M17", "M29", "none", "M2", "M63"], "judge_cost_usd": 0.037184}
+{"id": "run/B/sonnet-low-r1", "mids": ["M32", "M20", "M16", "M2", "M15", "M17", "none", "M30", "none", "M29", "M63", "none"], "judge_cost_usd": 0.032532}
+{"id": "run/B/sonnet-low-r2", "mids": ["M32", "M15", "M20", "M21", "M30", "none", "M2", "M17", "M29", "none", "M63"], "judge_cost_usd": 0.037432}
+{"id": "merge/B/opus-medium", "mids": ["M15", "M14", "M20", "M17", "M2", "M32", "none", "M16", "M21", "none", "M29", "none", "M30", "none", "none", "none", "M63", "none", "M31", "none", "none"], "judge_cost_usd": 0.038808}

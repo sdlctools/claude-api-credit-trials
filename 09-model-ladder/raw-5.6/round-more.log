@@ -1,0 +1,33 @@
+15 runs to do
+already spent on runs: $3.259; budget $9.0
+sonnet-low   review-real r3 end_turn  out   4588   34.7s $0.0590  (this call $0.172)
+sonnet-low   review-real r4 end_turn  out   4330   32.4s $0.0564  (this call $0.172)
+sonnet-low   review-real r5 end_turn  out   4367   32.7s $0.0568  (this call $0.172)
+sonnet-high  review-real r3 end_turn  out  10776   75.4s $0.1209  (this call $1.185)
+sonnet-high  review-real r4 end_turn  out   9363   67.2s $0.1067  (this call $1.185)
+sonnet-high  review-real r5 end_turn  out  10282   71.5s $0.1159  (this call $1.185)
+opus-low     review-real r3 end_turn  out   3970   36.8s $0.1056  (this call $1.185)
+opus-low     review-real r4 end_turn  out   4109   38.5s $0.1084  (this call $1.185)
+opus-low     review-real r5 end_turn  out   3875   36.6s $0.1037  (this call $1.185)
+opus-medium  review-real r3 end_turn  out   4625   44.1s $0.1187  (this call $1.185)
+opus-medium  review-real r4 end_turn  out   5053   47.0s $0.1273  (this call $1.185)
+opus-medium  review-real r5 end_turn  out   3983   36.8s $0.1059  (this call $1.185)
+opus-high    review-real r3 end_turn  out   5203   47.8s $0.1303  (this call $1.315)
+opus-high    review-real r4 end_turn  out   6187   57.2s $0.1499  (this call $1.465)
+opus-high    review-real r5 end_turn  out   6253   57.1s $0.1513  (this call $1.617)
+15 to grade
+opus-high    review-real r3 0.80
+opus-high    review-real r4 0.80
+opus-high    review-real r5 1.00
+opus-low     review-real r3 0.80
+opus-low     review-real r4 1.00
+opus-low     review-real r5 1.00
+opus-medium  review-real r3 0.80
+opus-medium  review-real r4 1.00
+opus-medium  review-real r5 1.00
+sonnet-high  review-real r3 1.00
+sonnet-high  review-real r4 1.00
+sonnet-high  review-real r5 1.00
+sonnet-low   review-real r3 1.00
+sonnet-low   review-real r4 1.00
+sonnet-low   review-real r5 1.00

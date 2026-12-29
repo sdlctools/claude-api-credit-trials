@@ -1,0 +1,1080 @@
+[
+ {
+  "key": "b00",
+  "model": "claude-opus-5-6",
+  "effort": "medium",
+  "stop_reason": "end_turn",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 2528,
+   "output_tokens": 150,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "speed": "standard"
+  },
+  "cost_usd": 0.013112,
+  "latency_s": 2.55,
+  "output": {
+   "credit_balance": 0.0,
+   "promotional_credit_available": 100.0,
+   "remaining_balance": 100.0,
+   "credit_granted": 100.0,
+   "header_badge": "$100",
+   "expires_on": "Dec 23, 2026, 1:54 PM GMT+2",
+   "date_granted": "Nov 30, 2026",
+   "applies_to": [
+    "Agent SDK",
+    "API",
+    "Batch API",
+    "Playground",
+    "Managed Agents"
+   ],
+   "payment_method_on_file": false
+  },
+  "text": "{\"credit_balance\":0.00,\"promotional_credit_available\":100.00,\"remaining_balance\":100.00,\"credit_granted\":100.00,\"header_badge\":\"$100\",\"expires_on\":\"Dec 23, 2026, 1:54 PM GMT+2\",\"date_granted\":\"Nov 30, 2026\",\"applies_to\":[\"Agent SDK\",\"API\",\"Batch API\",\"Playground\",\"Managed Agents\"],\"payment_method_on_file\":false}"
+ },
+ {
+  "key": "b01",
+  "model": "claude-opus-5-6",
+  "effort": "medium",
+  "stop_reason": "end_turn",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 1269,
+   "output_tokens": 91,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "speed": "standard"
+  },
+  "cost_usd": 0.006896,
+  "latency_s": 1.27,
+  "output": {
+   "credit_balance": 0.0,
+   "promotional_credit_available": 99.99,
+   "remaining_balance": null,
+   "credit_granted": null,
+   "header_badge": null,
+   "expires_on": null,
+   "date_granted": null,
+   "applies_to": null,
+   "payment_method_on_file": null
+  },
+  "text": "{\"credit_balance\":0.00,\"promotional_credit_available\":99.99,\"remaining_balance\":null,\"credit_granted\":null,\"header_badge\":null,\"expires_on\":null,\"date_granted\":null,\"applies_to\":null,\"payment_method_on_file\":null}"
+ },
+ {
+  "key": "b02",
+  "model": "claude-opus-5-6",
+  "effort": "medium",
+  "stop_reason": "end_turn",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 1560,
+   "output_tokens": 152,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "speed": "standard"
+  },
+  "cost_usd": 0.00928,
+  "latency_s": 1.62,
+  "output": {
+   "credit_balance": 0.0,
+   "promotional_credit_available": 99.97,
+   "remaining_balance": 99.97,
+   "credit_granted": 100.0,
+   "header_badge": "$99.98",
+   "expires_on": "Dec 23, 2026, 1:54 PM GMT+2",
+   "date_granted": "Nov 30, 2026",
+   "applies_to": [
+    "Agent SDK",
+    "API",
+    "Batch API",
+    "Playground",
+    "Managed Agents"
+   ],
+   "payment_method_on_file": false
+  },
+  "text": "{\"credit_balance\":0.00,\"promotional_credit_available\":99.97,\"remaining_balance\":99.97,\"credit_granted\":100.00,\"header_badge\":\"$99.98\",\"expires_on\":\"Dec 23, 2026, 1:54 PM GMT+2\",\"date_granted\":\"Nov 30, 2026\",\"applies_to\":[\"Agent SDK\",\"API\",\"Batch API\",\"Playground\",\"Managed Agents\"],\"payment_method_on_file\":false}"
+ },
+ {
+  "key": "b04",
+  "model": "claude-opus-5-6",
+  "effort": "medium",
+  "stop_reason": "end_turn",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 1560,
+   "output_tokens": 152,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "speed": "standard"
+  },
+  "cost_usd": 0.00928,
+  "latency_s": 1.72,
+  "output": {
+   "credit_balance": 0.0,
+   "promotional_credit_available": 98.92,
+   "remaining_balance": 98.92,
+   "credit_granted": 100.0,
+   "header_badge": "$98.93",
+   "expires_on": "Dec 23, 2026, 1:54 PM GMT+2",
+   "date_granted": "Nov 30, 2026",
+   "applies_to": [
+    "Agent SDK",
+    "API",
+    "Batch API",
+    "Playground",
+    "Managed Agents"
+   ],
+   "payment_method_on_file": false
+  },
+  "text": "{\"credit_balance\":0.00,\"promotional_credit_available\":98.92,\"remaining_balance\":98.92,\"credit_granted\":100.00,\"header_badge\":\"$98.93\",\"expires_on\":\"Dec 23, 2026, 1:54 PM GMT+2\",\"date_granted\":\"Nov 30, 2026\",\"applies_to\":[\"Agent SDK\",\"API\",\"Batch API\",\"Playground\",\"Managed Agents\"],\"payment_method_on_file\":false}"
+ },
+ {
+  "key": "b05",
+  "model": "claude-opus-5-6",
+  "effort": "medium",
+  "stop_reason": "end_turn",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 1594,
+   "output_tokens": 152,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "speed": "standard"
+  },
+  "cost_usd": 0.009416,
+  "latency_s": 1.64,
+  "output": {
+   "credit_balance": 0.0,
+   "promotional_credit_available": 63.61,
+   "remaining_balance": 63.61,
+   "credit_granted": 100.0,
+   "header_badge": "$63.62",
+   "expires_on": "Dec 23, 2026, 1:54 PM GMT+2",
+   "date_granted": "Nov 30, 2026",
+   "applies_to": [
+    "Agent SDK",
+    "API",
+    "Batch API",
+    "Playground",
+    "Managed Agents"
+   ],
+   "payment_method_on_file": false
+  },
+  "text": "{\"credit_balance\":0.00,\"promotional_credit_available\":63.61,\"remaining_balance\":63.61,\"credit_granted\":100.00,\"header_badge\":\"$63.62\",\"expires_on\":\"Dec 23, 2026, 1:54 PM GMT+2\",\"date_granted\":\"Nov 30, 2026\",\"applies_to\":[\"Agent SDK\",\"API\",\"Batch API\",\"Playground\",\"Managed Agents\"],\"payment_method_on_file\":false}"
+ },
+ {
+  "key": "b09",
+  "model": "claude-opus-5-6",
+  "effort": "medium",
+  "stop_reason": "end_turn",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 1560,
+   "output_tokens": 152,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "speed": "standard"
+  },
+  "cost_usd": 0.00928,
+  "latency_s": 3.52,
+  "output": {
+   "credit_balance": 0.0,
+   "promotional_credit_available": 52.7,
+   "remaining_balance": 52.7,
+   "credit_granted": 100.0,
+   "header_badge": "$52.71",
+   "expires_on": "Dec 23, 2026, 1:54 PM GMT+2",
+   "date_granted": "Nov 30, 2026",
+   "applies_to": [
+    "Agent SDK",
+    "API",
+    "Batch API",
+    "Playground",
+    "Managed Agents"
+   ],
+   "payment_method_on_file": false
+  },
+  "text": "{\"credit_balance\":0.00,\"promotional_credit_available\":52.70,\"remaining_balance\":52.70,\"credit_granted\":100.00,\"header_badge\":\"$52.71\",\"expires_on\":\"Dec 23, 2026, 1:54 PM GMT+2\",\"date_granted\":\"Nov 30, 2026\",\"applies_to\":[\"Agent SDK\",\"API\",\"Batch API\",\"Playground\",\"Managed Agents\"],\"payment_method_on_file\":false}"
+ },
+ {
+  "key": "b10",
+  "model": "claude-opus-5-6",
+  "effort": "medium",
+  "stop_reason": "end_turn",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 1594,
+   "output_tokens": 152,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "speed": "standard"
+  },
+  "cost_usd": 0.009416,
+  "latency_s": 1.63,
+  "output": {
+   "credit_balance": 0.0,
+   "promotional_credit_available": 50.29,
+   "remaining_balance": 50.29,
+   "credit_granted": 100.0,
+   "header_badge": "$50.30",
+   "expires_on": "Dec 23, 2026, 1:54 PM GMT+2",
+   "date_granted": "Nov 30, 2026",
+   "applies_to": [
+    "Agent SDK",
+    "API",
+    "Batch API",
+    "Playground",
+    "Managed Agents"
+   ],
+   "payment_method_on_file": false
+  },
+  "text": "{\"credit_balance\":0.00,\"promotional_credit_available\":50.29,\"remaining_balance\":50.29,\"credit_granted\":100.00,\"header_badge\":\"$50.30\",\"expires_on\":\"Dec 23, 2026, 1:54 PM GMT+2\",\"date_granted\":\"Nov 30, 2026\",\"applies_to\":[\"Agent SDK\",\"API\",\"Batch API\",\"Playground\",\"Managed Agents\"],\"payment_method_on_file\":false}"
+ },
+ {
+  "key": "b11",
+  "model": "claude-opus-5-6",
+  "effort": "medium",
+  "stop_reason": "end_turn",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 1594,
+   "output_tokens": 152,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "speed": "standard"
+  },
+  "cost_usd": 0.009416,
+  "latency_s": 1.59,
+  "output": {
+   "credit_balance": 0.0,
+   "promotional_credit_available": 46.49,
+   "remaining_balance": 46.49,
+   "credit_granted": 100.0,
+   "header_badge": "$46.50",
+   "expires_on": "Dec 23, 2026, 1:54 PM GMT+2",
+   "date_granted": "Nov 30, 2026",
+   "applies_to": [
+    "Agent SDK",
+    "API",
+    "Batch API",
+    "Playground",
+    "Managed Agents"
+   ],
+   "payment_method_on_file": false
+  },
+  "text": "{\"credit_balance\":0.00,\"promotional_credit_available\":46.49,\"remaining_balance\":46.49,\"credit_granted\":100.00,\"header_badge\":\"$46.50\",\"expires_on\":\"Dec 23, 2026, 1:54 PM GMT+2\",\"date_granted\":\"Nov 30, 2026\",\"applies_to\":[\"Agent SDK\",\"API\",\"Batch API\",\"Playground\",\"Managed Agents\"],\"payment_method_on_file\":false}"
+ },
+ {
+  "key": "trace",
+  "model": "claude-opus-5-6",
+  "effort": "medium",
+  "stop_reason": "end_turn",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 2402,
+   "output_tokens": 206,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "speed": "standard"
+  },
+  "cost_usd": 0.013728,
+  "latency_s": 4.16,
+  "output": {
+   "session_id": "sesn_01H2s8YTVacet2qKxHSXHbNA",
+   "session_title": "usingapi T07 A",
+   "status": "Idle",
+   "agent": "usingapi-t07-bugfixer",
+   "duration": "6m 50s",
+   "cost_usd": 0.13,
+   "budget_usd": 1.0,
+   "input_tokens": "20",
+   "output_tokens": "1.3K",
+   "cache_read": "43.8K",
+   "cache_write": "19.7K",
+   "active_time": "17s",
+   "created": "Sat, Dec 5, 17:17:33",
+   "bugs_fixed": 4,
+   "functions_fixed": [
+    "mean",
+    "median",
+    "mode"
+   ]
+  },
+  "text": "{\"session_id\":\"sesn_01H2s8YTVacet2qKxHSXHbNA\",\"session_title\":\"usingapi T07 A\",\"status\":\"Idle\",\"agent\":\"usingapi-t07-bugfixer\",\"duration\":\"6m 50s\",\"cost_usd\":0.13,\"budget_usd\":1.00,\"input_tokens\":\"20\",\"output_tokens\":\"1.3K\",\"cache_read\":\"43.8K\",\"cache_write\":\"19.7K\",\"active_time\":\"17s\",\"created\":\"Sat, Dec 5, 17:17:33\",\"bugs_fixed\":4,\"functions_fixed\":[\"mean\",\"median\",\"mode\"]}"
+ },
+ {
+  "key": "chart",
+  "model": "claude-opus-5-6",
+  "effort": "medium",
+  "stop_reason": "end_turn",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 1145,
+   "output_tokens": 145,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "speed": "standard"
+  },
+  "cost_usd": 0.00748,
+  "latency_s": 1.65,
+  "output": {
+   "bars": [
+    {
+     "label": "fable-high",
+     "value": 56.8
+    },
+    {
+     "label": "haiku-high",
+     "value": 25.6
+    },
+    {
+     "label": "haiku-low",
+     "value": 14.5
+    },
+    {
+     "label": "opus-high",
+     "value": 33.7
+    },
+    {
+     "label": "opus-low",
+     "value": 10.5
+    },
+    {
+     "label": "opus-medium",
+     "value": 27.6
+    },
+    {
+     "label": "sonnet-high",
+     "value": 28.6
+    },
+    {
+     "label": "sonnet-low",
+     "value": 9.9
+    }
+   ]
+  },
+  "text": "{\"bars\":[{\"label\":\"fable-high\",\"value\":56.8},{\"label\":\"haiku-high\",\"value\":25.6},{\"label\":\"haiku-low\",\"value\":14.5},{\"label\":\"opus-high\",\"value\":33.7},{\"label\":\"opus-low\",\"value\":10.5},{\"label\":\"opus-medium\",\"value\":27.6},{\"label\":\"sonnet-high\",\"value\":28.6},{\"label\":\"sonnet-low\",\"value\":9.9}]}"
+ },
+ {
+  "key": "table",
+  "model": "claude-opus-5-6",
+  "effort": "medium",
+  "stop_reason": "end_turn",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 1665,
+   "output_tokens": 1164,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "speed": "standard"
+  },
+  "cost_usd": 0.02994,
+  "latency_s": 9.81,
+  "output": {
+   "rows": [
+    [
+     "fable-high",
+     "bughunt",
+     "0",
+     "2299",
+     "1175",
+     "12.25",
+     "0.065392",
+     "1.0"
+    ],
+    [
+     "fable-high",
+     "bughunt-hard",
+     "0",
+     "2804",
+     "2303",
+     "22.42",
+     "0.114552",
+     "1.0"
+    ],
+    [
+     "fable-high",
+     "count",
+     "0",
+     "284",
+     "1596",
+     "14.73",
+     "0.066112",
+     "1.0"
+    ],
+    [
+     "fable-high",
+     "cron",
+     "0",
+     "525",
+     "6542",
+     "61.6",
+     "0.26588",
+     "1.0"
+    ],
+    [
+     "fable-high",
+     "csv",
+     "0",
+     "1820",
+     "1196",
+     "10.02",
+     "0.0624",
+     "1.0"
+    ],
+    [
+     "fable-high",
+     "csv-hard",
+     "0",
+     "4632",
+     "8313",
+     "59.77",
+     "0.369576",
+     "1.0"
+    ],
+    [
+     "fable-high",
+     "durations",
+     "0",
+     "430",
+     "5106",
+     "51.21",
+     "0.20768",
+     "1.0"
+    ],
+    [
+     "fable-high",
+     "expr",
+     "0",
+     "605",
+     "7482",
+     "65.62",
+     "0.30412",
+     "1.0"
+    ],
+    [
+     "fable-high",
+     "extract",
+     "0",
+     "825",
+     "674",
+     "6.92",
+     "0.03356",
+     "1.0"
+    ],
+    [
+     "fable-high",
+     "fix-stats",
+     "0",
+     "524",
+     "640",
+     "6.76",
+     "0.029792",
+     "1.0"
+    ],
+    [
+     "fable-high",
+     "puzzle",
+     "0",
+     "755",
+     "578",
+     "6.0",
+     "0.02916",
+     "1.0"
+    ],
+    [
+     "fable-high",
+     "review-real",
+     "0",
+     "6519",
+     "13606",
+     "151.04",
+     "0.596392",
+     "0.8"
+    ],
+    [
+     "fable-high",
+     "review-real",
+     "1",
+     "6519",
+     "15069",
+     "166.07",
+     "0.654912",
+     "0.8"
+    ],
+    [
+     "fable-high",
+     "review-real",
+     "2",
+     "6519",
+     "18693",
+     "203.77",
+     "0.799872",
+     "1.0"
+    ],
+    [
+     "fable-high",
+     "summary",
+     "0",
+     "3608",
+     "1418",
+     "13.47",
+     "0.085584",
+     "1.0"
+    ],
+    [
+     "haiku-high",
+     "bughunt",
+     "0",
+     "2299",
+     "1625",
+     "7.31",
+     "0.001042",
+     "1.0"
+    ],
+    [
+     "haiku-high",
+     "bughunt",
+     "1",
+     "2299",
+     "1528",
+     "6.9",
+     "0.000994",
+     "1.0"
+    ],
+    [
+     "haiku-high",
+     "bughunt-hard",
+     "0",
+     "2804",
+     "3570",
+     "16.58",
+     "0.002065",
+     "1.0"
+    ],
+    [
+     "haiku-high",
+     "bughunt-hard",
+     "1",
+     "2804",
+     "3955",
+     "18.6",
+     "0.002258",
+     "1.0"
+    ],
+    [
+     "haiku-high",
+     "count",
+     "0",
+     "284",
+     "3519",
+     "15.21",
+     "0.001788",
+     "1.0"
+    ],
+    [
+     "haiku-high",
+     "count",
+     "1",
+     "284",
+     "5348",
+     "19.68",
+     "0.002702",
+     "1.0"
+    ],
+    [
+     "haiku-high",
+     "cron",
+     "0",
+     "525",
+     "9707",
+     "38.85",
+     "0.004906",
+     "1.0"
+    ],
+    [
+     "haiku-high",
+     "cron",
+     "1",
+     "525",
+     "10196",
+     "42.72",
+     "0.00515",
+     "1.0"
+    ],
+    [
+     "haiku-high",
+     "csv",
+     "0",
+     "1820",
+     "2350",
+     "8.69",
+     "0.001357",
+     "1.0"
+    ],
+    [
+     "haiku-high",
+     "csv",
+     "1",
+     "1820",
+     "2287",
+     "8.22",
+     "0.001326",
+     "1.0"
+    ],
+    [
+     "haiku-high",
+     "csv-hard",
+     "0",
+     "4632",
+     "19421",
+     "60.64",
+     "0.010174",
+     "1.0"
+    ],
+    [
+     "haiku-high",
+     "csv-hard",
+     "1",
+     "4632",
+     "17310",
+     "54.05",
+     "0.009118",
+     "1.0"
+    ],
+    [
+     "haiku-high",
+     "durations",
+     "0",
+     "430",
+     "3027",
+     "12.75",
+     "0.001556",
+     "1.0"
+    ],
+    [
+     "haiku-high",
+     "durations",
+     "1",
+     "430",
+     "3876",
+     "16.47",
+     "0.001981",
+     "1.0"
+    ],
+    [
+     "haiku-high",
+     "expr",
+     "0",
+     "605",
+     "5177",
+     "20.21",
+     "0.002649",
+     "1.0"
+    ],
+    [
+     "haiku-high",
+     "expr",
+     "1",
+     "605",
+     "5061",
+     "19.72",
+     "0.002591",
+     "1.0"
+    ],
+    [
+     "haiku-high",
+     "extract",
+     "0",
+     "825",
+     "1218",
+     "5.22",
+     "0.000691",
+     "1.0"
+    ],
+    [
+     "haiku-high",
+     "extract",
+     "1",
+     "825",
+     "879",
+     "4.06",
+     "0.000522",
+     "1.0"
+    ],
+    [
+     "haiku-high",
+     "fix-stats",
+     "0",
+     "524",
+     "619",
+     "2.93",
+     "0.000362",
+     "1.0"
+    ],
+    [
+     "haiku-high",
+     "fix-stats",
+     "1",
+     "524",
+     "741",
+     "3.32",
+     "0.000423",
+     "1.0"
+    ],
+    [
+     "haiku-high",
+     "puzzle",
+     "0",
+     "755",
+     "1369",
+     "6.05",
+     "0.00076",
+     "1.0"
+    ]
+   ]
+  },
+  "text": "{\"rows\":[[\"fable-high\",\"bughunt\",\"0\",\"2299\",\"1175\",\"12.25\",\"0.065392\",\"1.0\"],[\"fable-high\",\"bughunt-hard\",\"0\",\"2804\",\"2303\",\"22.42\",\"0.114552\",\"1.0\"],[\"fable-high\",\"count\",\"0\",\"284\",\"1596\",\"14.73\",\"0.066112\",\"1.0\"],[\"fable-high\",\"cron\",\"0\",\"525\",\"6542\",\"61.6\",\"0.26588\",\"1.0\"],[\"fable-high\",\"csv\",\"0\",\"1820\",\"1196\",\"10.02\",\"0.0624\",\"1.0\"],[\"fable-high\",\"csv-hard\",\"0\",\"4632\",\"8313\",\"59.77\",\"0.369576\",\"1.0\"],[\"fable-high\",\"durations\",\"0\",\"430\",\"5106\",\"51.21\",\"0.20768\",\"1.0\"],[\"fable-high\",\"expr\",\"0\",\"605\",\"7482\",\"65.62\",\"0.30412\",\"1.0\"],[\"fable-high\",\"extract\",\"0\",\"825\",\"674\",\"6.92\",\"0.03356\",\"1.0\"],[\"fable-high\",\"fix-stats\",\"0\",\"524\",\"640\",\"6.76\",\"0.029792\",\"1.0\"],[\"fable-high\",\"puzzle\",\"0\",\"755\",\"578\",\"6.0\",\"0.02916\",\"1.0\"],[\"fable-high\",\"review-real\",\"0\",\"6519\",\"13606\",\"151.04\",\"0.596392\",\"0.8\"],[\"fable-high\",\"review-real\",\"1\",\"6519\",\"15069\",\"166.07\",\"0.654912\",\"0.8\"],[\"fable-high\",\"review-real\",\"2\",\"6519\",\"18693\",\"203.77\",\"0.799872\",\"1.0\"],[\"fable-high\",\"summary\",\"0\",\"3608\",\"1418\",\"13.47\",\"0.085584\",\"1.0\"],[\"haiku-high\",\"bughunt\",\"0\",\"2299\",\"1625\",\"7.31\",\"0.001042\",\"1.0\"],[\"haiku-high\",\"bughunt\",\"1\",\"2299\",\"1528\",\"6.9\",\"0.000994\",\"1.0\"],[\"haiku-high\",\"bughunt-hard\",\"0\",\"2804\",\"3570\",\"16.58\",\"0.002065\",\"1.0\"],[\"haiku-high\",\"bughunt-hard\",\"1\",\"2804\",\"3955\",\"18.6\",\"0.002258\",\"1.0\"],[\"haiku-high\",\"count\",\"0\",\"284\",\"3519\",\"15.21\",\"0.001788\",\"1.0\"],[\"haiku-high\",\"count\",\"1\",\"284\",\"5348\",\"19.68\",\"0.002702\",\"1.0\"],[\"haiku-high\",\"cron\",\"0\",\"525\",\"9707\",\"38.85\",\"0.004906\",\"1.0\"],[\"haiku-high\",\"cron\",\"1\",\"525\",\"10196\",\"42.72\",\"0.00515\",\"1.0\"],[\"haiku-high\",\"csv\",\"0\",\"1820\",\"2350\",\"8.69\",\"0.001357\",\"1.0\"],[\"haiku-high\",\"csv\",\"1\",\"1820\",\"2287\",\"8.22\",\"0.001326\",\"1.0\"],[\"haiku-high\",\"csv-hard\",\"0\",\"4632\",\"19421\",\"60.64\",\"0.010174\",\"1.0\"],[\"haiku-high\",\"csv-hard\",\"1\",\"4632\",\"17310\",\"54.05\",\"0.009118\",\"1.0\"],[\"haiku-high\",\"durations\",\"0\",\"430\",\"3027\",\"12.75\",\"0.001556\",\"1.0\"],[\"haiku-high\",\"durations\",\"1\",\"430\",\"3876\",\"16.47\",\"0.001981\",\"1.0\"],[\"haiku-high\",\"expr\",\"0\",\"605\",\"5177\",\"20.21\",\"0.002649\",\"1.0\"],[\"haiku-high\",\"expr\",\"1\",\"605\",\"5061\",\"19.72\",\"0.002591\",\"1.0\"],[\"haiku-high\",\"extract\",\"0\",\"825\",\"1218\",\"5.22\",\"0.000691\",\"1.0\"],[\"haiku-high\",\"extract\",\"1\",\"825\",\"879\",\"4.06\",\"0.000522\",\"1.0\"],[\"haiku-high\",\"fix-stats\",\"0\",\"524\",\"619\",\"2.93\",\"0.000362\",\"1.0\"],[\"haiku-high\",\"fix-stats\",\"1\",\"524\",\"741\",\"3.32\",\"0.000423\",\"1.0\"],[\"haiku-high\",\"puzzle\",\"0\",\"755\",\"1369\",\"6.05\",\"0.00076\",\"1.0\"]]}"
+ },
+ {
+  "key": "deck-text",
+  "model": "claude-opus-5-6",
+  "effort": "medium",
+  "stop_reason": "end_turn",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 11155,
+   "output_tokens": 442,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "speed": "standard"
+  },
+  "cost_usd": 0.05346,
+  "latency_s": 4.08,
+  "output": {
+   "spent": "$49.71",
+   "left": "$50.29",
+   "deadline": "Dec 23, 2026",
+   "trials": [
+    [
+     "01 Sign-in",
+     "Works",
+     "$0.01"
+    ],
+    [
+     "02 claude -p",
+     "On credit",
+     "$0.05–0.07"
+    ],
+    [
+     "03 Lean flags",
+     "Less context",
+     "39–50% off"
+    ],
+    [
+     "04 Batch",
+     "50% off",
+     "$0.16"
+    ],
+    [
+     "05 Review",
+     "106 findings",
+     "$35.31"
+    ],
+    [
+     "06 Fix pilot",
+     "Test-first",
+     "$1.30"
+    ],
+    [
+     "07 Managed",
+     "Hosted",
+     "$0.065/fix"
+    ],
+    [
+     "08 Agent SDK",
+     "Custom",
+     "$0.0015 Haiku"
+    ],
+    [
+     "09 Model ladder",
+     "13 tasks",
+     "$9.42"
+    ],
+    [
+     "10 Web research",
+     "41 tools",
+     "$2.40"
+    ]
+   ],
+   "bug_fix_costs": [
+    [
+     "claude -p, default",
+     "$0.05–0.07"
+    ],
+    [
+     "claude -p, lean flags",
+     "≈$0.03–0.04"
+    ],
+    [
+     "Managed Agents",
+     "$0.065"
+    ],
+    [
+     "Agent SDK, Opus",
+     "$0.055"
+    ],
+    [
+     "Agent SDK, Haiku",
+     "$0.0015"
+    ]
+   ],
+   "job_choices": [
+    [
+     "Spec-driven code",
+     "Haiku 5.5, low effort"
+    ],
+    [
+     "Code review",
+     "Opus 5.5, high effort"
+    ],
+    [
+     "Bulk read-only",
+     "Batch API"
+    ],
+    [
+     "Repeated context",
+     "Prompt caching"
+    ],
+    [
+     "Web research",
+     "Several Haiku runs"
+    ]
+   ]
+  },
+  "text": "{\"spent\":\"$49.71\",\"left\":\"$50.29\",\"deadline\":\"Dec 23, 2026\",\"trials\":[[\"01 Sign-in\",\"Works\",\"$0.01\"],[\"02 claude -p\",\"On credit\",\"$0.05–0.07\"],[\"03 Lean flags\",\"Less context\",\"39–50% off\"],[\"04 Batch\",\"50% off\",\"$0.16\"],[\"05 Review\",\"106 findings\",\"$35.31\"],[\"06 Fix pilot\",\"Test-first\",\"$1.30\"],[\"07 Managed\",\"Hosted\",\"$0.065/fix\"],[\"08 Agent SDK\",\"Custom\",\"$0.0015 Haiku\"],[\"09 Model ladder\",\"13 tasks\",\"$9.42\"],[\"10 Web research\",\"41 tools\",\"$2.40\"]],\"bug_fix_costs\":[[\"claude -p, default\",\"$0.05–0.07\"],[\"claude -p, lean flags\",\"≈$0.03–0.04\"],[\"Managed Agents\",\"$0.065\"],[\"Agent SDK, Opus\",\"$0.055\"],[\"Agent SDK, Haiku\",\"$0.0015\"]],\"job_choices\":[[\"Spec-driven code\",\"Haiku 5.5, low effort\"],[\"Code review\",\"Opus 5.5, high effort\"],[\"Bulk read-only\",\"Batch API\"],[\"Repeated context\",\"Prompt caching\"],[\"Web research\",\"Several Haiku runs\"]]}"
+ },
+ {
+  "key": "deck-scan",
+  "model": "claude-opus-5-6",
+  "effort": "medium",
+  "stop_reason": "end_turn",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 10218,
+   "output_tokens": 442,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "speed": "standard"
+  },
+  "cost_usd": 0.049712,
+  "latency_s": 6.03,
+  "output": {
+   "spent": "$49.71",
+   "left": "$50.29",
+   "deadline": "Dec 23, 2026",
+   "trials": [
+    [
+     "01 Sign-in",
+     "Works",
+     "$0.01"
+    ],
+    [
+     "02 claude -p",
+     "On credit",
+     "$0.05–0.07"
+    ],
+    [
+     "03 Lean flags",
+     "Less context",
+     "39–50% off"
+    ],
+    [
+     "04 Batch",
+     "50% off",
+     "$0.16"
+    ],
+    [
+     "05 Review",
+     "106 findings",
+     "$35.31"
+    ],
+    [
+     "06 Fix pilot",
+     "Test-first",
+     "$1.30"
+    ],
+    [
+     "07 Managed",
+     "Hosted",
+     "$0.065/fix"
+    ],
+    [
+     "08 Agent SDK",
+     "Custom",
+     "$0.0015 Haiku"
+    ],
+    [
+     "09 Model ladder",
+     "13 tasks",
+     "$9.42"
+    ],
+    [
+     "10 Web research",
+     "41 tools",
+     "$2.40"
+    ]
+   ],
+   "bug_fix_costs": [
+    [
+     "claude -p, default",
+     "$0.05–0.07"
+    ],
+    [
+     "claude -p, lean flags",
+     "≈$0.03–0.04"
+    ],
+    [
+     "Managed Agents",
+     "$0.065"
+    ],
+    [
+     "Agent SDK, Opus",
+     "$0.055"
+    ],
+    [
+     "Agent SDK, Haiku",
+     "$0.0015"
+    ]
+   ],
+   "job_choices": [
+    [
+     "Spec-driven code",
+     "Haiku 5.5, low effort"
+    ],
+    [
+     "Code review",
+     "Opus 5.5, high effort"
+    ],
+    [
+     "Bulk read-only",
+     "Batch API"
+    ],
+    [
+     "Repeated context",
+     "Prompt caching"
+    ],
+    [
+     "Web research",
+     "Several Haiku runs"
+    ]
+   ]
+  },
+  "text": "{\"spent\":\"$49.71\",\"left\":\"$50.29\",\"deadline\":\"Dec 23, 2026\",\"trials\":[[\"01 Sign-in\",\"Works\",\"$0.01\"],[\"02 claude -p\",\"On credit\",\"$0.05–0.07\"],[\"03 Lean flags\",\"Less context\",\"39–50% off\"],[\"04 Batch\",\"50% off\",\"$0.16\"],[\"05 Review\",\"106 findings\",\"$35.31\"],[\"06 Fix pilot\",\"Test-first\",\"$1.30\"],[\"07 Managed\",\"Hosted\",\"$0.065/fix\"],[\"08 Agent SDK\",\"Custom\",\"$0.0015 Haiku\"],[\"09 Model ladder\",\"13 tasks\",\"$9.42\"],[\"10 Web research\",\"41 tools\",\"$2.40\"]],\"bug_fix_costs\":[[\"claude -p, default\",\"$0.05–0.07\"],[\"claude -p, lean flags\",\"≈$0.03–0.04\"],[\"Managed Agents\",\"$0.065\"],[\"Agent SDK, Opus\",\"$0.055\"],[\"Agent SDK, Haiku\",\"$0.0015\"]],\"job_choices\":[[\"Spec-driven code\",\"Haiku 5.5, low effort\"],[\"Code review\",\"Opus 5.5, high effort\"],[\"Bulk read-only\",\"Batch API\"],[\"Repeated context\",\"Prompt caching\"],[\"Web research\",\"Several Haiku runs\"]]}"
+ }
+]

@@ -12,11 +12,11 @@ Every request is one input + one instruction, answered through output_config.for
 import base64, json, pathlib, shutil, subprocess, sys, tempfile, time
 
 HERE = pathlib.Path(__file__).resolve().parent
-ROOT, RAW, DATA = HERE.parent, HERE / "raw", HERE / "data"
+ROOT, RAW, DATA = HERE.parent, HERE / "raw-5.6", HERE / "data"  # the 5.5 round: raw/
 
-PRICES = {"claude-haiku-5-5": (0.10, 0.50), "claude-opus-5-5": (4.0, 20.0)}
+PRICES = {"claude-haiku-5-5": (0.10, 0.50), "claude-sonnet-5-6": (2.0, 10.0), "claude-opus-5-6": (4.0, 20.0)}
 CONFIGS = {"haiku-low": ("claude-haiku-5-5", "low"), "haiku-high": ("claude-haiku-5-5", "high"),
-           "opus-medium": ("claude-opus-5-5", "medium")}
+           "opus-medium": ("claude-opus-5-6", "medium"), "sonnet-low": ("claude-sonnet-5-6", "low")}
 
 # --- inputs and what each should yield (read by hand from the images and the PDF's text layer) -------------------
 BILLING_SHOTS = {

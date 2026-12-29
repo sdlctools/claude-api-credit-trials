@@ -7,7 +7,7 @@ import json, pathlib, re, subprocess
 from datetime import date
 
 HERE = pathlib.Path(__file__).resolve().parent
-RAW = HERE / "raw"
+RAW = HERE / "raw-5.6"  # the 5.5 round: raw/
 _cache = {}
 
 

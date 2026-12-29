@@ -1,0 +1,29 @@
+[
+ {
+  "image": "flat-png",
+  "views": 1,
+  "base64_chars": 4908,
+  "input": 8,
+  "cache_write": 7857,
+  "cache_read": 6126,
+  "out": 208
+ },
+ {
+  "image": "noise-jpg-q5",
+  "views": 1,
+  "base64_chars": 43216,
+  "input": 8,
+  "cache_write": 44109,
+  "cache_read": 6175,
+  "out": 225
+ },
+ {
+  "image": "noise-jpg-q20",
+  "views": 1,
+  "base64_chars": 79996,
+  "input": 8,
+  "cache_write": 78441,
+  "cache_read": 6265,
+  "out": 255
+ }
+]

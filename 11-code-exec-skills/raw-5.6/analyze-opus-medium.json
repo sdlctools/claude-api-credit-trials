@@ -1,0 +1,91 @@
+{
+ "job": "analyze",
+ "config": "opus-medium",
+ "model": "claude-opus-5-6",
+ "effort": "medium",
+ "wall_s": 9.4,
+ "requests": 1,
+ "stop_reason": "end_turn",
+ "container": "container_019EtNV9fFGXatRAd3N1QvtK",
+ "usage": {
+  "input_tokens": 6,
+  "output_tokens": 952,
+  "cache_creation_input_tokens": 5546,
+  "cache_read_input_tokens": 3328,
+  "code_execution_requests": 1
+ },
+ "cost_usd": 0.04746,
+ "files": [],
+ "text": "I computed these with pandas over all 156 rows (148 from `09-model-ladder`, 8 from `10-web-research`). There were no duplicate rows, and 8 rows had no score.\n\n1. **Cost by model:** opus $4.5015, fable $3.6850, sonnet $1.3664 and haiku $0.3859.\n2. **Best on review-real:** `opus-high` has a mean score of 1.0 over 3 runs, at a mean cost of $0.2045. The next best is `opus-medium` at 0.933, so no tie-break was needed.\n3. **Output tokens vs latency:** the Pearson correlation is 0.854.\n4. **Web research share of total cost:** 0.2417.\n5. **Cheapest per score point:** `haiku-low`, at about $0.00197 per point. `haiku-high` is next at about $0.00344.\n\n{\"cost_by_model\": {\"claude-fable-5-2\": 3.685, \"claude-haiku-5-5\": 0.3859, \"claude-opus-5-5\": 4.5015, \"claude-sonnet-5-5\": 1.3664}, \"best_review_config\": \"opus-high\", \"best_review_mean_cost\": 0.2045, \"corr_output_latency\": 0.854, \"web_share\": 0.2417, \"cheapest_per_point\": \"haiku-low\"}",
+ "responses": [
+  {
+   "id": "msg_011CiV42DS8NntaxqDPqrDAL",
+   "container": {
+    "id": "container_019EtNV9fFGXatRAd3N1QvtK",
+    "expires_at": "2026-12-29T01:15:08.665876Z",
+    "skills": null
+   },
+   "content": [
+    {
+     "id": "srvtoolu_014aQMLwvaGyz7PojyaF8vCw",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "command": "cd $INPUT_DIR; head -4 api-runs.csv; cat > /tmp/a.py <<'E'\nimport pandas as pd\nd=pd.read_csv('api-runs.csv');print(d.describe(include='all').T.to_string(),d.isna().sum(),d.duplicated().sum())\nfor c in ['trial','config','model','effort','task']:print(d[c].value_counts(dropna=False))\nprint(d.groupby('model').cost_usd.sum())\nl=d[d.trial=='09-model-ladder']\nprint(l[l.task=='review-real'].groupby('config').agg(s=('score','mean'),n=('score','count'),k=('cost_usd','size'),c=('cost_usd','mean')).sort_values(['s','c'],ascending=[False,True]))\nprint(l.output_tokens.corr(l.latency_s),d[d.trial=='10-web-research'].cost_usd.sum()/d.cost_usd.sum())\ng=l[l.score.notna()].groupby('config')[['cost_usd','score']].sum();print((g.cost_usd/g.score).sort_values())\nE\npython3 /tmp/a.py"
+     },
+     "name": "bash_code_execution",
+     "type": "server_tool_use"
+    },
+    {
+     "content": {
+      "content": [],
+      "return_code": 0,
+      "stderr": "",
+      "stdout": "trial,config,model,effort,task,rep,input_tokens,output_tokens,cache_write_tokens,cache_read_tokens,searches,latency_s,cost_usd,score\r\n09-model-ladder,fable-high,claude-fable-5-2,high,bughunt-hard,0,2804,2303,0,0,0,22.42,0.114552,1.0\r\n09-model-ladder,fable-high,claude-fable-5-2,high,bughunt,0,2299,1175,0,0,0,12.25,0.065392,1.0\r\n09-model-ladder,fable-high,claude-fable-5-2,high,count,0,284,1596,0,0,0,14.73,0.066112,1.0\r\n                    count unique               top freq         mean           std       min       25%       50%       75%       max\ntrial                 156      2   09-model-ladder  148          NaN           NaN       NaN       NaN       NaN       NaN       NaN\nconfig                156     10        haiku-high   29          NaN           NaN       NaN       NaN       NaN       NaN       NaN\nmodel                 156      4  claude-haiku-5-5   59          NaN           NaN       NaN       NaN       NaN       NaN       NaN\neffort                156      3              high   77          NaN           NaN       NaN       NaN       NaN       NaN       NaN\ntask                  156     15       review-real   26          NaN           NaN       NaN       NaN       NaN       NaN       NaN\nrep                 156.0    NaN               NaN  NaN     0.365385      0.653394       0.0       0.0       0.0       1.0       3.0\ninput_tokens        156.0    NaN               NaN  NaN  4483.916667   26907.72464       6.0     525.0     825.0    3608.0  337225.0\noutput_tokens       156.0    NaN               NaN  NaN  3988.173077   4763.683999     126.0   1011.75    1660.5   5219.75   25482.0\ncache_write_tokens  156.0    NaN               NaN  NaN  1992.769231   11089.98164       0.0       0.0       0.0       0.0  107244.0\ncache_read_tokens   156.0    NaN               NaN  NaN  10424.49359  64724.347661       0.0       0.0       0.0       0.0  609084.0\nsearches            156.0    NaN               NaN  NaN     0.352564      1.641418       0.0       0.0       0.0       0.0      10.0\nlatency_s           156.0    NaN               NaN  NaN     27.09109      34.78771      2.22     6.595    13.325   29.7675    203.77\ncost_usd            156.0    NaN               NaN  NaN      0.06371      0.138895  0.000276  0.002634  0.014729  0.052652   0.84457\nscore               148.0    NaN               NaN  NaN     0.942278      0.154356       0.0       1.0       1.0       1.0       1.0 trial                 0\nconfig                0\nmodel                 0\neffort                0\ntask                  0\nrep                   0\ninput_tokens          0\noutput_tokens         0\ncache_write_tokens    0\ncache_read_tokens     0\nsearches              0\nlatency_s             0\ncost_usd              0\nscore                 8\ndtype: int64 0\ntrial\n09-model-ladder    148\n10-web-research      8\nName: count, dtype: int64\nconfig\nhaiku-high            29\nhaiku-low             29\nsonnet-low            17\nopus-medium           17\nsonnet-high           17\nfable-high            15\nopus-low              15\nopus-high             15\nhaiku-high-nocache     1\nopus-medium-direct     1\nName: count, dtype: int64\nmodel\nclaude-haiku-5-5     59\nclaude-opus-5-5      48\nclaude-sonnet-5-5    34\nclaude-fable-5-2     15\nName: count, dtype: int64\neffort\nhigh      77\nlow       61\nmedium    18\nName: count, dtype: int64\ntask\nreview-real     26\npuzzle          12\nbughunt-hard    10\ncron            10\ncsv-hard        10\nbughunt         10\ncount           10\ndurations       10\ncsv             10\nextract         10\nexpr            10\nfix-stats       10\nsummary         10\nsurvey           5\nfacts            3\nName: count, dtype: int64\nmodel\nclaude-fable-5-2     3.684984\nclaude-haiku-5-5     0.385926\nclaude-opus-5-5      4.501486\nclaude-sonnet-5-5    1.366372\nName: cost_usd, dtype: float64\n                    s  n  k         c\nconfig                               \nopus-high    1.000000  3  3  0.204483\nopus-medium  0.933333  3  3  0.176223\nsonnet-high  0.866667  3  3  0.123675\nfable-high   0.866667  3  3  0.683725\nsonnet-low   0.800000  3  3  0.030071\nhaiku-high   0.800000  4  4  0.008367\nhaiku-low    0.650000  4  4  0.003534\nopus-low     0.600000  3  3  0.050943\n0.8541155093228212 0.24169695881823583\nconfig\nhaiku-low      0.001971\nhaiku-high     0.003436\nsonnet-low     0.022221\nopus-low       0.036224\nsonnet-high    0.045042\nopus-medium    0.069579\nopus-high      0.081967\nfable-high     0.252396\ndtype: float64\n",
+      "type": "bash_code_execution_result"
+     },
+     "tool_use_id": "srvtoolu_014aQMLwvaGyz7PojyaF8vCw",
+     "type": "bash_code_execution_tool_result"
+    },
+    {
+     "signature": "CAQS8gUKEAgkGAI4AUIIdGhpbmtpbmcSDBpILhrqUc4VJrS1sRoMkayeIf5uIdE/EPH1IjAK3IhVREtFbyRtVhOCC2lJi8xixo3fkTvqxsA75ievloG/XzbExJ42m36hj3fX6JcqjwWILhTd4kGXtxpu/8nPPVV+Xy9w/0SdWIYNVPbKCaetNMLp8f9WZzSWsGFSrtTwjfBi9MwzRssamsH1woFOTgudHhYdakeFQOC1G5J3eIIsR3Niq9+pt5VgQTRnxXv+8M8LvMyUWHFhigCpiEOKPNLo2vlzW0eoGP6RSc8ZhuzK67ITvAhIzjCA/tPluV09LpVkqKRbsQatf/cyvxIgnVjmId86fD2MTmFLdVP2Hiw2Zu6mr1gSGYuxCVClmW7nkeaNwXf6PEIrPtCEVJFKE2Z1fb5YxT0ksxwTwLRPv8hh5Phdir2OmWdu7ydlg3qMnqWNxWbcSeazO/F+1AwqsaelhkwaHRc/C989SmhL+0e2VyMSm2dDXPYk2aEyv1mFF7x3iSIgqqfwY/qI1K836bSHKeLh7xg6JDUyXPF3YhYW/JwnJIYafgavkDMvyja9vzpoNPi+Kts4xGPwpFkQpBI+BUfeZGvV+lQjMdnUe5UStEE9ak0k2EXVpd6Lc203aUXXeiKv8xiA3l31yYOz3hXhCe9LCQqj84hHH5mfM5MMUJtwGFghvC4G4zho6KcjTanLurgbSlmSXRy4YSrfSNVX89J3kgLdgDsiZshJD/zHWrKVf070RZjjdb1srV+llvs7uxO5It1e+iXZYBZRJjX1YiPEZQQTtVeMJBEM+gW8uoNocUBilBvyEY2ulEl6YQwYX/9Pg/nkXiijg6OIoleAqvg4/Y/3bZgXjAJXFRxJ46MdtqyzMl4n4yDMYUNLWQZLtYu4ki3mr+iohzeA1uB2zY1tn14ujzMxyfC6P15AoSHb5MZubSF6tAGpP1OhYcxZgtIGT1YqQifQM6U3sWsonJrPHaqOfGrqyuxq+rTXGAE=",
+     "thinking": "",
+     "type": "thinking"
+    },
+    {
+     "citations": null,
+     "text": "I computed these with pandas over all 156 rows (148 from `09-model-ladder`, 8 from `10-web-research`). There were no duplicate rows, and 8 rows had no score.\n\n1. **Cost by model:** opus $4.5015, fable $3.6850, sonnet $1.3664 and haiku $0.3859.\n2. **Best on review-real:** `opus-high` has a mean score of 1.0 over 3 runs, at a mean cost of $0.2045. The next best is `opus-medium` at 0.933, so no tie-break was needed.\n3. **Output tokens vs latency:** the Pearson correlation is 0.854.\n4. **Web research share of total cost:** 0.2417.\n5. **Cheapest per score point:** `haiku-low`, at about $0.00197 per point. `haiku-high` is next at about $0.00344.\n\n{\"cost_by_model\": {\"claude-fable-5-2\": 3.685, \"claude-haiku-5-5\": 0.3859, \"claude-opus-5-5\": 4.5015, \"claude-sonnet-5-5\": 1.3664}, \"best_review_config\": \"opus-high\", \"best_review_mean_cost\": 0.2045, \"corr_output_latency\": 0.854, \"web_share\": 0.2417, \"cheapest_per_point\": \"haiku-low\"}",
+     "type": "text"
+    }
+   ],
+   "diagnostics": null,
+   "model": "claude-opus-5-6",
+   "role": "assistant",
+   "stop_details": null,
+   "stop_reason": "end_turn",
+   "stop_sequence": null,
+   "type": "message",
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 3328
+    },
+    "cache_creation_input_tokens": 5546,
+    "cache_read_input_tokens": 3328,
+    "inference_geo": "global",
+    "input_tokens": 6,
+    "output_tokens": 952,
+    "output_tokens_details": {
+     "thinking_tokens": 73
+    },
+    "server_tool_use": {
+     "web_fetch_requests": 0,
+     "web_search_requests": 0
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   }
+  }
+ ]
+}

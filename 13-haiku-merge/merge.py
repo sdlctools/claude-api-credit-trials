@@ -13,15 +13,18 @@ Calls go through trial 09's ladder.call (streaming, adaptive thinking, effort, s
 import itertools, json, pathlib, shutil, subprocess, sys
 
 HERE = pathlib.Path(__file__).resolve().parent
-ROOT, RAW, DATA = HERE.parent, HERE / "raw", HERE / "data"
+ROOT, RAW, DATA = HERE.parent, HERE / "raw-5.6", HERE / "data"
+RAW55 = HERE / "raw"  # the 5.5 round; its Haiku reviews and Haiku merges are reused as they are
 L09 = ROOT / "09-model-ladder"
 sys.path.insert(0, str(L09))
 
 DREAM = pathlib.Path.home() / "projects/dream-cli"
 COMMIT = "ac85599"  # the commit trial 05 reviewed
-CONFIGS = {"haiku-high": ("claude-haiku-5-5", "high"), "opus-high": ("claude-opus-5-5", "high")}
-MERGERS = {"haiku-high": ("claude-haiku-5-5", "high"), "opus-medium": ("claude-opus-5-5", "medium")}
-JUDGE = ("claude-opus-5-5", "medium")
+CONFIGS = {"haiku-high": ("claude-haiku-5-5", "high"), "opus-high": ("claude-opus-5-6", "high"),
+           "sonnet-low": ("claude-sonnet-5-6", "low"), "sonnet-high": ("claude-sonnet-5-6", "high"),
+           "opus-medium": ("claude-opus-5-6", "medium")}
+MERGERS = {"haiku-high": ("claude-haiku-5-5", "high"), "opus-medium": ("claude-opus-5-6", "medium")}
+JUDGE = ("claude-opus-5-5", "medium")  # the same judge in both rounds, so the scores compare
 
 
 def numbered(text):
@@ -105,8 +108,8 @@ def prep():
         (DATA / pathlib.Path(f).name).write_text(text)
     a = RAW / "runs" / "A"
     a.mkdir(parents=True, exist_ok=True)
-    for cfg in CONFIGS:
-        for f in sorted((L09 / "raw/runs" / cfg).glob("review-real-r*.json")):
+    for cfg in ("opus-high", "sonnet-low"):
+        for f in sorted((L09 / "raw-5.6/runs" / cfg).glob("review-real-r*.json")):
             shutil.copy(f, a / f"{cfg}-{f.stem.split('-')[-1]}.json")
     print(sorted(p.name for p in a.iterdir()))
 
@@ -155,7 +158,7 @@ MERGE_SCHEMA = {"type": "object", "additionalProperties": False, "required": ["b
 
 
 def haiku_runs(target):
-    return sorted((RAW / "runs" / target).glob("haiku-high-r*.json"))
+    return sorted((RAW55 / "runs" / target).glob("haiku-high-r*.json"))
 
 
 def merge(target, merger):
@@ -197,15 +200,22 @@ JUDGE_SCHEMA = {"type": "object", "additionalProperties": False,
 
 
 def outputs():
-    for f in sorted((RAW / "runs").glob("*/*.json")):
+    for f in [*sorted((RAW55 / "runs").glob("*/haiku-*.json")), *sorted((RAW / "runs").glob("*/*.json"))]:
         yield f"run/{f.parent.name}/{f.stem}", f.parent.name, f
-    for f in sorted((RAW / "merges").glob("*/*.json")):
+    for f in [*sorted((RAW55 / "merges").glob("*/haiku-*.json")), *sorted((RAW / "merges").glob("*/*.json"))]:
         yield f"merge/{f.parent.name}/{f.stem}", f.parent.name, f
+
+
+def rows(name):
+    """Rows of the Haiku runs and merges from the 5.5 round, then this round's own."""
+    old = [json.loads(l) for l in (RAW55 / name).open()]
+    new = [json.loads(l) for l in (RAW / name).open()] if (RAW / name).exists() else []
+    return [r for r in old if "/haiku-high" in r["id"]] + new
 
 
 def judge():
     out = RAW / "judgments.jsonl"
-    done = {json.loads(l)["id"] for l in out.open()} if out.exists() else set()
+    done = {r["id"] for r in rows("judgments.jsonl")}
     T, L = targets(), ladder()
     for oid, target, f in outputs():
         if oid in done:
@@ -249,11 +259,11 @@ def known_b():
 
 def extjudge():
     out = RAW / "ext-judgments.jsonl"
-    done = {json.loads(l)["id"] for l in out.open()} if out.exists() else set()
-    rows, known = known_b()
+    done = {r["id"] for r in rows("ext-judgments.jsonl")}
+    _, known = known_b()
     L = ladder()
     for oid, target, f in outputs():
-        if target != "B" or oid in done or not (oid.startswith("merge/") or "opus-high" in oid):
+        if target != "B" or oid in done or not (oid.startswith("merge/") or "opus-high" in oid or "sonnet" in oid):
             continue
         r = L.call(*JUDGE, EXT_PROMPT.format(known=known, review=json.loads(f.read_text())["text"]), EXT_SCHEMA,
                    system="You are a strict, fair grader.")
@@ -268,7 +278,7 @@ def extjudge():
 
 
 def report():
-    J = {json.loads(l)["id"]: json.loads(l) for l in (RAW / "judgments.jsonl").open()}
+    J = {r["id"]: r for r in rows("judgments.jsonl")}
     for target in ("A", "B"):
         print(f"\n## Review {target}")
         cost = {}

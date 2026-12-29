@@ -1,0 +1,201 @@
+60 runs to do
+already spent on runs: $0.000; budget $9.0
+sonnet-low   fix-stats  r0 end_turn  out    414    4.5s $0.0052  (this call $0.005)
+sonnet-low   durations  r0 end_turn  out   1448    9.6s $0.0153  (this call $0.073)
+sonnet-low   expr       r0 end_turn  out   1950   11.8s $0.0207  (this call $0.114)
+sonnet-low   bughunt    r0 end_turn  out   1005    7.6s $0.0147  (this call $0.114)
+sonnet-low   puzzle     r0 end_turn  out    512    4.7s $0.0067  (this call $0.114)
+sonnet-low   csv        r0 end_turn  out    789    4.7s $0.0117  (this call $0.114)
+sonnet-low   extract    r0 end_turn  out    444    4.5s $0.0061  (this call $0.114)
+sonnet-low   summary    r0 end_turn  out    638    4.8s $0.0136  (this call $0.114)
+sonnet-low   cron       r0 end_turn  out   1905   11.4s $0.0201  (this call $0.161)
+sonnet-low   bughunt-hard r0 end_turn  out   1285   10.3s $0.0185  (this call $0.161)
+sonnet-low   count      r0 end_turn  out   1139    6.7s $0.0120  (this call $0.161)
+sonnet-low   csv-hard   r0 end_turn  out   3413   19.3s $0.0436  (this call $0.273)
+sonnet-high  fix-stats  r0 end_turn  out    656    4.8s $0.0076  (this call $0.273)
+sonnet-high  durations  r0 end_turn  out   2523   16.3s $0.0261  (this call $0.273)
+sonnet-high  expr       r0 end_turn  out   2628   16.4s $0.0275  (this call $0.300)
+sonnet-high  bughunt    r0 end_turn  out   1313   10.3s $0.0178  (this call $0.300)
+sonnet-high  puzzle     r0 end_turn  out    694    4.4s $0.0085  (this call $0.300)
+sonnet-high  csv        r0 end_turn  out   1166    6.4s $0.0155  (this call $0.300)
+sonnet-high  extract    r0 end_turn  out    716    5.1s $0.0089  (this call $0.300)
+sonnet-high  summary    r0 end_turn  out   1459   10.2s $0.0218  (this call $0.322)
+sonnet-high  cron       r0 end_turn  out   3064   18.4s $0.0317  (this call $0.413)
+sonnet-high  bughunt-hard r0 end_turn  out   2858   19.3s $0.0343  (this call $0.526)
+sonnet-high  count      r0 end_turn  out   1450    8.2s $0.0151  (this call $0.526)
+sonnet-high  csv-hard   r0 end_turn  out   6024   30.3s $0.0697  (this call $0.727)
+opus-low     fix-stats  r0 end_turn  out    363    4.3s $0.0094  (this call $0.727)
+opus-low     durations  r0 end_turn  out   1492   13.1s $0.0316  (this call $0.727)
+opus-low     expr       r0 end_turn  out   2569   20.6s $0.0538  (this call $0.727)
+opus-low     bughunt    r0 end_turn  out    615    6.3s $0.0216  (this call $0.727)
+opus-low     puzzle     r0 end_turn  out    493    4.3s $0.0130  (this call $0.727)
+opus-low     csv        r0 end_turn  out    611    6.0s $0.0198  (this call $0.727)
+opus-low     extract    r0 end_turn  out    247    2.2s $0.0084  (this call $0.727)
+opus-low     summary    r0 end_turn  out    267    3.9s $0.0198  (this call $0.727)
+opus-low     cron       r0 end_turn  out   2515   20.4s $0.0524  (this call $0.883)
+opus-low     bughunt-hard r0 end_turn  out   1039    9.1s $0.0321  (this call $0.883)
+opus-low     count      r0 end_turn  out   1298    9.4s $0.0271  (this call $0.883)
+opus-low     csv-hard   r0 end_turn  out   3486   22.5s $0.0886  (this call $0.984)
+opus-medium  fix-stats  r0 end_turn  out    250    2.5s $0.0071  (this call $0.984)
+opus-medium  durations  r0 end_turn  out   1391   13.1s $0.0295  (this call $0.984)
+opus-medium  expr       r0 end_turn  out   2826   22.2s $0.0589  (this call $1.100)
+opus-medium  bughunt    r0 end_turn  out    735    7.3s $0.0240  (this call $1.100)
+opus-medium  puzzle     r0 end_turn  out    391    4.7s $0.0110  (this call $1.100)
+opus-medium  csv        r0 end_turn  out    692    6.1s $0.0215  (this call $1.100)
+opus-medium  extract    r0 end_turn  out    247    2.3s $0.0084  (this call $1.100)
+opus-medium  summary    r0 end_turn  out    264    2.9s $0.0197  (this call $1.100)
+opus-medium  cron       r0 end_turn  out   2601   21.5s $0.0541  (this call $1.291)
+opus-medium  bughunt-hard r0 end_turn  out   1110   10.2s $0.0335  (this call $1.291)
+opus-medium  count      r0 end_turn  out   1145   10.3s $0.0240  (this call $1.291)
+opus-medium  csv-hard   r0 end_turn  out   4179   27.8s $0.1024  (this call $1.456)
+opus-high    fix-stats  r0 end_turn  out    530    5.3s $0.0127  (this call $1.456)
+opus-high    durations  r0 end_turn  out   1760   14.8s $0.0369  (this call $1.456)
+opus-high    expr       r0 end_turn  out   3172   23.9s $0.0659  (this call $1.522)
+opus-high    bughunt    r0 end_turn  out    946    8.1s $0.0282  (this call $1.522)
+opus-high    puzzle     r0 end_turn  out    403    3.3s $0.0112  (this call $1.522)
+opus-high    csv        r0 end_turn  out    889    7.9s $0.0254  (this call $1.522)
+opus-high    extract    r0 end_turn  out    432    4.2s $0.0121  (this call $1.522)
+opus-high    summary    r0 end_turn  out    398    4.8s $0.0224  (this call $1.522)
+opus-high    cron       r0 end_turn  out   2910   22.9s $0.0603  (this call $1.582)
+opus-high    bughunt-hard r0 end_turn  out   1242   10.6s $0.0362  (this call $1.582)
+opus-high    count      r0 end_turn  out   1287    9.6s $0.0269  (this call $1.582)
+opus-high    csv-hard   r0 end_turn  out   4093   28.6s $0.1007  (this call $1.683)
+15 runs to do
+already spent on runs: $1.683; budget $9.0
+sonnet-low   review-real r0 end_turn  out   4419   32.4s $0.0573  (this call $0.114)
+sonnet-low   review-real r1 end_turn  out   4341   32.3s $0.0565  (this call $0.114)
+sonnet-low   review-real r2 end_turn  out   4712   35.4s $0.0602  (this call $0.274)
+sonnet-high  review-real r0 end_turn  out   8596   59.5s $0.0991  (this call $0.575)
+sonnet-high  review-real r1 end_turn  out   8154   59.3s $0.0946  (this call $0.575)
+sonnet-high  review-real r2 end_turn  out   8813   60.5s $0.1012  (this call $0.676)
+opus-low     review-real r0 end_turn  out   3682   34.5s $0.0998  (this call $0.676)
+opus-low     review-real r1 end_turn  out   4056   38.0s $0.1073  (this call $0.676)
+opus-low     review-real r2 end_turn  out   3770   34.6s $0.1016  (this call $0.778)
+opus-medium  review-real r0 end_turn  out   4810   44.4s $0.1224  (this call $1.015)
+opus-medium  review-real r1 end_turn  out   4417   42.3s $0.1145  (this call $1.015)
+opus-medium  review-real r2 end_turn  out   4484   43.4s $0.1159  (this call $1.131)
+opus-high    review-real r0 end_turn  out   5820   52.2s $0.1426  (this call $1.273)
+opus-high    review-real r1 end_turn  out   6289   58.4s $0.1520  (this call $1.562)
+opus-high    review-real r2 end_turn  out   5516   50.1s $0.1365  (this call $1.562)
+2 runs to do
+already spent on runs: $3.245; budget $9.0
+sonnet-low   puzzle     r1 end_turn  out    533    4.1s $0.0069  (this call $0.014)
+sonnet-low   puzzle     r2 end_turn  out    566    3.9s $0.0072  (this call $0.014)
+77 to grade
+opus-high    bughunt-hard r0 1.00
+opus-high    bughunt    r0 1.00
+opus-high    count      r0 1.00
+opus-high    cron       r0 1.00
+opus-high    csv-hard   r0 1.00
+opus-high    csv        r0 1.00
+opus-high    durations  r0 1.00
+opus-high    expr       r0 1.00
+opus-high    extract    r0 1.00
+opus-high    fix-stats  r0 1.00
+opus-high    puzzle     r0 1.00
+opus-high    review-real r0 0.80
+opus-high    review-real r1 1.00
+opus-high    review-real r2 1.00
+opus-high    summary    r0 0.71
+opus-low     bughunt-hard r0 1.00
+opus-low     bughunt    r0 1.00
+opus-low     count      r0 1.00
+opus-low     cron       r0 1.00
+opus-low     csv-hard   r0 1.00
+opus-low     csv        r0 1.00
+opus-low     durations  r0 1.00
+opus-low     expr       r0 1.00
+opus-low     extract    r0 1.00
+opus-low     fix-stats  r0 1.00
+opus-low     puzzle     r0 1.00
+opus-low     review-real r0 0.80
+opus-low     review-real r1 1.00
+opus-low     review-real r2 1.00
+opus-low     summary    r0 0.86
+opus-medium  bughunt-hard r0 1.00
+opus-medium  bughunt    r0 1.00
+opus-medium  count      r0 1.00
+opus-medium  cron       r0 1.00
+opus-medium  csv-hard   r0 1.00
+opus-medium  csv        r0 1.00
+opus-medium  durations  r0 1.00
+opus-medium  expr       r0 1.00
+opus-medium  extract    r0 1.00
+opus-medium  fix-stats  r0 1.00
+opus-medium  puzzle     r0 1.00
+opus-medium  review-real r0 1.00
+opus-medium  review-real r1 1.00
+opus-medium  review-real r2 1.00
+opus-medium  summary    r0 0.71
+sonnet-high  bughunt-hard r0 1.00
+sonnet-high  bughunt    r0 1.00
+sonnet-high  count      r0 1.00
+sonnet-high  cron       r0 1.00
+sonnet-high  csv-hard   r0 1.00
+sonnet-high  csv        r0 1.00
+sonnet-high  durations  r0 1.00
+sonnet-high  expr       r0 1.00
+sonnet-high  extract    r0 1.00
+sonnet-high  fix-stats  r0 1.00
+sonnet-high  puzzle     r0 1.00
+sonnet-high  review-real r0 1.00
+sonnet-high  review-real r1 1.00
+sonnet-high  review-real r2 1.00
+sonnet-high  summary    r0 1.00
+sonnet-low   bughunt-hard r0 1.00
+sonnet-low   bughunt    r0 1.00
+sonnet-low   count      r0 1.00
+sonnet-low   cron       r0 1.00
+sonnet-low   csv-hard   r0 1.00
+sonnet-low   csv        r0 1.00
+sonnet-low   durations  r0 1.00
+sonnet-low   expr       r0 1.00
+sonnet-low   extract    r0 1.00
+sonnet-low   fix-stats  r0 1.00
+sonnet-low   puzzle     r0 1.00
+sonnet-low   puzzle     r1 1.00
+sonnet-low   puzzle     r2 1.00
+sonnet-low   review-real r0 1.00
+sonnet-low   review-real r1 1.00
+sonnet-low   review-real r2 1.00
+sonnet-low   summary    r0 1.00
+Mean score per task (0-1; code = share of hidden tests passed):
+
+| Config | fix-stats | durations | expr | bughunt | puzzle | csv | extract | summary | cron | bughunt-hard | count | csv-hard | review-real | Routine | Hard | Pass rate |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| haiku-low | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 0.93 | 1.00 | 1.00 | 1.00 | 1.00 | 0.65 | **0.99** | **0.93** | 88% |
+| haiku-high | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 0.86 | 1.00 | 1.00 | 1.00 | 1.00 | 0.80 | **0.98** | **0.96** | 90% |
+| sonnet-low | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | **1.00** | **1.00** | 100% |
+| sonnet-high | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | **1.00** | **1.00** | 100% |
+| opus-low | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 0.86 | 1.00 | 1.00 | 1.00 | 1.00 | 0.93 | **0.98** | **0.99** | 90% |
+| opus-medium | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 0.71 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | **0.96** | **1.00** | 92% |
+| opus-high | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 0.71 | 1.00 | 1.00 | 1.00 | 1.00 | 0.93 | **0.96** | **0.99** | 90% |
+| fable-high | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 0.87 | **1.00** | **0.97** | 95% |
+
+Cost and time per config (all tasks, mean per run):
+
+| Config | Runs | Output tok / run | Latency / run | Cost / run | Cost, whole set | Cost per point |
+|---|---|---|---|---|---|---|
+| haiku-low | 28 | 3,266 | 14.4 s | $0.0019 | $0.052 | $0.0020 |
+| haiku-high | 28 | 6,146 | 25.5 s | $0.0033 | $0.092 | $0.0034 |
+| sonnet-low | 17 | 1,736 | 12.2 s | $0.0221 | $0.376 | $0.0221 |
+| sonnet-high | 15 | 3,341 | 22.0 s | $0.0386 | $0.579 | $0.0386 |
+| opus-low | 15 | 1,767 | 15.3 s | $0.0458 | $0.686 | $0.0468 |
+| opus-medium | 15 | 1,969 | 17.4 s | $0.0498 | $0.747 | $0.0508 |
+| opus-high | 15 | 2,379 | 20.3 s | $0.0580 | $0.870 | $0.0599 |
+| fable-high | 15 | 5,626 | 56.8 s | $0.2457 | $3.685 | $0.2524 |
+
+Output tokens per task (mean):
+
+| Config | fix-stats | durations | expr | bughunt | puzzle | csv | extract | summary | cron | bughunt-hard | count | csv-hard | review-real |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| haiku-low | 454 | 1,545 | 2,798 | 1,110 | 1,231 | 1,290 | 934 | 1,771 | 5,318 | 2,520 | 3,970 | 11,246 | 5,764 |
+| haiku-high | 680 | 3,452 | 5,119 | 1,576 | 1,347 | 2,318 | 1,048 | 3,128 | 9,952 | 3,762 | 4,434 | 18,366 | 15,430 |
+| sonnet-low | 414 | 1,448 | 1,950 | 1,005 | 537 | 789 | 444 | 638 | 1,905 | 1,285 | 1,139 | 3,413 | 4,491 |
+| sonnet-high | 656 | 2,523 | 2,628 | 1,313 | 694 | 1,166 | 716 | 1,459 | 3,064 | 2,858 | 1,450 | 6,024 | 8,521 |
+| opus-low | 363 | 1,492 | 2,569 | 615 | 493 | 611 | 247 | 267 | 2,515 | 1,039 | 1,298 | 3,486 | 3,836 |
+| opus-medium | 250 | 1,391 | 2,826 | 735 | 391 | 692 | 247 | 264 | 2,601 | 1,110 | 1,145 | 4,179 | 4,570 |
+| opus-high | 530 | 1,760 | 3,172 | 946 | 403 | 889 | 432 | 398 | 2,910 | 1,242 | 1,287 | 4,093 | 5,875 |
+| fable-high | 640 | 5,106 | 7,482 | 1,175 | 578 | 1,196 | 674 | 1,418 | 6,542 | 2,303 | 1,596 | 8,313 | 15,789 |
+
+Runs $7.088 + judge $1.768 = $8.857

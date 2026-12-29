@@ -13,12 +13,12 @@ import json, pathlib, sys, time
 import anthropic
 
 HERE = pathlib.Path(__file__).resolve().parent
-RAW, OUT, DATA = HERE / "raw", HERE / "out", HERE / "data"
+RAW, OUT, DATA = HERE / "raw-5.6", HERE / "out-5.6", HERE / "data"  # the 5.5 round: raw/, out/
 
-PRICES = {"claude-haiku-5-5": (0.10, 0.50), "claude-sonnet-5-5": (2.0, 10.0), "claude-opus-5-5": (4.0, 20.0)}
-CACHE_READ = {"claude-haiku-5-5": 0.10, "claude-sonnet-5-5": 0.05, "claude-opus-5-5": 0.05}
-CONFIGS = {"haiku-high": ("claude-haiku-5-5", "high"), "sonnet-high": ("claude-sonnet-5-5", "high"),
-           "opus-medium": ("claude-opus-5-5", "medium")}
+PRICES = {"claude-haiku-5-5": (0.10, 0.50), "claude-sonnet-5-6": (2.0, 10.0), "claude-opus-5-6": (4.0, 20.0)}
+CACHE_READ = {"claude-haiku-5-5": 0.10, "claude-sonnet-5-6": 0.05, "claude-opus-5-6": 0.05}
+CONFIGS = {"haiku-high": ("claude-haiku-5-5", "high"), "sonnet-high": ("claude-sonnet-5-6", "high"),
+           "opus-medium": ("claude-opus-5-6", "medium")}
 TOOL = {"type": "code_execution_20260521", "name": "code_execution"}
 
 ANALYZE = """`api-runs.csv` (in your container) logs every API call of two trials: one row per run, with its trial,
@@ -59,8 +59,15 @@ grid, not a wall of text); 4 cost of the same job across ways of running it; 5 w
 Then render the slides to images (one PNG per slide, or a PDF) with whatever the sandbox offers, look at them,
 fix any layout problem you see, and save the final renders next to the deck."""
 
+# The same deck, looking only at small files: viewing an image in the sandbox costs about one token per base64 character
+# of the file (viewcost.py), so the size of the render decides the price of the job.
+PPTX_SMALL = PPTX + """
+
+Before you view any image, make a small copy of it and view only that: a JPEG at most 1000 px wide, under 40 KB
+(check the size with stat). Never view a PNG. The final renders you save can stay full size."""
+
 JOBS = {"analyze": (ANALYZE, "api-runs.csv", None), "xlsx": (XLSX, "api-runs.csv", "xlsx"),
-        "pptx": (PPTX, "trials.md", "pptx")}
+        "pptx": (PPTX, "trials.md", "pptx"), "pptxsmall": (PPTX_SMALL, "trials.md", "pptx")}
 
 
 def client():
@@ -111,7 +118,7 @@ def run(job, cfg):
     messages = [{"role": "user", "content": [{"type": "text", "text": prompt},
                                              {"type": "container_upload", "file_id": fid}]}]
     container = {"skills": [{"type": "anthropic", "skill_id": skill, "version": "latest"}]} if skill else None
-    params = dict(model=model, max_tokens=32000, output_config={"effort": effort}, tools=[TOOL],
+    params = dict(model=model, max_tokens=64000, output_config={"effort": effort}, tools=[TOOL],
                   cache_control={"type": "ephemeral"})
     responses = []
     t0 = time.monotonic()

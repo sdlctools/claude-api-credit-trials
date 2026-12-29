@@ -1,0 +1,72 @@
+B sonnet-low r2 end_turn in 25785 out 6113 44.12s $0.1127
+B sonnet-low r0 end_turn in 25785 out 6472 46.84s $0.1163
+B sonnet-low r1 end_turn in 25785 out 6425 47.07s $0.1158
+B opus-high r0 end_turn in 25785 out 11881 105.02s $0.3408
+B opus-high r1 end_turn in 25785 out 12969 113.97s $0.3625
+B opus-high r2 end_turn in 25785 out 13605 123.61s $0.3752
+B sonnet-high r0 end_turn in 25785 out 12630 83.06s $0.1779
+B sonnet-high r2 end_turn in 25785 out 16168 106.93s $0.2132
+B sonnet-high r1 end_turn in 25785 out 16459 109.47s $0.2162
+B opus-medium r0 end_turn in 25785 out 9136 82.68s $0.2859
+B opus-medium r1 end_turn in 25785 out 9924 90.07s $0.3016
+B opus-medium r2 end_turn in 25785 out 11122 100.54s $0.3256
+merge A opus-medium: end_turn in 12960 out 5255 47.6s $0.1569, 16 items
+merge B opus-medium: end_turn in 34782 out 7273 65.05s $0.2846, 21 items
+run/A/opus-high-r0               .xxxx items 9 matched 5 $0.0205
+run/A/opus-high-r1               xxxxx items 8 matched 6 $0.0131
+run/A/opus-high-r2               xxxxx items 7 matched 5 $0.0131
+run/A/sonnet-low-r0              xxxxx items 8 matched 5 $0.0149
+run/A/sonnet-low-r1              xxxxx items 8 matched 5 $0.0124
+run/A/sonnet-low-r2              xxxxx items 9 matched 5 $0.0136
+run/B/opus-high-r0               xxxxxxxxx items 12 matched 9 $0.0235
+run/B/opus-high-r1               xxxxxxx.x items 12 matched 8 $0.0223
+run/B/opus-high-r2               xxxxxxx.x items 12 matched 8 $0.0230
+run/B/opus-medium-r0             xxxxxxxxx items 12 matched 9 $0.0233
+run/B/opus-medium-r1             x.xxxxxxx items 12 matched 8 $0.0220
+run/B/opus-medium-r2             xxxxxxx.x items 12 matched 8 $0.0213
+run/B/sonnet-high-r0             xxxxx.x.x items 12 matched 7 $0.0220
+run/B/sonnet-high-r1             xxxxxx..x items 12 matched 7 $0.0209
+run/B/sonnet-high-r2             x.xxx.x.x items 12 matched 6 $0.0223
+run/B/sonnet-low-r0              x.xxx.x.x items 12 matched 6 $0.0218
+run/B/sonnet-low-r1              x.xxxxx.x items 12 matched 7 $0.0216
+run/B/sonnet-low-r2              x.x.xxx.x items 11 matched 6 $0.0215
+merge/A/opus-medium              xxxxx items 16 matched 5 $0.0234
+merge/B/opus-medium              xxxxxxxxx items 21 matched 9 $0.0285
+run/B/opus-high-r0           items 12: key 9, other known 1, none 2, distinct known 10  $0.0380
+run/B/opus-high-r1           items 12: key 8, other known 2, none 2, distinct known 10  $0.0381
+run/B/opus-high-r2           items 12: key 8, other known 3, none 1, distinct known 11  $0.0341
+run/B/sonnet-high-r0         items 12: key 7, other known 2, none 3, distinct known 9  $0.0333
+run/B/sonnet-high-r1         items 12: key 7, other known 3, none 2, distinct known 10  $0.0328
+run/B/sonnet-high-r2         items 12: key 6, other known 2, none 4, distinct known 8  $0.0371
+run/B/sonnet-low-r0          items 12: key 6, other known 3, none 3, distinct known 9  $0.0372
+run/B/sonnet-low-r1          items 12: key 6, other known 3, none 3, distinct known 9  $0.0325
+run/B/sonnet-low-r2          items 11: key 6, other known 3, none 2, distinct known 9  $0.0374
+merge/B/opus-medium          items 21: key 9, other known 3, none 9, distinct known 12  $0.0388
+
+## Review A
+haiku-high  single runs: 4  recall [0.8, 1.0, 0.8, 0.6] mean 0.80  mean cost $0.0084  patterns ['.xxxx', 'xxxxx', '.xxxx', '.x.xx']
+opus-high   single runs: 3  recall [0.8, 1.0, 1.0] mean 0.93  mean cost $0.1437  patterns ['.xxxx', 'xxxxx', 'xxxxx']
+sonnet-low  single runs: 3  recall [1.0, 1.0, 1.0] mean 1.00  mean cost $0.0580  patterns ['xxxxx', 'xxxxx', 'xxxxx']
+  union of 1 Haiku runs: mean recall 0.80, all found in 25% of 4 subsets, cost $0.0084
+  union of 2 Haiku runs: mean recall 0.90, all found in 50% of 6 subsets, cost $0.0167
+  union of 3 Haiku runs: mean recall 0.95, all found in 75% of 4 subsets, cost $0.0251
+  union of 4 Haiku runs: mean recall 1.00, all found in 100% of 1 subsets, cost $0.0335
+  merged by haiku-high : recall 1.00 xxxxx items 17 matched 5  merge $0.0050, pipeline $0.0385
+  merged by opus-medium: recall 1.00 xxxxx items 16 matched 5  merge $0.1569, pipeline $0.1904
+  judge cost $0.1963
+
+## Review B
+haiku-high  single runs: 6  recall [0.78, 0.67, 0.56, 0.56, 0.56, 0.56] mean 0.61  mean cost $0.0240  patterns ['xxxxx.xx.', 'xxx.xxx..', '.xx.x.x.x', 'x.x.x.x.x', 'xxx.x.x..', '.xx.x.xx.']
+opus-high   single runs: 3  recall [1.0, 0.89, 0.89] mean 0.93  mean cost $0.3595  patterns ['xxxxxxxxx', 'xxxxxxx.x', 'xxxxxxx.x']
+sonnet-low  single runs: 3  recall [0.67, 0.78, 0.67] mean 0.70  mean cost $0.1149  patterns ['x.xxx.x.x', 'x.xxxxx.x', 'x.x.xxx.x']
+sonnet-high single runs: 3  recall [0.78, 0.78, 0.67] mean 0.74  mean cost $0.2024  patterns ['xxxxx.x.x', 'xxxxxx..x', 'x.xxx.x.x']
+opus-medium single runs: 3  recall [1.0, 0.89, 0.89] mean 0.93  mean cost $0.3044  patterns ['xxxxxxxxx', 'x.xxxxxxx', 'xxxxxxx.x']
+  union of 1 Haiku runs: mean recall 0.61, all found in 0% of 6 subsets, cost $0.0240
+  union of 2 Haiku runs: mean recall 0.76, all found in 0% of 15 subsets, cost $0.0480
+  union of 3 Haiku runs: mean recall 0.84, all found in 10% of 20 subsets, cost $0.0720
+  union of 4 Haiku runs: mean recall 0.91, all found in 33% of 15 subsets, cost $0.0960
+  union of 5 Haiku runs: mean recall 0.96, all found in 67% of 6 subsets, cost $0.1200
+  union of 6 Haiku runs: mean recall 1.00, all found in 100% of 1 subsets, cost $0.1440
+  merged by haiku-high : recall 1.00 xxxxxxxxx items 21 matched 9  merge $0.0081, pipeline $0.1521
+  merged by opus-medium: recall 1.00 xxxxxxxxx items 21 matched 9  merge $0.2846, pipeline $0.4286
+  judge cost $0.4313
