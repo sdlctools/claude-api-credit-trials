@@ -96,6 +96,9 @@ const dateOf = (folder, markdown) => {
   return new Date().toISOString().slice(0, 10);
 };
 
+/** The day a trial last changed in substance: its README's `<!-- updated: YYYY-MM-DD -->` line, if it has one. */
+const updatedOf = (markdown) => /^<!--\s*updated:\s*(\d{4}-\d{2}-\d{2})\s*-->\s*$/m.exec(markdown)?.[1];
+
 /** Where a link in folder/README.md should go on the site, or undefined to drop the link. */
 const linkTarget = (href, folder, tracked) => {
   if (/^[a-z][a-z0-9+.-]*:/i.test(href) || href.startsWith("#")) return href;
@@ -265,12 +268,14 @@ export function syncTrials() {
     const summary = summaries.get(folder) ?? titleOf(heading);
     const hasCover = existsSync(join(REPO, folder, "cover.png"));
     const tags = COVERS[folder]?.tags ?? [];
+    const updated = updatedOf(markdown);
     const frontmatter = [
       "---",
       `title: ${JSON.stringify(`${folder.slice(0, 2)} — ${titleOf(heading)}`)}`,
       `summary: ${JSON.stringify(summary)}`,
       `order: ${Number(folder.slice(0, 2)) + 1}`,
       `date: ${dateOf(folder, markdown)}`,
+      ...(updated !== undefined ? [`updated: ${updated}`] : []),
       ...(tags.length > 0 ? [`tags: [${tags.join(", ")}]`] : []),
       // Its cover (`covers.mjs`): over its text, on its card and as its share image.
       ...(hasCover ? [`image: ./${folder}--cover.png`, `imageAlt: ${JSON.stringify(coverAlt(folder))}`] : []),
