@@ -1,5 +1,15 @@
 <!-- date: 2026-12-05 -->
+<!-- updated: 2026-12-29 -->
 # Trial 16: fast mode on Opus 5.5
+
+Run 2026-12-05. **Checked again 2026-12-29: Opus 5.6 has no fast mode on the Claude API**, so there was nothing to repeat,
+and the measurements below stay Opus 5.5's.
+
+> `speed: "fast"` on `claude-opus-5-6` returns a 400: *"'claude-opus-5-6' does not support the `speed` parameter. This feature
+> is only available on supported models."* ([raw](raw-5.6/probe-opus-5-6-fast.txt)). The
+> [docs](https://platform.claude.com/docs/en/build-with-claude/fast-mode) list Opus 5.6's fast mode only on Google Cloud. On
+> the Claude API it's Fable 5.2, Mythos 5.2 and Opus 5.5 (Opus 5 as a research preview). If a person waits on every answer
+> and you need the speed, keep that route on Opus 5.5.
 
 **Question.** Opus 5.5 has a fast mode at twice the price per token. How much faster is it on our org, what does a
 job really cost with it, does it work in `claude -p`, and is it worth it for anything we plan?
@@ -123,7 +133,7 @@ matches the docs ("Requests at different speeds do not share cached prefixes").
 
 ## Findings
 
-1. **Fast mode is open to our org as is:** `speed: "fast"`, no header, no access request, and a separate limit of
+1. **Fast mode is open to our org as is, on Opus 5.5:** `speed: "fast"`, no header, no access request, and a separate limit of
    800K input and 160K output tokens a minute. `usage.speed` reports which speed ran. Check it, because a fast
    request over the limit returns a 429 instead of falling back by itself (the SDK retries twice by default).
 2. **It is 2.8× faster at writing tokens and costs exactly 2× per token**, cache included (Billing confirmed it).
@@ -148,4 +158,4 @@ assumed, and each fast one cost ~$0.21. Total spent: $59.39 of $100.
 
 - Still open: what happens when the credit reaches $0, and hand-driven multi-step sessions (`claude -p --resume`
   turn by turn, or an Agent SDK chat loop).
-- About $40 of that month's credit was left at this point.
+- Fast mode on Opus 5.6, if it comes to the Claude API: the probe is one request.

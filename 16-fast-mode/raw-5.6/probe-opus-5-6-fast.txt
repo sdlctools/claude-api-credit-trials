@@ -1,0 +1,9 @@
+POST "https://api.anthropic.com/v1/messages": 400 Bad Request
+{
+  "type": "error",
+  "error": {
+    "type": "invalid_request_error",
+    "message": "'claude-opus-5-6' does not support the `speed` parameter. This feature is only available on supported models."
+  },
+  "request_id": "req_011CiV3sfQpPsM6QaoHmdh1k"
+}

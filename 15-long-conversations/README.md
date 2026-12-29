@@ -1,18 +1,22 @@
 <!-- date: 2026-12-05 -->
+<!-- updated: 2026-12-29 -->
 # Trial 15: long conversations
+
+First run 2026-12-05; the two Opus arms repeated 2026-12-29 on Opus 5.6. The Haiku 5.5 arms are the first run's: that
+model hasn't changed.
 
 **Question.** Most of the remaining credit will go to long multi-turn runs (code fixes like trial 06's). What does a turn
 cost as a session grows, and what do prompt caching, message threads and compaction change?
 
 **Short answer.** **Caching is what matters: it makes a long session 7–9× cheaper.** Without it every turn pays
-again for the whole history at full input price, so cost grows with the square of the length. A 35-turn Opus 5.5
+again for the whole history at full input price, so cost grows with the square of the length. A 35-turn Opus 5.6
 session that grew to 76K tokens cost **$0.62 cached**; the same tokens at the full input price would have been
-**$5.46**. With the cache, a turn costs about what its new content costs to write (1.25× input) plus 5% of the
+**$5.47**. Opus 5.5 had cost the same to the cent: with short answers, what you pay for is the context. With the cache, a turn costs about what its new content costs to write (1.25× input) plus 5% of the
 history, so the late turns cost ~$0.027 each on Opus, against ~$0.30 uncached.
 **Message threads don't change price or speed** at this size: requests shrank from 152 KB to 4 KB, but time to
 first byte was the same (1.29 s against 1.28 s). They don't help us.
 **Compaction cuts the late turns by a third to a half and forgets details.** One on-demand compaction at 50K tokens
-cost about one turn ($0.027 on Opus) and saved 13% over the 35 turns. Decisions noted in the conversation
+cost a little more than one turn ($0.033 on Opus 5.6) and saved about 11% over the 35 turns. Decisions noted in the conversation
 survived the summary (4 of 4), but a fact from a raw excerpt 15 turns back didn't (0 of 2 arms). **Threshold
 compaction lost the question it fired on**: the turn that crossed 50K came back with "Ready for the next
 excerpt." instead of an answer.
@@ -23,9 +27,11 @@ with the same prefix read each other's entries.
 
 | 35 turns, ~2.2K new tokens a turn, 76K at the end | Cost | Late turn (31–35) | Correct (35) | Recall (6) |
 | ------------------------------------------------- | ---- | ----------------- | ------------ | ---------- |
-| Opus 5.5, cached                                   | **$0.622** | $0.025 | 35 | 6 |
+| **Opus 5.6**, cached                               | **$0.622** | $0.025 | 35 | 6 |
+| **Opus 5.6**, cached + on-demand compaction at 50K | ~$0.55 (measured $0.488, see the caveat) | $0.015 | 34 | 5 |
+| **Opus 5.6**, uncached (same tokens at list price) | $5.47 (computed) | ~$0.29 | | |
+| Opus 5.5, cached                                   | $0.622 | $0.025 | 35 | 6 |
 | Opus 5.5, cached + on-demand compaction at 50K     | $0.542 | $0.015 | 34 | 5 |
-| Opus 5.5, uncached (same tokens at list price)     | $5.46 (computed) | ~$0.29 | | |
 | Haiku 5.5, uncached                                | $0.137 | $0.0072 | 35 | 6 |
 | Haiku 5.5, cached                                  | **$0.021** | $0.0010 | 35 | 6 |
 | Haiku 5.5, cached, message thread                  | $0.021 | $0.0010 | 35 | 6 |
@@ -55,7 +61,9 @@ with the same prefix read each other's entries.
     API accepts: a 4K trigger in the pilot got a 400 "trigger.value must be at least 50000").
   - `h-gap5m`, `h-gap1h`, `h-threadgap`: 20 turns, a 6-minute pause, 15 more: with the 5-minute cache, with a
     1-hour cache (`ttl: "1h"`), and with a thread.
-  - `o-cache`, `o-od`: Opus 5.5, cached, and cached with on-demand compaction.
+  - `o-cache`, `o-od`: Opus, cached, and cached with on-demand compaction. Run on Opus 5.5 in the first round
+    ([`raw/`](raw/)) and on Opus 5.6 in the second ([`raw-5.6/`](raw-5.6/)). The compaction request got `max_tokens`
+    16,000 on Opus 5.6 (8,000 before), as its migration guide asks: its summaries are longer.
 - Cost from `usage` (summing `usage.iterations`, where compaction steps appear) at list prices: Haiku $0.10 /
   $0.50, writes $0.125 (5 min) or $0.20 (1 h), reads $0.01; Opus $4 / $20, writes $5 / $8, reads $0.20.
 
@@ -82,17 +90,25 @@ cd 15-long-conversations
 | h-gap5m | 35/35 | 6 | 0.0212 | 0.0012 | 0.0052 | 0.0098 | 0.0049 | – | 75,890 | 1.37 | |
 | h-gap1h | 35/35 | 6 | 0.0307 | 0.0070 | 0.0079 | 0.0101 | 0.0057 | – | 75,705 | 1.27 | |
 | h-threadgap | 35/35 | 6 | 0.0234 | 0.0027 | 0.0059 | 0.0098 | 0.0049 | – | 75,837 | 1.39 | 1 (after the pause) |
-| **o-cache** | 35/35 | 6 | **0.6222** | 0.1088 | 0.1722 | 0.2156 | 0.1256 | – | 75,705 | 0.84 | |
-| **o-od** | 34/35 | 5 | **0.5419** | 0.1088 | 0.1722 | 0.1586 | 0.0752 | 0.0270 | 24,674 | 0.85 | |
+| o-cache, Opus 5.5 | 35/35 | 6 | 0.6222 | 0.1088 | 0.1722 | 0.2156 | 0.1256 | – | 75,705 | 0.84 | |
+| o-od, Opus 5.5 | 34/35 | 5 | 0.5419 | 0.1088 | 0.1722 | 0.1586 | 0.0752 | 0.0270 | 24,674 | 0.85 | |
+| **o-cache, Opus 5.6** | 35/35 | 6 | **0.6218** | 0.1301 | 0.1518 | 0.2158 | 0.1241 | – | 75,773 | 0.78 | |
+| **o-od, Opus 5.6** | 34/35 | 5 | **0.4880** | 0.1092 | 0.1517 | 0.1184 | 0.0752 | 0.0334 | 24,904 | 0.94 | |
 
-The pilot (4 turns of `h-thread`, `h-od`, `o-od`; `h-thr` got the 400) cost $0.058. **Total $1.509.**
+The pilot (4 turns of `h-thread`, `h-od`, `o-od`; `h-thr` got the 400) cost $0.058. **First round $1.509, second $1.110.**
 
 **Caveat: the Haiku arms shared their cache.** All Haiku arms send the same prefix, ran at the same time, and the
 cache is keyed by content, not by session: `h-gap5m`'s turn 5 read 10,899 tokens that `h-gap1h` had just written
 with a 1-hour TTL, and the pilot had warmed turn 1 for everyone. So the cached Haiku arms' totals are a little low
 and differ by chance (`h-gap5m` $0.0012 for turns 1–10 against `h-cache` $0.0022); the uncached arm and the
-comparisons between cached and uncached are unaffected. The two Opus arms ran in lockstep and both wrote every
+comparisons between cached and uncached are unaffected. The two Opus 5.5 arms ran in lockstep and both wrote every
 turn (checked per turn), so they're comparable.
+
+**The same thing happened between the two Opus 5.6 arms,** which send identical requests up to the compaction at turn 24.
+On turns 5, 6 and 19–24 `o-od` read what `o-cache` had just written, and on turns 15 and 16 it was the other way round. So
+the measured totals ($0.622 and $0.488) overstate the saving. From turn 24's compaction on, where the arms really differ,
+`o-od` cost $0.187 against $0.259: **$0.071 saved, about 11%** of the session. With `o-cache`'s cost for the shared turns,
+`o-od` comes to about $0.55.
 
 The gap arms around the 6-minute pause (Haiku):
 
@@ -105,15 +121,15 @@ The gap arms around the 6-minute pause (Haiku):
 Without the other arm's entry, turn 21 would have rewritten all 45.6K tokens: $0.0057 on Haiku, **$0.23 on Opus**
 instead of ~$0.02.
 
-Per turn, Opus 5.5 cached (`o-cache`), late in the session (turn 35: 2,165 tokens written, 73,764 read):
-2,165 × $5/M = $0.0108 to write the new turn, 73,764 × $0.20/M = $0.0148 to read the history, 8 output tokens.
-Over the whole session the cache writes cost $0.356, the reads $0.258 and the output $0.007. The pilot had warmed
-the first 2.2K tokens, so turn 1 read rather than wrote; that shifts about a cent.
+Per turn, Opus 5.6 cached (`o-cache`), late in the session (turn 35: 2,165 tokens written, 73,604 read):
+2,165 × $5/M = $0.0108 to write the new turn, 73,604 × $0.20/M = $0.0147 to read the history, 8 output tokens.
+Over the whole session the cache writes cost $0.357, the reads $0.259 and the output $0.005. Opus 5.5's split was the same
+within a tenth of a cent, bar the output.
 
 ## Findings
 
 1. **Caching is the lever, and it's free to turn on.** Without the cache, turn *n* pays for all *n* turns again,
-   so a session costs ~n²/2 turns' worth of input: Haiku $0.137 for the 35 turns, Opus would be $5.46. With
+   so a session costs ~n²/2 turns' worth of input: Haiku $0.137 for the 35 turns, Opus would be $5.47. With
    top-level `cache_control` each turn pays 1.25× for its new content and 5% (Opus) or 10% (Haiku) for the rest:
    6.7× cheaper on Haiku (measured on both arms), 8.8× on Opus. Claude Code (`claude -p`) does this by itself;
    our own API loops must set it (they all have since trial 10).
@@ -129,13 +145,18 @@ the first 2.2K tokens, so turn 1 read rather than wrote; that shifts about a cen
 4. **What cuts the time to the first token is a smaller context.** After compaction, Haiku's first event came in
    0.66 s against 1.28 s for the full 76K context. Opus stayed at ~0.85 s either way.
 5. **On-demand compaction pays off only in long sessions, and it forgets details.** The compaction request reads
-   the cached history (51.9K tokens read, 854 output tokens on Haiku; $0.027 on Opus, about one turn). After it, a
-   turn on Opus cost $0.013–0.018 instead of $0.021–0.027. Over 35 turns it saved 13% ($0.54 vs $0.62); a session
-   that compacts once and then runs much longer saves more. The summary (1.6–1.7K characters) kept the task rules,
+   the cached history (51.9K tokens read; 854 output tokens on Haiku, 817 on Opus 5.5, 1,121 on Opus 5.6; $0.033 on Opus
+   5.6). After it, a turn on Opus cost $0.012–0.018 instead of $0.021–0.026. Over 35 turns it saved 13% on Opus 5.5 and
+   about 11% on 5.6; a session that compacts once and then runs much longer saves more. The summary (1.6–1.7K characters,
+   2.3K on Opus 5.6) kept the task rules,
    every decision, the log format and each turn's question and answer, but no raw excerpt: the recall of an order
    id from turn 20's excerpt failed in both compaction arms ("Not available: only Ines Moreau's order…"), and
    succeeded in every arm without compaction. Turn 34's recall passed everywhere, but by luck: the customer drawn
    was the one turn 3 had asked about, so its answer was in the summary.
+   **Opus 5.6's summary also held a rule we never wrote.** It listed a "time estimates" instruction as part of the task,
+   and said a figure from "the system prompt" had been left out. Our system prompt has nothing of the kind, so the model
+   was summarizing text it had been given from somewhere else. It did no harm here, but it's a good reason not to show a
+   compaction summary to end users.
 6. **Threshold compaction summarized the question it fired on.** On the turn that crossed 50K, the API summarized
    the whole input, the new excerpt and question included, then answered from the summary alone: "Ready for the
    next excerpt." (1 of 35 answers lost). The docs offer `pause_after_compaction` to reinsert recent turns; without
@@ -151,7 +172,7 @@ the first 2.2K tokens, so turn 1 read rather than wrote; that shifts about a cen
    the same prefix, a 1-hour entry serves a 5-minute request, and the lookup found an entry 8 turns back from the
    breakpoint. Parallel runs over the same repo prompt share their prefix cache; only the first pays to write it
    (trial 14's warm-up rule).
-8. **What this means for code fix runs like trial 06's** (`claude -p` on Opus 5.5): Claude Code caches by itself, so the
+8. **What this means for code fix runs like trial 06's** (`claude -p` on Opus): Claude Code caches by itself, so the
    per-turn cost is what each tool result adds (written once at 1.25×) plus 5% of the session for every later
    turn. Keep tool output small (targeted reads and test output, not whole files and full logs), run one finding
    per session instead of a long session that carries every earlier finding's context, and keep a session
@@ -160,7 +181,7 @@ the first 2.2K tokens, so turn 1 read rather than wrote; that shifts about a cen
 ```mermaid
 flowchart TD
   A[Long session] --> B{Cache on?}
-  B -->|no| C[Every turn re-pays the whole history<br/>cost grows with turns²<br/>Opus 35 turns: $5.46]
+  B -->|no| C[Every turn re-pays the whole history<br/>cost grows with turns²<br/>Opus 35 turns: $5.47]
   B -->|yes| D[Each turn: new content × 1.25<br/>+ history × 5%<br/>Opus 35 turns: $0.62]
   D --> E{Pause > 5 min?}
   E -->|yes| F[Next turn rewrites the whole history]

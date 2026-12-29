@@ -18,12 +18,12 @@ import json, pathlib, random, sys, threading, time
 import anthropic
 
 HERE = pathlib.Path(__file__).resolve().parent
-RAW = HERE / "raw"
+RAW = HERE / "raw-5.6"  # the 5.5 round (and the Haiku arms) are in raw/
 BUDGET = 3.50  # $ for the whole trial (estimate $1-3)
 TURNS = 35
 # $ per 1M tokens: input, output, cache write 5m, cache write 1h, cache read
 PRICES = {"claude-haiku-5-5": (0.10, 0.50, 0.125, 0.20, 0.01),  # read 10% on Haiku (trial 14)
-          "claude-opus-5-5": (4.00, 20.00, 5.00, 8.00, 0.20)}   # read 5% on Opus 5.5 (trials 02/05/06)
+          "claude-opus-5-6": (4.00, 20.00, 5.00, 8.00, 0.20)}   # read 5% on Opus
 B_THREAD, B_OD, B_THR = "message-threads-2026-08-12", "compact-2026-09-04", "compact-2026-01-12"
 
 ARMS = {
@@ -37,8 +37,8 @@ ARMS = {
     "h-gap5m":    dict(model="claude-haiku-5-5", cache="5m", pause=360, pause_at=21),
     "h-gap1h":    dict(model="claude-haiku-5-5", cache="1h", pause=360, pause_at=21),
     "h-threadgap": dict(model="claude-haiku-5-5", cache="5m", thread=True, pause=360, pause_at=21),
-    "o-cache":    dict(model="claude-opus-5-5", cache="5m"),
-    "o-od":       dict(model="claude-opus-5-5", cache="5m", compaction="od"),
+    "o-cache":    dict(model="claude-opus-5-6", cache="5m"),
+    "o-od":       dict(model="claude-opus-5-6", cache="5m", compaction="od"),
 }
 COMPACT_AT = 50_000  # context tokens; also the smallest trigger threshold compaction accepts
 
@@ -214,7 +214,7 @@ def run_arm(name):
             ctx = sum(u.get(k) or 0 for k in ("input_tokens", "output_tokens", "cache_read_input_tokens",
                                               "cache_creation_input_tokens"))
             if ctx > COMPACT_AT:
-                kw = dict(base, max_tokens=8000, system=SYSTEM, messages=history, compaction={"type": "summarize"})
+                kw = dict(base, max_tokens=16000, system=SYSTEM, messages=history, compaction={"type": "summarize"})
                 try:
                     msg, rec = call("compaction", t, kw)
                 except anthropic.BadRequestError as e:  # in case cache_control isn't accepted with compaction
