@@ -1,0 +1,122 @@
+{
+ "id": "sesn_01N2wgjW6qKcjQh2s4BQnWT5",
+ "agent": {
+  "id": "agent_01X54pdoL5HJ1VyfHL44TP2W",
+  "description": null,
+  "execution_identity": {
+   "type": "service_account"
+  },
+  "mcp_servers": [],
+  "model": {
+   "id": "claude-opus-5-6",
+   "effort": {
+    "type": "medium"
+   },
+   "inference_geo": null,
+   "speed": "standard"
+  },
+  "multiagent": null,
+  "name": "usingapi-t07-bugfixer-5-6",
+  "skills": [],
+  "system": "You fix small Python bugs in the sandbox. Be brief.",
+  "tools": [
+   {
+    "configs": [
+     {
+      "enabled": false,
+      "name": "web_fetch",
+      "permission_policy": {
+       "type": "always_allow"
+      },
+      "type": "web_fetch",
+      "url_sources": null,
+      "allowed_domains": null,
+      "blocked_domains": null,
+      "max_content_tokens": null
+     },
+     {
+      "enabled": false,
+      "name": "web_search",
+      "permission_policy": {
+       "type": "always_allow"
+      },
+      "type": "web_search",
+      "allowed_domains": null,
+      "blocked_domains": null,
+      "user_location": null
+     }
+    ],
+    "default_config": {
+     "enabled": true,
+     "permission_policy": {
+      "type": "always_allow"
+     }
+    },
+    "type": "agent_toolset_20260401"
+   }
+  ],
+  "type": "agent",
+  "version": 1
+ },
+ "archived_at": null,
+ "async_tools": {
+  "type": "disabled"
+ },
+ "budget": {
+  "max_list_cost": {
+   "amount": "100",
+   "currency": "USD"
+  },
+  "type": "limit"
+ },
+ "created_at": "2026-12-29T00:15:06.964441Z",
+ "environment_id": "env_01K5zaA5uXYuuFn5FtgwDX64",
+ "metadata": {},
+ "outcome_evaluations": [],
+ "resources": [
+  {
+   "id": "sesrsc_01MGVGxV4PZq22K2YBNAnfxD",
+   "created_at": "2026-12-29T00:15:06.963118Z",
+   "file_id": "file_01SjzuKHjuu5yTLZKqYuidud",
+   "mount_path": "/mnt/session/uploads/stats.py",
+   "type": "file",
+   "updated_at": "2026-12-29T00:15:06.963118Z"
+  },
+  {
+   "id": "sesrsc_017mxNPsbJNEkxRBwswVzxzE",
+   "created_at": "2026-12-29T00:15:06.963118Z",
+   "file_id": "file_01YC7zPSv7119GHJ7fp7CiXG",
+   "mount_path": "/mnt/session/uploads/test_stats.py",
+   "type": "file",
+   "updated_at": "2026-12-29T00:15:06.963118Z"
+  }
+ ],
+ "stats": {
+  "active_seconds": 17.05,
+  "duration_seconds": 374.751604772
+ },
+ "status": "idle",
+ "title": "usingapi T07 A",
+ "type": "session",
+ "updated_at": "2026-12-29T00:21:21.503456Z",
+ "usage": {
+  "active_seconds": 17.958,
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 20362
+  },
+  "cache_read_input_tokens": 44780,
+  "input_tokens": 20,
+  "list_cost": {
+   "amount": "14",
+   "currency": "USD"
+  },
+  "output_tokens": 1253,
+  "server_tool_use": {
+   "web_fetch_requests": 0,
+   "web_search_requests": 0
+  }
+ },
+ "vault_ids": [],
+ "deployment_id": null
+}

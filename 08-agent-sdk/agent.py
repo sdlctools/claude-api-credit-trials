@@ -14,9 +14,9 @@ from claude_agent_sdk import (AssistantMessage, ClaudeAgentOptions, HookMatcher,
                               create_sdk_mcp_server, query, tool)
 
 HERE = pathlib.Path(__file__).resolve().parent
-RAW = HERE / "raw"
+RAW = HERE / "raw-5.6"  # the 5.5 round: raw/
 TASK = HERE.parent / "02-claude-p" / "task-template"
-MODEL = "claude-opus-5-5"
+MODEL = "claude-opus-5-6"
 
 
 def jsonable(obj):
@@ -126,8 +126,8 @@ async def fix(name, model=MODEL, extra=""):
               "Run them with the run_tests tool. Report the bugs you fixed." + (" " + extra if extra else ""))
     init, result, wall = await run(prompt, opts, name)
     after = subprocess.run([sys.executable, "-I", "-m", "unittest", "-q"], cwd=work, capture_output=True, text=True)
-    (HERE / "outputs" / name).mkdir(parents=True, exist_ok=True)
-    shutil.copy(work / "stats.py", HERE / "outputs" / name / "stats.py")
+    (HERE / "outputs-5.6" / name).mkdir(parents=True, exist_ok=True)
+    shutil.copy(work / "stats.py", HERE / "outputs-5.6" / name / "stats.py")
     tests_unchanged = (work / "test_stats.py").read_text() == (TASK / "test_stats.py").read_text()
     summary(name, init, result, wall, {"events": events, "check_here": {
         "unittest_exit": after.returncode, "tests_unchanged": tests_unchanged}})

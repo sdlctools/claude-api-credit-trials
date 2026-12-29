@@ -14,9 +14,9 @@ import json, pathlib, sys, time
 import anthropic
 
 HERE = pathlib.Path(__file__).resolve().parent
-RAW, OUT, STATE = HERE / "raw", HERE / "outputs", HERE / "state.json"
+RAW, OUT, STATE = HERE / "raw-5.6", HERE / "outputs-5.6", HERE / "state-5.6.json"  # the 5.5 round: raw/, ...
 TASK = HERE.parent / "02-claude-p" / "task-template"
-MODEL = "claude-opus-5-5"
+MODEL = "claude-opus-5-6"
 BUDGET_CENTS = "100"  # hard cap per session: $1.00
 
 TURN1 = ("stats.py and test_stats.py are in /mnt/session/uploads/ (read-only). Copy them to /workspace, fix stats.py "
@@ -40,11 +40,11 @@ def setup():
     if STATE.exists():
         sys.exit(f"{STATE} exists: setup runs once")
     env = client.beta.environments.create(
-        name="usingapi-t07-sandbox",
+        name="usingapi-t07-sandbox-5-6",
         config={"type": "cloud", "networking": {"type": "limited"}},  # no hosts, no package managers
     )
     agent = client.beta.agents.create(
-        name="usingapi-t07-bugfixer",
+        name="usingapi-t07-bugfixer-5-6",
         model={"id": MODEL},
         system="You fix small Python bugs in the sandbox. Be brief.",
         tools=[{
