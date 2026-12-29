@@ -25,7 +25,7 @@ const TOPICS = ["getting-set-up", "batches-and-real-jobs", "agents", "models-and
 const MANAGED_AGENTS = "agents/07-managed-agents";
 const AGENT_SDK = "agents/08-agent-sdk";
 const FIRST_TRIAL = "getting-set-up/00-initial-research";
-const LAST_TRIAL = "scale-and-speed/16-fast-mode";
+const LAST_TRIAL = "agents/17-hand-driven-sessions";
 const SERIES = "series/all-the-trials";
 
 describe("the Blog's registry", () => {
@@ -113,9 +113,9 @@ describe("the Blog's tree", () => {
     // Folders by their `order`: the five topics of trials (10–50), then Writing (90).
     expect(blogFolderContents("").folders.map((f) => f.path)).toEqual([...TOPICS, "writing-an-article"]);
     expect(pathsIn("")).toEqual([]);
-    expect(pathsIn("agents")).toEqual([MANAGED_AGENTS, AGENT_SDK]);
+    expect(pathsIn("agents")).toEqual([MANAGED_AGENTS, AGENT_SDK, LAST_TRIAL]);
     expect(pathsIn("getting-set-up")[0]).toBe(FIRST_TRIAL);
-    expect(pathsIn("scale-and-speed").at(-1)).toBe(LAST_TRIAL);
+    expect(pathsIn("scale-and-speed").at(-1)).toBe("scale-and-speed/16-fast-mode");
     // Pinned by `order`: the guide (10), the components (11), diagrams (12), the editor (15), then the draft (20).
     expect(pathsIn("writing-an-article")).toEqual([GUIDE, COMPONENTS, DIAGRAMS, EDITOR_GUIDE, DRAFT]);
     expect(blogArticleCount("writing-an-article")).toBe(5);
@@ -182,7 +182,7 @@ describe("the Blog's series", () => {
     expect(BLOG_SERIES.map((series) => series.path)).toEqual([SERIES]);
     const [series] = BLOG_SERIES;
     const parts = series.articles.map((article) => article.path);
-    expect(parts).toHaveLength(17);
+    expect(parts).toHaveLength(18);
     expect(parts[0]).toBe(FIRST_TRIAL);
     expect(parts.at(-1)).toBe(LAST_TRIAL);
     // Across folders: every topic of trials has a part in it.
@@ -214,9 +214,9 @@ describe("the Blog's tags", () => {
     const mdx = BLOG_TAGS.find((tag) => tag.name === "mdx")!;
     expect(mdx.path).toBe("tags/mdx");
     expect(mdx.articles.map((a) => a.path)).toEqual([COMPONENTS, EDITOR_GUIDE, GUIDE]);
-    // The trials' tags too: `haiku` is on trials in several topics, `agents` on its topic's two.
+    // The trials' tags too: `haiku` is on trials in several topics, `agents` on its topic's three.
     expect(BLOG_TAGS.find((tag) => tag.name === "haiku")?.articles.map((a) => a.path)).toEqual(expect.arrayContaining([AGENT_SDK, "models-and-tools/09-model-ladder"]));
-    expect(BLOG_TAGS.find((tag) => tag.name === "agents")?.articles.map((a) => a.path).sort()).toEqual([MANAGED_AGENTS, AGENT_SDK]);
+    expect(BLOG_TAGS.find((tag) => tag.name === "agents")?.articles.map((a) => a.path).sort()).toEqual([MANAGED_AGENTS, AGENT_SDK, LAST_TRIAL]);
     // Each tag's articles carry it, newest first (then the folder's order breaks a tie).
     for (const tag of BLOG_TAGS) {
       expect(tag.articles.length, tag.name).toBeGreaterThan(0);

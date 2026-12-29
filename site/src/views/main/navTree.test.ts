@@ -201,14 +201,14 @@ describe("the shipped tree", () => {
     // This site's series is English only: no Hebrew label of its own.
     expect(blog.children![6]).toMatchObject({
       label: { en: "All the trials, in order" },
-      detail: { key: "nav.seriesParts", count: 17 },
+      detail: { key: "nav.seriesParts", count: 18 },
       covers: expect.arrayContaining(["/blog/getting-set-up/00-initial-research", "/blog/agents/08-agent-sdk", "/blog/scale-and-speed/16-fast-mode"]),
     });
     expect(blog.children![6].label).not.toHaveProperty("he");
     const agents = blog.children![2];
     const writing = blog.children![5];
     expect(agents).toMatchObject({ to: "/blog/agents", label: { en: "Agents" } });
-    expect(ids(agents.children)).toEqual(["screen:/blog/agents/07-managed-agents", "screen:/blog/agents/08-agent-sdk"]);
+    expect(ids(agents.children)).toEqual(["screen:/blog/agents/07-managed-agents", "screen:/blog/agents/08-agent-sdk", "screen:/blog/agents/17-hand-driven-sessions"]);
     expect(writing).toMatchObject({ to: "/blog/writing-an-article", label: { en: "Writing", he: "כתיבה" } });
     expect(ids(writing.children)).toEqual([
       "screen:/blog/writing-an-article/guide",

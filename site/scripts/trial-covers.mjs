@@ -19,7 +19,7 @@ export const GROUPS = {
   jobs: { slug: "batches-and-real-jobs", name: "Batches and real jobs", from: "#4c1d95", to: "#7c3aed",
     summary: "The Batch API's half price, then a real job on the credit: a whole codebase reviewed, and its findings fixed headless." },
   agents: { slug: "agents", name: "Agents", from: "#134e4a", to: "#0d9488",
-    summary: "Two ways to run an agent on the credit: Anthropic's hosted Managed Agents, and the Agent SDK on your own machine." },
+    summary: "Agents on the credit: Anthropic's hosted Managed Agents, the Agent SDK in your own code, and a chat you drive by hand." },
   models: { slug: "models-and-tools", name: "Models and tools", from: "#78350f", to: "#d97706",
     summary: "Which model and effort for which job, and what web search, code execution, vision and merged reviews cost." },
   scale: { slug: "scale-and-speed", name: "Scale and speed", from: "#831843", to: "#db2777",
@@ -97,6 +97,21 @@ export const COVERS = {
     caption: "At scale the limit is requests in flight, not tokens; a batch has no cap and costs half" },
   "15-long-conversations": { group: "scale", stat: "7–9×", caption: "cheaper long conversations with prompt caching", tags: ["caching", "opus"] },
   "16-fast-mode": { group: "scale", stat: "2.8×", caption: "faster output from Opus 5.5 in fast mode, for twice the price", tags: ["opus"] },
+  "17-hand-driven-sessions": { group: "agents", tags: ["agents", "headless", "caching", "opus"],
+    flow: { nodes: [{ title: "You", sub: "one message at a time" }, { title: "The chat", sub: "one session, kept" }, { title: "Asks you first", sub: "edits, commands" }, { title: "Your folder", sub: "code, tests, commits" }],
+      links: ["", "", ""], cloud: { from: 1, to: 3, label: "the API credit pays" } },
+    caption: "Work by hand on the credit, message by message; keep the cache for an hour, or every break costs" },
+};
+
+/** The two-digit ranges of some trial folders: "07–08", "05" alone, or "07–08, 17" where a topic skips some. */
+export const rangeOf = (parts) => {
+  const runs = [];
+  for (const number of parts.map((part) => part.slice(0, 2))) {
+    const run = runs.at(-1);
+    if (run !== undefined && Number(run.at(-1)) + 1 === Number(number)) run.push(number);
+    else runs.push([number]);
+  }
+  return runs.map((run) => (run.length === 1 ? run[0] : `${run[0]}–${run.at(-1)}`)).join(", ");
 };
 
 /** The cover's words for a reader who can't see it. */
@@ -131,7 +146,7 @@ export const coverAlt = (folder) => {
 export const SERIES = {
   slug: "all-the-trials",
   name: "All the trials, in order",
-  summary: "Every trial from the first sign-in to fast mode, in the order they ran: each one builds on those before it.",
+  summary: "Every trial from the first sign-in to a session driven by hand, in the order they ran: each one builds on those before it.",
   from: "#0f172a",
   to: "#334155",
 };

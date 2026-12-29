@@ -100,9 +100,9 @@ describe("a page's search", () => {
     const { unmount } = draw("/blog?q=zebra");
     expect(screen.getByRole("status")).toHaveTextContent("No article matches the search");
     unmount();
-    // Both of the Agents topic's trials are tagged opus.
+    // All three of the Agents topic's trials are tagged opus.
     draw("/blog/agents?tag=opus", "agents");
-    expect(found()).toHaveLength(2);
+    expect(found()).toHaveLength(3);
     expect(screen.queryByRole("combobox", { name: /Topic/ })).toBeNull();
   });
 });

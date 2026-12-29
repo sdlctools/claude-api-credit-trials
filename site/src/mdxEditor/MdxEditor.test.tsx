@@ -342,7 +342,7 @@ describe("the MDX editor's Metadata", () => {
     await user.click(await screen.findByRole("option", { name: "writing-an-article/guide" }));
     await user.click(screen.getByRole("button", { name: "YAML" }));
     // Added at the end, after the series' last part.
-    expect((screen.getByRole("textbox", { name: "Metadata YAML" }) as HTMLTextAreaElement).value).toMatch(/articles:\n {2}- getting-set-up\/00-initial-research\n( {2}- .+\n)+ {2}- scale-and-speed\/16-fast-mode\n {2}- writing-an-article\/guide\n/);
+    expect((screen.getByRole("textbox", { name: "Metadata YAML" }) as HTMLTextAreaElement).value).toMatch(/articles:\n {2}- getting-set-up\/00-initial-research\n( {2}- .+\n)+ {2}- agents\/17-hand-driven-sessions\n {2}- writing-an-article\/guide\n/);
   });
 
   it("suggests the tags in use, and takes a new one", async () => {

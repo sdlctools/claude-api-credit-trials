@@ -58,7 +58,7 @@ describe("blogPageMeta", () => {
     // This site's series is English only: under Hebrew, its English words.
     expect(blogPageMeta("series/all-the-trials", "he")).toEqual({
       kind: "series", path: "series/all-the-trials", title: "All the trials, in order",
-      description: "Every trial from the first sign-in to fast mode, in the order they ran: each one builds on those before it.",
+      description: "Every trial from the first sign-in to a session driven by hand, in the order they ran: each one builds on those before it.",
       image: "series/all-the-trials.png", imageAlt: expect.stringMatching(/^The series All the trials/), languages: ["en"],
     });
     expect(blogPageMeta("series", "en")).toMatchObject({ kind: "series", path: "series", title: "Series", description: "The trials as one reading path, in the order they ran." });

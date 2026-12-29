@@ -122,7 +122,7 @@ describe("the docs' sidebar", () => {
     const topics = within(nav()).getByRole("list", { name: "Topics" });
     expect(within(topics).getAllByRole("link").map((row) => row.textContent)).toEqual(["Getting set up", "Batches and real jobs", "Agents", "Models and tools", "Scale and speed", "Writing"]);
     const series = within(nav()).getByRole("list", { name: "Series" });
-    expect(within(series).getAllByRole("link").map((row) => row.textContent)).toEqual(["All the trials, in order17 parts, in order"]);
+    expect(within(series).getAllByRole("link").map((row) => row.textContent)).toEqual(["All the trials, in order18 parts, in order"]);
     expect(within(nav()).queryByRole("link", { name: "Tags" })).toBeNull();
     await expectNoAxeViolations(nav());
   });

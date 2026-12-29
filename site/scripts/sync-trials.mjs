@@ -20,7 +20,7 @@ import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync,
 import { basename, join, posix } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { COVERS, GROUPS, SERIES, coverAlt } from "./trial-covers.mjs";
+import { COVERS, GROUPS, SERIES, coverAlt, rangeOf } from "./trial-covers.mjs";
 
 const SITE = fileURLToPath(new URL("..", import.meta.url));
 const REPO = join(SITE, "..");
@@ -192,9 +192,6 @@ const writeIfChanged = (file, text) => {
 const copyIfChanged = (from, to) => {
   if (!existsSync(to) || !readFileSync(to).equals(readFileSync(from))) copyFileSync(from, to);
 };
-
-/** The two-digit range of some trial folders: "07–08", or "05" alone. */
-const rangeOf = (parts) => (parts.length === 1 ? parts[0].slice(0, 2) : `${parts[0].slice(0, 2)}–${parts.at(-1).slice(0, 2)}`);
 
 /** A topic's own page (`<topic>/index.mdx`): its name, summary, place and cover, and a line on its trials. */
 const topicIndex = (group, order, parts, cover) =>

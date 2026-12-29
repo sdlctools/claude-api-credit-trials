@@ -49,10 +49,10 @@ const AGENT_SDK = "/blog/agents/08-agent-sdk";
 const MODEL_LADDER = "/blog/models-and-tools/09-model-ladder";
 const FIRST_TRIAL = "/blog/getting-set-up/00-initial-research";
 const SECOND_TRIAL = "/blog/getting-set-up/01-ant-sign-in";
-const PENULTIMATE_TRIAL = "/blog/scale-and-speed/15-long-conversations";
-const LAST_TRIAL = "/blog/scale-and-speed/16-fast-mode";
+const PENULTIMATE_TRIAL = "/blog/scale-and-speed/16-fast-mode";
+const LAST_TRIAL = "/blog/agents/17-hand-driven-sessions";
 const SERIES_NAME = "All the trials, in order";
-const SERIES_PARTS = 17;
+const SERIES_PARTS = 18;
 
 beforeEach(async () => {
   await i18n.changeLanguage("en");
@@ -71,7 +71,7 @@ describe("the Blog's index", () => {
     expect(within(path).getByRole("link", { name: `All ${SERIES_PARTS} parts` })).toHaveAttribute("href", "/blog/series/all-the-trials");
     expect(within(path).getByRole("link", { name: "Start with part 1" })).toHaveAttribute("href", FIRST_TRIAL);
     const cardsOf = (topic: string) => within(screen.getByTestId(`blog-topic-${topic}-articles`)).getAllByRole("link").map((card) => card.getAttribute("href"));
-    expect(cardsOf("agents")).toEqual([MANAGED_AGENTS, AGENT_SDK]);
+    expect(cardsOf("agents")).toEqual([MANAGED_AGENTS, AGENT_SDK, LAST_TRIAL]);
     // A row of a topic's articles, then the way to the rest — five here, with the draft.
     expect(cardsOf("writing-an-article")).toEqual([GUIDE, COMPONENTS, DIAGRAMS, EDITOR_GUIDE]);
     expect(screen.getByRole("link", { name: "All 5 articles in Writing" })).toHaveAttribute("href", "/blog/writing-an-article");
@@ -190,7 +190,7 @@ describe("the Blog's list", () => {
 
   it("lists only what is under a folder's page", () => {
     renderAt("/blog/agents?view=list", "index");
-    expect([...links()].sort()).toEqual([MANAGED_AGENTS, AGENT_SDK]);
+    expect([...links()].sort()).toEqual([MANAGED_AGENTS, AGENT_SDK, LAST_TRIAL]);
   });
 
   it("switches to the cards and remembers it", async () => {
@@ -378,7 +378,7 @@ describe("a series", () => {
     const { container } = renderPage(`${SERIES}?view=list`);
     expect(screen.getByRole("heading", { level: 1, name: SERIES_NAME })).toBeInTheDocument();
     expect(hrefs(screen.getByTestId("blog-series-crumbs"))).toEqual(["/blog", "/blog/series"]);
-    expect(await screen.findByText(/^Trials 00–16, in the order they ran/)).toBeInTheDocument();
+    expect(await screen.findByText(/^Trials 00–17, in the order they ran/)).toBeInTheDocument();
     const parts = screen.getByTestId("blog-series-parts");
     expect(parts.tagName).toBe("OL");
     expect(hrefs(parts)).toHaveLength(SERIES_PARTS);
@@ -505,7 +505,7 @@ describe("the Blog's tags", () => {
     expect(tags.getByRole("link", { name: "#mdx (3)" })).toHaveAttribute("href", "/blog/tags/mdx");
     // The trials' tags too.
     expect(tags.getByRole("link", { name: /^#haiku \(\d+\)$/ })).toHaveAttribute("href", "/blog/tags/haiku");
-    expect(tags.getByRole("link", { name: "#agents (2)" })).toBeInTheDocument();
+    expect(tags.getByRole("link", { name: "#agents (3)" })).toBeInTheDocument();
     await expectNoAxeViolations(container);
   });
 });

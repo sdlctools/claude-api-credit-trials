@@ -11,7 +11,7 @@ import { tmpdir } from "node:os";
 import { delimiter, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
-import { COVERS, GROUPS, SERIES } from "./trial-covers.mjs";
+import { COVERS, GROUPS, SERIES, rangeOf } from "./trial-covers.mjs";
 
 const SITE = fileURLToPath(new URL("..", import.meta.url));
 const REPO = join(SITE, "..");
@@ -200,7 +200,6 @@ ${lists !== undefined ? listsHtml(lists) : bars !== undefined ? barsHtml(bars) :
 };
 
 /** Every cover: where it goes, and what it says. */
-const range = (folders) => (folders.length === 1 ? folders[0].slice(0, 2) : `${folders[0].slice(0, 2)}–${folders.at(-1).slice(0, 2)}`);
 const trials = Object.keys(COVERS).sort();
 const jobs = [
   ...Object.entries(COVERS).map(([folder, { group, stat, flow, grid, fork, bars, lists, caption }]) => ({
@@ -210,9 +209,9 @@ const jobs = [
   ...Object.entries(GROUPS).map(([key, group]) => {
     const folders = trials.filter((folder) => COVERS[folder].group === key);
     return { ...group, name: `topic-${group.slug}`, out: join(SITE, "covers", `topic-${group.slug}.png`),
-      pill: "TOPIC", label: `Trials ${range(folders)}`, big: group.name, mono: false, caption: group.summary, watermark: folders[0].slice(0, 2) };
+      pill: "TOPIC", label: `Trials ${rangeOf(folders)}`, big: group.name, mono: false, caption: group.summary, watermark: folders[0].slice(0, 2) };
   }),
-  { ...SERIES, name: "series", out: join(SITE, "covers", "series.png"), pill: "SERIES", label: `Trials ${range(trials)}`, big: "All the trials",
+  { ...SERIES, name: "series", out: join(SITE, "covers", "series.png"), pill: "SERIES", label: `Trials ${rangeOf(trials)}`, big: "All the trials",
     mono: false, caption: "in the order they ran: each one builds on those before it", watermark: "→" },
 ];
 

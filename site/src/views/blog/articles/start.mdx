@@ -20,7 +20,7 @@ New here? Read the series [All the trials, in order](/blog/series/all-the-trials
 
 - [Getting set up](/blog/getting-set-up) — what the credit covers, reaching it safely, a lean `claude -p` (trials 00–03).
 - [Batches and real jobs](/blog/batches-and-real-jobs) — the Batch API, a whole codebase reviewed, its findings fixed (04–06).
-- [Agents](/blog/agents) — Managed Agents and the Agent SDK (07–08).
+- [Agents](/blog/agents) — Managed Agents, the Agent SDK, and a chat you drive by hand (07–08, 17).
 - [Models and tools](/blog/models-and-tools) — which model for which job; web search, code execution, vision, merged reviews (09–13).
 - [Scale and speed](/blog/scale-and-speed) — thousands of requests, long conversations, fast mode (14–16).
 
@@ -34,6 +34,7 @@ Or follow a tag across topics, such as [haiku](/blog/tags/haiku) or [caching](/b
 - **Pictures in the sandbox are billed by file size:** about a token per base64 character, so shrink a render before the model looks at it ([11](/blog/models-and-tools/11-code-exec-skills)).
 - **Batches and caching:** a batch costs half; a large shared context, cached for an hour and warmed up first, is read for 5% of its price on Opus ([04](/blog/batches-and-real-jobs/04-batch-api), [05](/blog/batches-and-real-jobs/05-code-review)). Caching makes a long conversation 7–9 times cheaper ([15](/blog/scale-and-speed/15-long-conversations)).
 - **Real jobs:** a review of a whole codebase cost $35 with two models, and $12 with Opus 5.6 doing nearly all of it; a fix written test-first by `claude -p` about $0.70 a finding ([05](/blog/batches-and-real-jobs/05-code-review), [06](/blog/batches-and-real-jobs/06-code-fix-pilot)).
+- **Working by hand:** a chat on the Agent SDK does what interactive Claude Code can't do on the credit: a multi-step session, message by message. A small app took six messages and $0.72. Use the 1-hour cache, or each break over five minutes pays for the whole conversation again ([17](/blog/agents/17-hand-driven-sessions)).
 - **Limits:** the binding one is 25 requests in flight per organization, not the per-minute limits ([14](/blog/scale-and-speed/14-haiku-scale)). Fast mode, on Opus 5.5 but not 5.6, writes 2.8 times faster for twice the price ([16](/blog/scale-and-speed/16-fast-mode)).
 
 ## How to read a trial
