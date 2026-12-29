@@ -1,42 +1,140 @@
 ---
-title: Spending a Claude plan's monthly API credit
-summary: What the monthly API credit included with Claude Max, Ultra and Team plans pays for, measured in small trials.
-description: Small, measured trials of what the monthly API credit included with Claude Max, Ultra and Team plans can pay for — the API, batches, headless Claude Code, the Agent SDK, Managed Agents — and how to spend it well.
+title: What you can do with your Claude plan's API credit
+summary: Claude Max, Ultra and Team plans include a monthly API credit. What it pays for, what it doesn't, and what real jobs cost.
+description: Claude Max, Ultra and Team plans include a monthly API credit, $100 a month on Max. See at a glance what it pays for and what it doesn't, what real jobs cost, and how to start — measured in 18 small trials.
 ---
 
-These pages are a lab notebook of what a Claude plan's monthly API credit pays for, and how to get the most out of it. Our trials spent a Max plan's $100 a month; the findings hold for any plan's credit.
+If you pay for Claude Max, Ultra or Team, you also get **API credit every month**: $100 on Max, $200 on Ultra, $20 or $100 per seat on Team. It is separate from your plan's own usage, and what is left at the end of the month is gone.
 
-<Callout type="note" title="Which credit">
+We spent ours on 18 small trials to find out what it is good for. This page is the short version.
 
-Claude's Max, Ultra and Team plans include a monthly **API credit**: $100 a month on Max, $200 on Ultra, $20–100 per seat on Team ([Anthropic's support article](https://support.claude.com/en/articles/17154008-monthly-api-credits-for-max-ultra-and-team-plans)). It is neither the plan's own usage (claude.ai and Claude Code, which run on the plan's limits) nor credit you buy: it is a promotional credit, granted each month to one Claude Console organization linked to the plan, listed on that organization's Billing page under *Promotional credits*, and gone at the end of the billing cycle if unspent. It pays for the API, the Batch API, the Playground, Managed Agents, the Agent SDK and headless Claude Code (`claude -p`), but not for interactive Claude Code.
+## What it pays for, and what it doesn't
+
+<EmbedRow>
+
+<Callout type="tip" title="The credit pays for">
+
+- **Your own programs** that call Claude
+- **Big batches** of requests, at half price
+- **Claude Code run by a command**: `claude -p "do this"`
+- **A chat in your terminal** built on the Agent SDK, [like ours](/blog/agents/17-hand-driven-sessions)
+- **Agents** that run on your machine or in Anthropic's cloud
+- **The Playground** in the Claude Console, no code needed
 
 </Callout>
 
-Each trial asks one question, spends a few dollars at most (one real job spent $35), and records the commands, the tokens, the time and the cost, checked against the Console's Billing page. The work itself ran from an interactive Claude Code session on a separate Pro plan, which the credit doesn't cover; the credit was spent only through tools it does cover.
+<Callout type="danger" title="The credit doesn't pay for">
 
-## Where to begin
+- **Claude Code as you know it**: typing `claude` in a terminal, in an editor, on the desktop or the web
+- **Chatting on claude.ai**, or in Cowork
+- **More usage when you hit your plan's limit**
+- **Claude Code's GitHub Action**, or runs started by an editor or the desktop app
+- **Claude on Amazon, Google or Microsoft** (Bedrock, Vertex AI, Foundry)
+- **Other companies' apps** that you log in to with Claude
 
-New here? Read the series [All the trials, in order](/blog/series/all-the-trials) from its first part: each trial builds on the ones before it. Looking for something in particular? [All articles](/blog) lists the trials by topic:
+</Callout>
 
-- [Getting set up](/blog/getting-set-up) — what the credit covers, reaching it safely, a lean `claude -p` (trials 00–03).
-- [Batches and real jobs](/blog/batches-and-real-jobs) — the Batch API, a whole codebase reviewed, its findings fixed (04–06).
-- [Agents](/blog/agents) — Managed Agents, the Agent SDK, and a chat you drive by hand (07–08, 17).
-- [Models and tools](/blog/models-and-tools) — which model for which job; web search, code execution, vision, merged reviews (09–13).
-- [Scale and speed](/blog/scale-and-speed) — thousands of requests, long conversations, fast mode (14–16).
+</EmbedRow>
 
-Or follow a tag across topics, such as [haiku](/blog/tags/haiku) or [caching](/blog/tags/caching), or search every trial's text from the header.
+**The easy way to remember it:** if you sit in a Claude app, your plan pays. If a program or a command calls Claude, the credit can pay.
 
-## What we learned
+## Two separate budgets
 
-- **What the credit covers:** the API, the Batch API, the Playground, Managed Agents, the Agent SDK and headless Claude Code (`claude -p`), but not interactive Claude Code ([00](/blog/getting-set-up/00-initial-research), [02](/blog/getting-set-up/02-claude-p), [07](/blog/agents/07-managed-agents), [08](/blog/agents/08-agent-sdk)).
-- **Pick the model by the job:** Haiku 5.5 at low effort passes well-specified work for about 4% of what Opus 5.6 at high effort costs; Sonnet 5.6 at low effort is enough to review a small module of real code ([09](/blog/models-and-tools/09-model-ladder)). On a larger one take Opus 5.6 at medium effort, or several Haiku reviews merged by Haiku, which match it for half the price ([13](/blog/models-and-tools/13-haiku-merge)).
-- **A new model at the same price isn't the same cost:** Opus 5.6 needs 1.5 times what Opus 5.5 did for a small `claude -p` fix, and 30% less for a review. Low effort, the wrong choice on 5.5, is a good one on 5.6. Measure again when the model changes ([02](/blog/getting-set-up/02-claude-p), [09](/blog/models-and-tools/09-model-ladder)).
-- **Pictures in the sandbox are billed by file size:** about a token per base64 character, so shrink a render before the model looks at it ([11](/blog/models-and-tools/11-code-exec-skills)).
-- **Batches and caching:** a batch costs half; a large shared context, cached for an hour and warmed up first, is read for 5% of its price on Opus ([04](/blog/batches-and-real-jobs/04-batch-api), [05](/blog/batches-and-real-jobs/05-code-review)). Caching makes a long conversation 7–9 times cheaper ([15](/blog/scale-and-speed/15-long-conversations)).
-- **Real jobs:** a review of a whole codebase cost $35 with two models, and $12 with Opus 5.6 doing nearly all of it; a fix written test-first by `claude -p` about $0.70 a finding ([05](/blog/batches-and-real-jobs/05-code-review), [06](/blog/batches-and-real-jobs/06-code-fix-pilot)).
-- **Working by hand:** a chat on the Agent SDK does what interactive Claude Code can't do on the credit: a multi-step session, message by message. A small app took six messages and $0.72. The chat is yours to [install](https://github.com/sdlctools/claude-api-credit-trials/blob/main/17-hand-driven-sessions/INSTALL.md). Use the 1-hour cache, or each break over five minutes pays for the whole conversation again ([17](/blog/agents/17-hand-driven-sessions)).
-- **Limits:** the binding one is 25 requests in flight per organization, not the per-minute limits ([14](/blog/scale-and-speed/14-haiku-scale)). Fast mode, on Opus 5.5 but not 5.6, writes 2.8 times faster for twice the price ([16](/blog/scale-and-speed/16-fast-mode)).
+```mermaid
+flowchart LR
+    accTitle: Two separate budgets
+    accDescr: Your Claude plan gives you two budgets. The plan limits pay for claude.ai, Cowork and Claude Code used as an app. The monthly API credit pays for your programs and batches, claude -p and the Agent SDK, and agents in Anthropic's cloud.
+    P["Your Claude plan<br/>Max, Ultra or Team"] --> L["Plan limits<br/>refill by themselves"]
+    P --> C["API credit<br/>new every month"]
+    L --> A["claude.ai and Cowork"]
+    L --> B["Claude Code,<br/>used as an app"]
+    C --> D["Your programs<br/>and batches"]
+    C --> E["claude -p<br/>and the Agent SDK"]
+    C --> F["Agents in<br/>Anthropic's cloud"]
+    classDef credit fill:#e8f5e9,stroke:#2e7d32,color:#1b5e20
+    classDef plan fill:#eceff1,stroke:#78909c,color:#263238
+    class C,D,E,F credit
+    class P,L,A,B plan
+```
 
-## How to read a trial
+They never mix. Using the credit doesn't eat into your plan's limits, and when the credit is used up, your plan isn't charged.
 
-Every page opens with its question and the short answer, then the setup, the exact commands, a table of tokens, time and cost, the findings, and what it spent. Prices are the list prices at the time, per million tokens: Fable 5.2 $8 in / $40 out, Opus 5.6 $4 / $20, Sonnet 5.6 $2 / $10, Haiku 5.5 $0.10 / $0.50. The trials first ran on December 5, 2026 on the 5.5 models; those that use Opus or Sonnet were repeated on December 29 on 5.6, and lead with the new results.
+## What real jobs cost
+
+We did each of these ourselves and checked the cost against the bill.
+
+| What you want to do | What we paid | With $100, about | Trial |
+| --- | --- | --- | --- |
+| Turn messy text into tidy data, 1,000 records | $0.05 | 2 million records | [14](/blog/scale-and-speed/14-haiku-scale) |
+| Read screenshots and PDFs into data, 1,000 pages | $0.20 | 500,000 pages | [12](/blog/models-and-tools/12-vision-pdf) |
+| Check four facts on the web | $0.05 | 1,800 checks | [10](/blog/models-and-tools/10-web-research) |
+| Make an Excel workbook, or a slide deck | $0.02, $0.07 | 5,000 or 1,400 | [11](/blog/models-and-tools/11-code-exec-skills) |
+| Fix a small bug, unattended | $0.03–0.10 | 1,000–3,000 fixes | [02](/blog/getting-set-up/02-claude-p) |
+| Fix a real finding, with tests | $0.70 | 140 fixes | [06](/blog/batches-and-real-jobs/06-code-fix-pilot) |
+| Build a small app by chatting, six messages | $0.72 | 140 apps | [17](/blog/agents/17-hand-driven-sessions) |
+| Review a whole codebase, about 7,000 lines | $12 | 8 reviews | [05](/blog/batches-and-real-jobs/05-code-review) |
+
+The first four ran on Haiku 5.5, the smallest model, the small bug on Sonnet 5.6 and Opus 5.6, and the last three on Opus 5.6. Small jobs cost so little that the hard part is having enough of them.
+
+## If it isn't covered, try this
+
+| You'd like to | Instead |
+| --- | --- |
+| Use Claude Code by hand, on the credit | [Our terminal chat](/blog/agents/17-hand-driven-sessions): you type, it asks before it changes anything. [How to install it](https://github.com/sdlctools/claude-api-credit-trials/blob/main/17-hand-driven-sessions/INSTALL.md) |
+| Go on working when your plan's limit is reached | The same chat, or `claude -p` for one job at a time |
+| Let Claude work on GitHub by itself | Run `claude -p` yourself, on your own machine, and push the result |
+| Save the credit for next month | You can't. Queue up a [batch](/blog/batches-and-real-jobs/04-batch-api) before it expires |
+
+## Start in four steps
+
+<Steps>
+
+1. Claim it
+
+    On claude.ai, open Settings → Billing → API credits, and link a Claude Console organization. That choice can't be changed later without support. No payment card is needed.
+
+2. Sign in on your computer
+
+    Install Anthropic's `ant` command and sign in to that organization: [trial 01](/blog/getting-set-up/01-ant-sign-in). Do turn off the active profile, as it says there, or your normal Claude Code may end up using that organization.
+
+3. Run something small
+
+    One command with `claude -p`: [trial 02](/blog/getting-set-up/02-claude-p). It costs a few cents.
+
+4. Look at the bill
+
+    In the Claude Console, open Billing. The balance changes within minutes.
+
+</Steps>
+
+<Callout type="warning" title="Good to know before you start">
+
+- **It expires.** What you haven't used is gone at the end of the billing cycle.
+- **`claude -p` can use either budget.** Signed in with your plan, it uses the plan's limits. Signed in to the Console organization, it uses the credit.
+- **You can't overspend by accident** if there is no payment card on the organization: when the credit is gone, requests stop until the next month.
+- **Free, Pro and Enterprise plans don't include it.**
+
+The rules are Anthropic's and can change: [their help page](https://support.claude.com/en/articles/17154008-monthly-api-credits-for-max-ultra-and-team-plans) has the current ones. We read it on December 29, 2026.
+
+</Callout>
+
+## What we learned about spending it well
+
+- **Start with the small model.** Haiku 5.5 did clearly described work as well as Opus 5.6, for about 4% of the cost ([09](/blog/models-and-tools/09-model-ladder)).
+- **Can it wait a few minutes? Send a batch.** It costs exactly half ([04](/blog/batches-and-real-jobs/04-batch-api)).
+- **Turn on caching for long conversations.** It makes them 7–9 times cheaper ([15](/blog/scale-and-speed/15-long-conversations)).
+- **Working by hand? Keep the cache for an hour.** Otherwise each break over five minutes pays for the whole conversation again ([17](/blog/agents/17-hand-driven-sessions)).
+- **Several cheap tries can beat one expensive one.** Six Haiku reviews, merged, found as much as one Opus review or more, for half the price ([13](/blog/models-and-tools/13-haiku-merge)).
+- **Measure again when a new model comes out.** The same price per word can still mean a different bill ([02](/blog/getting-set-up/02-claude-p), [09](/blog/models-and-tools/09-model-ladder)).
+
+## Read the trials
+
+Each one asks a question, answers it in the first lines, and then shows the commands, the costs and what went wrong.
+
+- [Getting set up](/blog/getting-set-up): what the credit covers and how to reach it safely (00–03)
+- [Batches and real jobs](/blog/batches-and-real-jobs): half price, a whole codebase reviewed, and its bugs fixed (04–06)
+- [Agents](/blog/agents): in Anthropic's cloud, in your own program, and a chat you drive by hand (07–08, 17)
+- [Models and tools](/blog/models-and-tools): which model for which job; web, files, pictures (09–13)
+- [Scale and speed](/blog/scale-and-speed): thousands of requests, long conversations, fast mode (14–16)
+
+New here? Read [all the trials in order](/blog/series/all-the-trials). Prices are the list prices of December 2026. The trials first ran on the 5.5 models; those with Opus or Sonnet were repeated on 5.6.

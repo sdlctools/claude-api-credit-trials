@@ -4,14 +4,21 @@ Small, measured trials of what that credit pays for and how to spend it well, on
 the Batch API, headless Claude Code (`claude -p`), the Agent SDK, Managed Agents, web search, code execution,
 vision, caching, fast mode. Our trials spent a Max plan's $100 a month; the findings hold for any plan's credit.
 
-**Which credit.** Claude's Max, Ultra and Team plans include a monthly **API credit**: $100 a month on Max, $200 on
-Ultra, $20–100 per seat on Team ([Anthropic's support
-article](https://support.claude.com/en/articles/17154008-monthly-api-credits-for-max-ultra-and-team-plans)). It is
-neither the plan's own usage (claude.ai and Claude Code, which run on the plan's limits) nor credit you buy: it is a
-promotional credit, granted each month to one Claude Console organization linked to the plan, listed on that
-organization's Billing page under *Promotional credits*, and gone at the end of the billing cycle if unspent. It pays
-for the API, the Batch API, the Playground, Managed Agents, the Agent SDK and headless Claude Code (`claude -p`), but
-not for interactive Claude Code.
+**Which credit.** Claude's Max, Ultra and Team plans include a monthly **API credit**: $100 a month on Max, $200 on Ultra, $20 or
+$100 per seat on Team ([Anthropic's help page](https://support.claude.com/en/articles/17154008-monthly-api-credits-for-max-ultra-and-team-plans)).
+It is separate from the plan's own usage, and what is left at the end of the billing cycle is gone.
+
+| ✅ The credit pays for | ❌ The credit doesn't pay for |
+| --- | --- |
+| Your own programs that call Claude | Claude Code as you know it: typing `claude`, in an editor, on the desktop or the web |
+| Big batches of requests, at half price | Chatting on claude.ai, or in Cowork |
+| Claude Code run by a command: `claude -p "do this"` | More usage when you hit your plan's limit |
+| A chat in your terminal on the Agent SDK, [like ours](17-hand-driven-sessions/INSTALL.md) | Claude Code's GitHub Action, or runs started by an editor or the desktop app |
+| Agents on your machine or in Anthropic's cloud | Claude on Bedrock, Vertex AI or Foundry |
+| The Playground in the Claude Console | Other companies' apps that you log in to with Claude |
+
+**If you sit in a Claude app, your plan pays. If a program or a command calls Claude, the credit can pay.** What real jobs cost, and how to
+start: [the website's front page](https://sdlctools.github.io/claude-api-credit-trials/).
 
 Each folder is one trial. Its `README.md` opens with the question and the short answer, then the setup, the exact
 commands, a table of tokens, time and cost, the findings and what it spent; the scripts and raw outputs sit beside it.

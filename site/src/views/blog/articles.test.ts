@@ -249,7 +249,7 @@ describe("what an article may embed", () => {
 
 describe("the start page", () => {
   it("is articles/start.mdx, English only here — and none of the Blog's", () => {
-    expect(START_PAGE).toMatchObject({ path: START_PAGE_PATH, title: { en: "Spending a Claude plan's monthly API credit" }, languages: ["en"] });
+    expect(START_PAGE).toMatchObject({ path: START_PAGE_PATH, title: { en: "What you can do with your Claude plan's API credit" }, languages: ["en"] });
     expect(BLOG_ARTICLES.some((article) => article.path === START_PAGE_PATH)).toBe(false);
     expect(findBlogArticle(START_PAGE_PATH)).toBeUndefined();
     expect(findArticleEntry(START_PAGE_PATH)).toBe(START_PAGE);

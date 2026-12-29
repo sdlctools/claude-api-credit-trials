@@ -166,7 +166,7 @@ describe("under the breakpoint", () => {
 });
 
 // This site's start page (`articles/start.mdx`), English only.
-const START_TITLE = "Spending a Claude plan's monthly API credit";
+const START_TITLE = "What you can do with your Claude plan's API credit";
 
 describe("the home page", () => {
   it("is the start page (`articles/start.mdx`) as an article: its own h1 and sections, the docs alone in the sidebar", async () => {
@@ -177,7 +177,7 @@ describe("the home page", () => {
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
     // No trail above it: it is the root.
     expect(screen.queryByRole("navigation", { name: "Where this is in the Blog" })).toBeNull();
-    expect(await screen.findByRole("heading", { level: 2, name: "Where to begin" })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { level: 2, name: "What it pays for, and what it doesn't" })).toBeInTheDocument();
     const nav = screen.getByRole("navigation", { name: "Main navigation" });
     expect(within(nav).getByRole("link", { name: "Getting set up" })).toHaveAttribute("href", "/blog/getting-set-up");
     expect(within(nav).queryByRole("link", { name: "Blog" })).toBeNull();
@@ -189,7 +189,7 @@ describe("the home page", () => {
     await i18n.changeLanguage("he");
     renderApp("/");
     // Its body, English, once the lazy page has loaded; then its one h1, marked English too.
-    const section = await screen.findByRole("heading", { level: 2, name: "Where to begin" });
+    const section = await screen.findByRole("heading", { level: 2, name: "What it pays for, and what it doesn't" });
     expect(section.closest("[lang='en']")).not.toBeNull();
     const h1 = screen.getByRole("heading", { level: 1, name: START_TITLE });
     expect(h1.querySelector("[lang='en'][dir='ltr']")).not.toBeNull();
