@@ -14,9 +14,9 @@ import json, subprocess, sys, time, pathlib, concurrent.futures as cf
 from datetime import datetime, timezone
 
 HERE = pathlib.Path(__file__).resolve().parent
-RAW = HERE / "raw"
+RAW = HERE / "raw-5.6"  # the 5.5 round is in raw/
 STDLIB = pathlib.Path("/usr/lib/python3.12")
-MODEL = "claude-sonnet-5-5"
+MODEL = "claude-sonnet-5-6"
 PRICE_IN, PRICE_OUT = 2.00, 10.00  # $ per 1M tokens, list
 N = 40
 SYSTEM = "You review Python source files. Answer in plain text, at most 120 words."
@@ -38,6 +38,7 @@ def now():
 
 
 def build():
+    RAW.mkdir(exist_ok=True)
     files = sorted(f for f in STDLIB.glob("*.py") if 2048 < f.stat().st_size < 10240)[:N]
     with open(RAW / "requests.jsonl", "w") as out:
         for f in files:

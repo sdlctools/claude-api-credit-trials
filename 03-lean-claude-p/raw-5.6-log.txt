@@ -1,0 +1,53 @@
+A-ok                     rc=0 ok=True turns=1 wall=5s ctx=18002 in=2 cw=5975 cr=12025 out=4 cost=$0.0162 tools=23 mcp=0 skills=18 slash=49 result='ok'
+B-claude-opus-5-5-1      rc=0 ok=True turns=4 wall=13s ctx=56028 in=6 cw=7479 cr=48543 out=853 cost=$0.0642 tools=23 mcp=0 skills=18 slash=49 result='I fixed four bugs in `stats.py` and all '
+  tests: OK
+B-claude-sonnet-5-5-1    rc=0 ok=True turns=8 wall=17s ctx=95400 in=10 cw=8728 cr=86662 out=1227 cost=$0.0428 tools=23 mcp=0 skills=18 slash=49 result="All 5 tests now pass. I didn't touch the"
+  tests: OK
+B-claude-opus-5-6-1      rc=0 ok=True turns=8 wall=17s ctx=119123 in=12 cw=9167 cr=109944 out=1415 cost=$0.0962 tools=23 mcp=0 skills=18 slash=49 result='All 5 tests now pass, and I only changed'
+  tests: B-claude-sonnet-5-6-1    rc=0 ok=True turns=6 wall=17s ctx=99454 in=10 cw=9179 cr=90265 out=1269 cost=$0.0447 tools=23 mcp=0 skills=18 slash=49 result='All 5 tests now pass with `python3 -m un'
+  tests: OK
+OK
+B-claude-sonnet-5-6-2    rc=0 ok=True turns=3 wall=12s ctx=57946 in=6 cw=8171 cr=49769 out=676 cost=$0.0322 tools=23 mcp=0 skills=18 slash=49 result='All 5 tests now pass with `python3 -m un'
+  tests: OK
+B-claude-opus-5-5-2      rc=0 ok=True turns=4 wall=14s ctx=56059 in=6 cw=7495 cr=48558 out=861 cost=$0.0644 tools=23 mcp=0 skills=18 slash=49 result='I fixed `stats.py` and left the tests al'
+  tests: OK
+B-claude-sonnet-5-5-2    rc=0 ok=True turns=8 wall=18s ctx=115853 in=12 cw=8729 cr=107112 out=1216 cost=$0.0447 tools=23 mcp=0 skills=18 slash=49 result='All 5 tests now pass. I fixed these bugs'
+  tests: OK
+B-claude-opus-5-6-2      rc=0 ok=True turns=8 wall=22s ctx=118772 in=12 cw=9074 cr=109686 out=1406 cost=$0.0955 tools=23 mcp=0 skills=18 slash=49 result="All 5 tests now pass, and I didn't touch"
+  tests: OK
+V0-baseline              rc=0 ok=True turns=1 wall=7s ctx=18399 in=2 cw=6371 cr=12026 out=4 cost=$0.0009 tools=23 mcp=0 skills=18 slash=45 result='ok'
+V1-tools-3               rc=0 ok=True turns=1 wall=7s ctx=6580 in=2 cw=3094 cr=3484 out=4 cost=$0.0004 tools=3 mcp=0 skills=18 slash=49 result='ok'
+V2-no-mcp                rc=0 ok=True turns=1 wall=6s ctx=18406 in=2 cw=6378 cr=12026 out=4 cost=$0.0009 tools=23 mcp=0 skills=18 slash=49 result='ok'
+V3-no-skills             rc=0 ok=True turns=1 wall=7s ctx=21332 in=2 cw=21330 cr=0 out=4 cost=$0.0027 tools=21 mcp=0 skills=0 slash=0 result='ok'
+V4-no-settings           rc=0 ok=True turns=1 wall=3s ctx=17754 in=2 cw=5948 cr=11804 out=4 cost=$0.0009 tools=22 mcp=0 skills=17 slash=45 result='ok'
+V7-no-tools              rc=0 ok=True turns=1 wall=6s ctx=3512 in=2 cw=2861 cr=649 out=4 cost=$0.0004 tools=0 mcp=0 skills=18 slash=49 result='ok'
+V5-all-four              rc=0 ok=True turns=1 wall=5s ctx=6581 in=2 cw=3095 cr=3484 out=4 cost=$0.0004 tools=3 mcp=0 skills=0 slash=0 result='ok'
+V6-all+own-sysprompt     rc=0 ok=True turns=1 wall=4s ctx=3569 in=2 cw=3567 cr=0 out=4 cost=$0.0004 tools=3 mcp=0 skills=0 slash=0 result='ok'
+V0-claude-sonnet-5-6     rc=0 ok=True turns=1 wall=6s ctx=18000 in=2 cw=5973 cr=12025 out=4 cost=$0.0162 tools=23 mcp=0 skills=18 slash=49 result='ok'
+V5-claude-sonnet-5-6     rc=0 ok=True turns=1 wall=6s ctx=6177 in=2 cw=2692 cr=3483 out=4 cost=$0.0071 tools=3 mcp=0 skills=0 slash=0 result='ok'
+V0-claude-opus-5-6       rc=0 ok=True turns=1 wall=5s ctx=17006 in=2 cw=5201 cr=11803 out=4 cost=$0.0285 tools=22 mcp=0 skills=17 slash=45 result='ok'
+V5-claude-opus-5-6       rc=0 ok=True turns=1 wall=4s ctx=5824 in=2 cw=2339 cr=3483 out=4 cost=$0.0125 tools=3 mcp=0 skills=0 slash=0 result='ok'
+T-baseline-5-6-1         rc=0 ok=True turns=8 wall=17s ctx=99567 in=10 cw=9351 cr=90206 out=1387 cost=$0.0463 tools=23 mcp=0 skills=18 slash=49 result='I fixed `stats.py`, and all 5 tests now '
+  tests: OK
+T-lean-5-6-1             rc=0 ok=True turns=8 wall=17s ctx=40756 in=10 cw=6170 cr=34576 out=1322 cost=$0.0321 tools=3 mcp=0 skills=0 slash=0 result='I fixed `stats.py`, and all 5 tests now '
+  tests: OK
+T-lean+sysprompt-5-6-1   rc=0 ok=True turns=6 wall=17s ctx=26913 in=10 cw=6663 cr=20240 out=1095 cost=$0.0297 tools=3 mcp=0 skills=0 slash=0 result='All 5 tests now pass. I changed only `st'
+  tests: OK
+T-baseline-5-5-1         rc=0 ok=True turns=8 wall=18s ctx=115839 in=12 cw=8728 cr=107099 out=1274 cost=$0.0453 tools=23 mcp=0 skills=18 slash=49 result='All 5 tests pass. I left the tests uncha'
+  tests: OK
+T-lean-5-5-1             rc=0 ok=True turns=8 wall=19s ctx=45082 in=12 cw=5508 cr=39562 out=1293 cost=$0.0307 tools=3 mcp=0 skills=0 slash=0 result='All 5 tests now pass. I only changed `st'
+  tests: OK
+T-lean+sysprompt-5-5-1   rc=0 ok=True turns=8 wall=15s ctx=31225 in=12 cw=6593 cr=24620 out=1118 cost=$0.0301 tools=3 mcp=0 skills=0 slash=0 result='All 5 tests now pass. I fixed four bugs '
+  tests: OK
+T-baseline-5-6-2         rc=0 ok=True turns=6 wall=13s ctx=99522 in=10 cw=9221 cr=90291 out=1264 cost=$0.0447 tools=23 mcp=0 skills=18 slash=49 result='All 5 tests now pass with `python3 -m un'
+  tests: OK
+T-lean-5-6-2             rc=0 ok=True turns=6 wall=15s ctx=40206 in=10 cw=5848 cr=34348 out=1232 cost=$0.0304 tools=3 mcp=0 skills=0 slash=0 result='All 5 tests now pass. I changed only `st'
+  tests: OK
+T-lean+sysprompt-5-6-2   rc=0 ok=True turns=6 wall=14s ctx=26474 in=10 cw=3339 cr=23125 out=1121 cost=$0.0219 tools=3 mcp=0 skills=0 slash=0 result="All 5 tests now pass, and I didn't chang"
+  tests: OK
+T-baseline-5-5-2         rc=0 ok=True turns=8 wall=18s ctx=115778 in=12 cw=8711 cr=107055 out=1263 cost=$0.0451 tools=23 mcp=0 skills=18 slash=49 result='All 5 tests pass now. I fixed four bugs '
+  tests: OK
+T-lean-5-5-2             rc=0 ok=True turns=8 wall=17s ctx=45012 in=12 cw=5468 cr=39532 out=1242 cost=$0.0301 tools=3 mcp=0 skills=0 slash=0 result='All 5 tests now pass. I fixed four bugs '
+  tests: OK
+T-lean+sysprompt-5-5-2   rc=0 ok=True turns=8 wall=15s ctx=25127 in=10 cw=3431 cr=21686 out=1200 cost=$0.0228 tools=3 mcp=0 skills=0 slash=0 result='All 5 tests now pass. I fixed four bugs '
+  tests: OK

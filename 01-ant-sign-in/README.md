@@ -1,7 +1,8 @@
 <!-- date: 2026-12-05 -->
+<!-- updated: 2026-12-29 -->
 # 01 — `ant` sign-in: first calls on the credits
 
-Date: 2026-12-05. Question: do API calls made through the `ant` CLI sign-in spend the Max plan's promotional credit?
+First run 2026-12-05, calls repeated 2026-12-29 on Opus 5.6. Question: do API calls made through the `ant` CLI sign-in spend the Max plan's promotional credit?
 
 **Answer: yes, and immediately.** Two small calls took the "API credit (Max)" from $100.00 to $99.99 within minutes.
 Purchased credits stayed at $0.00.
@@ -40,17 +41,19 @@ ant --profile maxcredits messages create --model claude-haiku-5-5 --max-tokens 1
   --message '{"role":"user","content":"In one sentence: what is the Batch API good for?"}'
 ```
 
-Raw responses: [`raw/`](raw/).
+Raw responses: [`raw-5.6/`](raw-5.6/) (2026-12-29) and [`raw/`](raw/) (2026-12-05).
 
 | Model      | Wall time | Input | Output (of which thinking) | Cost at list price |
 | ---------- | --------- | ----- | -------------------------- | ------------------ |
-| Haiku 5.5  | 1.0 s     | 24    | 60 (0)                     | $0.00003           |
-| Opus 5.5   | 2.3 s     | 24    | 170 (90)                   | $0.0035            |
+| Haiku 5.5  | 1.6 s     | 24    | 61 (0)                     | $0.00003           |
+| Opus 5.6   | 3.5 s     | 24    | 75 (0)                     | $0.0016            |
+| Opus 5.5 (2026-12-05) | 2.3 s | 24 | 170 (90)                 | $0.0035            |
 
 Notes:
 
-- Opus 5.5 always thinks (it can't be disabled); its thinking tokens are **billed as output** even though the text of
-  the thinking block is empty by default (`display: "omitted"`). Over half of this answer's cost was thinking.
+- Thinking can't be turned off on Opus 5.5 or 5.6, and its tokens are **billed as output** even though the text of the
+  thinking block is empty by default (`display: "omitted"`). The model decides how much: on this question Opus 5.6 spent
+  none, while over half of the Opus 5.5 answer's cost was thinking. One call each, so don't read a trend into it.
 - Both responses report `service_tier: standard`, `inference_geo: global`, `speed: standard`.
 
 ## What the Console shows
@@ -69,7 +72,8 @@ So: watch **Billing** for the live balance, and **Cost** (or the response's `usa
 1. The `ant` sign-in is a working, keyless way to spend the credits from this machine.
 2. The credit moves in near real time; the Cost breakdown lags by hours.
 3. For cost tracking per job, log `usage` from every response ourselves rather than wait for the Console.
-4. Thinking tokens are a hidden cost on Opus 5.5; for simple jobs, Haiku 5.5 is ~100× cheaper here.
+4. Thinking tokens are a hidden cost on Opus; for simple jobs, Haiku 5.5 is ~50× cheaper here even when Opus doesn't
+   think.
 
 ## Next
 
