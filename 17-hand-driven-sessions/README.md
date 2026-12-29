@@ -148,15 +148,15 @@ the first word.
 ## Trying it by hand
 
 A person then used the Agent SDK chat for a real job of their own, not our script: *a wrapper for the Docker command line that looks
-like Midnight Commander*, from an empty folder, on Opus 5.6 with the 1-hour cache.
+like Midnight Commander*, from a folder with no code in it, on Opus 5.6 with the 1-hour cache. The messages below are lightly edited.
 
 | Message | Cost | Time, waiting for approvals included | Questions asked |
 | ------- | ---- | ---- | --------------- |
-| 1. "I want to write a wrapper for docker cli…" | $0.042 | 19 s | 1 |
-| 2. "running containers, images" → **the first version, working** | **$0.587** | 7 min 48 s | 3 |
-| 3. "I like it. commit changes" | $0.034 | 8 s | 1 |
-| 4. "run it" → started the wrong thing, refused | $0.026 | 9 s | 1 |
-| 5. "I meant run the merge into main" | $0.024 | 5 s | 1 |
+| 1. "I want to write a wrapper for the Docker CLI…" | $0.042 | 19 s | 1 |
+| 2. "Running containers, images" → **the first version, working** | **$0.587** | 7 min 48 s | 3 |
+| 3. "I like it. Commit the changes." | $0.034 | 8 s | 1 |
+| 4. "Run it." → it was about to start the app, not the merge; refused | $0.026 | 9 s | 1 |
+| 5. "I meant: run the merge into main." | $0.024 | 5 s | 1 |
 | 6. "q", meant to leave the chat | $0.010 | 2 s | – |
 | **Six messages, 14 minutes** | **$0.72** | | **7** |
 
