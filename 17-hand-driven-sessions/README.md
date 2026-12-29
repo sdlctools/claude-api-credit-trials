@@ -28,6 +28,23 @@ $0.70** either way, and Billing confirmed it. All three sessions built a working
 
 One session each, so the totals differ partly by chance: how much each wrote, and one command that hung (below).
 
+## Use it yourself
+
+The chat is in this trial's folder, under the MIT license. **[INSTALL.md](INSTALL.md) has the full steps**, written so that an agent can
+follow them too. In short:
+
+```bash
+git clone --depth 1 https://github.com/sdlctools/claude-api-credit-trials.git
+cd claude-api-credit-trials/17-hand-driven-sessions
+ant auth login --profile maxcredits     # you, once, in your own terminal: the organization with the credit
+./run.sh check                          # says what is missing, or READY
+./run.sh sdk <name> --cwd <folder>
+```
+
+It needs [`uv`](https://docs.astral.sh/uv/) and Anthropic's `ant` command line. After the sign-in, turn off the active profile as INSTALL.md says, or
+your normal Claude Code may end up billing that organization. An agent can use the chat with one message per command (`--say`); what
+it hasn't been allowed is then refused.
+
 ## The two tools
 
 ```mermaid
@@ -64,11 +81,12 @@ this trial), `--session-cap` ($3 by default).
 | Edits | Allowed inside the folder | Shows the change and asks |
 | Stop a running turn | Ctrl-C ends the process | Ctrl-C interrupts, the session stays open |
 | First output, 5-minute sessions (median) | 4.9 s | 2.7 s |
-| Needs | Claude Code, Python with `prompt_toolkit` | Python with `claude-agent-sdk` and `prompt_toolkit` |
+| Needs | `uv` and Claude Code | `uv` |
 
 ## Setup
 
-- [`run.sh`](run.sh) starts either tool under `env -i` with `ANTHROPIC_PROFILE=maxcredits` on that one command.
+- [`run.sh`](run.sh) starts either tool under `env -i` with `ANTHROPIC_PROFILE=maxcredits` on that one command
+  (`CREDIT_PROFILE` names another profile).
 - **Each session has its own config folder**, under `~/.local/state/credit-chat/`. It starts empty and lives as long as the session,
   because `--resume` needs the saved transcript. No claude.ai login is in it: without the profile Claude Code answers "Not logged
   in" (tested). It holds the conversation in plain text, so delete the folder when you no longer need it.

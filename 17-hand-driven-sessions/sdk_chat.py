@@ -19,11 +19,15 @@ import common as C
 async def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("name"); ap.add_argument("--cwd", default="."); ap.add_argument("--model", default="claude-opus-5-6")
-    ap.add_argument("--ttl", choices=["5m", "1h"], default="1h"); ap.add_argument("--script")
+    ap.add_argument("--ttl", choices=["5m", "1h"], default="1h"); ap.add_argument("--script", help="send the messages of a JSON file; every edit and command is approved")
+    ap.add_argument("--say", metavar="TEXT", help="send one message, print the answer and exit")
+    ap.add_argument("--allow", action="append", default=[], metavar="Edit|Write|'Bash:<exact command>'",
+                    help="approve this without asking, in this session from now on")
     ap.add_argument("--session-cap", type=float, default=3.0)
     a = ap.parse_args()
     C.check_env()
     s = C.Session(a.name, "sdk", a.cwd, a.model)
+    s.meta["allow"] = list(dict.fromkeys(s.meta["allow"] + a.allow)); s.save()
     asked, keys, work = [], C.Keyboard(), C.Working()
     ask_lock = asyncio.Lock()  # two calls at once: one question at a time
 
@@ -33,6 +37,9 @@ async def main():
         key = f"Bash:{what}" if tool == "Bash" else tool  # "always" for a command means that command, not the shell
         if a.script or key in s.meta["allow"]:
             return PermissionResultAllow(updated_input=inp)
+        if not sys.stdin.isatty():
+            work.say(f"  refused, nobody to ask: {tool}: {what}   (--allow '{key}')")
+            return PermissionResultDeny(message="Refused: nobody is at the keyboard to approve it. Don't look for a way around it.")
         async with ask_lock:
             return await ask(tool, inp, what, key)
 
@@ -105,11 +112,14 @@ async def main():
                                                             "subtype": result.subtype, "ttl": a.ttl, "asked": [{"tool": x["tool"], "what": x["what"]} for x in asked]})
             rec["cost"] = round(C.cost_of(s.meta["model"], result.usage), 6)
             C.footer(s.log(rec))
+            return result.subtype == "success"
 
+        if a.say:
+            return await turn(a.say)
         if a.script:
             for text in C.script_turns(a.script):
                 await turn(text)
-            return
+            return True
         keys.on()
         prompt = C.prompt_session()
         while True:
@@ -123,7 +133,8 @@ async def main():
                 print(f"{s.meta['turns']} turns, ${s.meta['spent']:.3f}")
             elif text:
                 await turn(text)
+    return True
 
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    sys.exit(0 if asyncio.run(main()) else 1)

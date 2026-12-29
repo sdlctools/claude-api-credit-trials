@@ -73,6 +73,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("name"); ap.add_argument("--cwd", default="."); ap.add_argument("--model", default="claude-opus-5-6")
     ap.add_argument("--ttl", choices=["5m", "1h"], default="1h"); ap.add_argument("--script")
+    ap.add_argument("--say", metavar="TEXT", help="send one message, print the answer and exit")
     ap.add_argument("--allow", action="append", default=[])
     ap.add_argument("--turn-cap", type=float, default=0.75); ap.add_argument("--session-cap", type=float, default=3.0)
     a = ap.parse_args()
@@ -80,6 +81,9 @@ def main():
     s = C.Session(a.name, "cli", a.cwd, a.model)
     s.meta["allow"] = list(dict.fromkeys(s.meta["allow"] + a.allow)); s.save()
     print(f"claude -p --resume | {s.meta['model']} | {s.meta['cwd']} | {'session ' + s.meta['id'] if s.meta['id'] else 'new session'}\n")
+    if a.say:
+        rec = turn(s, a, a.say)
+        sys.exit(0 if rec and rec["subtype"] == "success" else 1)
     if a.script:
         for text in C.script_turns(a.script):
             turn(s, a, text)

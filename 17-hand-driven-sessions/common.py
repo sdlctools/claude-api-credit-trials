@@ -88,7 +88,7 @@ def one_line(command, width=100):
 
 def check_env():
     """Refuse to start where another login could pay: only run.sh sets this up."""
-    if os.environ.get("ANTHROPIC_PROFILE") != "maxcredits" or os.environ.get("ANTHROPIC_API_KEY"):
+    if not os.environ.get("CREDIT_CHAT") or not os.environ.get("ANTHROPIC_PROFILE") or os.environ.get("ANTHROPIC_API_KEY"):
         sys.exit("Start this through ./run.sh: it sets the credit's profile for this one command.")
 
 
