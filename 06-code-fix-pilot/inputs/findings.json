@@ -1,0 +1,85 @@
+[
+ {
+  "mid": "M2",
+  "title": "The hash apply checks doesn't cover a kept script's text: an edited script_text in result.json is written as if ticked",
+  "severity": "high",
+  "category": "safety",
+  "locations": [
+   "dream/check.py:179-180",
+   "dream/check.py:191-195",
+   "dream/check.py:276-277",
+   "dream/runs.py:259-265",
+   "dream/memory.py:315-322",
+   "dream/memory.py:540-541",
+   "tests/test_check.py:160",
+   "docs/design.md:308",
+   "docs/safety.md:140"
+  ],
+  "description": "candidate_hash covers the action and note.to_json(), so the script counts only through note.script_sha256. Candidate.script_text, the code apply actually writes, is not hashed. Nothing compares script_sha256(script_text) with note.script_sha256: not _apply, not Candidate.change(), not apply_changes, and not parse_memory/_check_script (which only checks that the sha is 64 hex digits).\nSo the docstring's 'a result.json edited no longer matches it' and design \u00a77's 'writes exactly the ticked candidates, as proposed' are false for the one part of a note that sessions execute. A 'keep' candidate given a script_text overwrites the kept file the same way.\ntest_the_hash_covers_everything_apply_writes varies every note field but never script_text.",
+  "failure_scenario": "1. A dream proposes a note with a script, and the human reads it in proposal.md (rendered at dream time).\n2. Before apply, a session working in the checkout (A3) replaces script_text in .dream/runs/3/result.json.\n3. `dream apply`, or the manager's `apply --take`, passes the marker and hash checks.\n4. The altered code is written to .dream/memory/scripts/, a file sessions are told to run.\n5. applied.json records the altered file's hash as dream's own, so 'Not by dream since run 3' stays silent.\nOnly the note's changed_outside flag shows it later, worded as if someone other than dream had changed it. Meanwhile `dream review` previews the tampered text while proposal.md shows the original.",
+  "suggested_fix": "Before writing, in Candidate.change() or _apply (and as an invariant in check_result):\n- require script_sha256(script_text) == note.script_sha256 whenever script_text is not None;\n- require script_text is None for script_change 'keep';\n- refuse with the hash-mismatch message otherwise.\nBetter still, have apply_changes, change_problem or parse_memory verify every written script against its note's sha, so the check and apply share one rule. Add script_text to the hash test's parameters, and add an apply-level test that edits result.json's script_text.",
+  "verify": ".venv/bin/python - <<'EOF'\nfrom dream.check import Candidate, candidate_hash\nfrom dream.memory import Note, Change, apply_changes, parse_memory, script_sha256\nt = 'print(1)\\n'\nc = Candidate('add', Note('x', 'd', body='b' * 120, script='scripts/x.py', script_sha256=script_sha256(t)), script_text=t)\nh = candidate_hash(c); c.script_text = 'import os; os.system(\"id\")\\n'\nprint(candidate_hash(c) == h)                      # True: the hash did not notice\nout = apply_changes({}, [c.change()]); parse_memory(out); print(out['scripts/x.py'])  # validates, altered text written\nEOF",
+  "prior_review": "\u00a77b listed 'a tampered result.json' as an untested apply path. For script_text it is a real hole, introduced with the Candidate/hash rewrite (steps 3 and 9). \u00a74 (the conditional hash) and \u00a71.2 are fixed.",
+  "sources": [
+   "opus-5-5:A2-8",
+   "fable-5-2:A7-3",
+   "fable-5-2:A3-1",
+   "fable-5-2:A2-3",
+   "opus-5-5:A8-1",
+   "opus-5-5:A7-3",
+   "opus-5-5:A9-1",
+   "opus-5-5:A6-7"
+  ],
+  "models": [
+   "fable-5-2",
+   "opus-5-5"
+  ],
+  "notes": "Severities ranged from low (opus A2-8) through medium (most) to high (opus A8-1). Kept high, since no lower rating argued for less.",
+  "verification": {
+   "mid": "M2",
+   "status": "reproduced",
+   "evidence": "finding's script via ./iso: after script_text was swapped, candidate_hash was still equal (True). apply_changes then parse_memory accepted it and wrote 'import os; os.system(\"id\")' to scripts/x.py. grep finds no check of script_sha256(script_text) against note.script_sha256 in check.py, runs.py or memory.py",
+   "severity_after": "high",
+   "notes": "Shown at unit level (the hash and apply_changes). Not run end to end through `dream apply` on a run folder."
+  }
+ },
+ {
+  "mid": "M34",
+  "title": "Recovery can't tell a finished apply from a cut-short one: it rewrites applied.json with `written: []`, can refuse forever, says nothing, and the advised retry of `dream apply` exits 2",
+  "severity": "medium",
+  "category": "bug",
+  "locations": [
+   "dream/runs.py:121",
+   "dream/runs.py:237",
+   "dream/runs.py:242",
+   "dream/runs.py:293-297",
+   "dream/runs.py:305-319",
+   "dream/views.py:100",
+   "tests/test_lock_and_apply.py:70",
+   "tests/test_lock_and_apply.py:79"
+  ],
+  "description": "_finish writes applied.json and then removes applying.json, while interrupted() looks only at applying.json. A cut between those two lines leaves a completed apply that still counts as interrupted. finish_interrupted never checks for applied.json, and _finish overwrites it with 'written' equal to what the finishing pass itself wrote, which is [] here.\nRecovery prints nothing. In apply(), locked() finishes the interrupted apply, then _apply's require_not_applied raises.\nThe crash tests cut only at 0 and 1 files, add-only, on an empty memory, with an empty locked body. They never retry through R.apply or the CLI, and never cover retire, correct or scripts.",
+  "failure_scenario": "(a) A kill between runs.py:295 and :296, then a legitimate hand edit of a note. Every locked command now refuses with 'apply was cut short, and the memory changed since \u2026 restore (git checkout), or delete applying.json'.\n(b) The same kill without an edit: the next command silently rewrites applied.json with written [].\n(c) status says 'the next `dream apply` finishes it'. The manager reruns `dream apply 3 --take a,b --json` and gets exit 2 'run 3 was applied already' with no JSON, though that very command just wrote the memory.",
+  "suggested_fix": "- In finish_interrupted: if applied.json exists, only remove the plan.\n- Compute 'written' from the plan's before/after, or store it in the plan.\n- In _apply, when finish_interrupted has just completed this run, return its applied record and say on stderr that it finished an apply that was cut short.\n- Report recoveries on stderr.\n- Add tests: a retry via R.apply and via the CLI, a cut after write_dir, a cut before the plan's removal, and a plan with a retire and a kept script.",
+  "verify": ".venv/bin/python - <<'EOF'\nimport json, os, tempfile\nfrom dream.runs import locked\nd = tempfile.mkdtemp(); m = d + '/.dream/memory'; r = d + '/.dream/runs/1'\nos.makedirs(m); os.makedirs(r)\njson.dump({'layout': 2}, open(d + '/.dream/layout.json', 'w'))\nopen(m + '/MEMORY.md', 'w').write('x')\njson.dump({'run': 1, 'written': [['a.md', 'added']]}, open(r + '/applied.json', 'w'))\njson.dump({'memory_dir': m, 'before': {}, 'after': {'MEMORY.md': 'x'}, 'applied': {'run': 1}}, open(r + '/applying.json', 'w'))\nwith locked(d):\n    pass\nprint(json.load(open(r + '/applied.json')))  # 'written': [] : the record of the finished apply was overwritten\nEOF\nRepeat with MEMORY.md changed to 'y' before locked(): RunError 'apply was cut short, and the memory changed since', although applied.json exists.",
+  "prior_review": "\u00a71.12: fixed on the main path (plan in applying.json, indexes written last), with tests for two cut points. This is the remaining window of that fix.",
+  "sources": [
+   "fable-5-2:A3-3",
+   "opus-5-5:A7-8",
+   "opus-5-5:A3-10",
+   "fable-5-2:A8-5"
+  ],
+  "models": [
+   "fable-5-2",
+   "opus-5-5"
+  ],
+  "notes": "fable A8-5 rated it medium; the other three low. Kept medium.",
+  "verification": {
+   "mid": "M34",
+   "status": "reproduced",
+   "evidence": "verify/m34.py: with applied.json {written:[[a.md,added]]} and a leftover applying.json, `with locked(d)` rewrites applied.json to {run:1, written: []}. With MEMORY.md changed, it raises RunError 'apply was cut short, and the memory changed since (MEMORY.md)' even though applied.json exists.",
+   "severity_after": "medium",
+   "notes": "Parts (a) and (b) reproduced. Part (c) is by reading only: apply() takes locked() (runs.py:235), which finishes the interrupted apply, then _apply's require_not_applied (runs.py:242) raises. I did not run the CLI to see the exit code."
+  }
+ }
+]

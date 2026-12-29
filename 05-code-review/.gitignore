@@ -2,3 +2,7 @@ raw/requests.jsonl
 raw/prefix.txt
 raw/verify-g*.json
 raw/verify-g*.err
+raw-5.6/requests.jsonl
+raw-5.6/prefix.txt
+raw-5.6/verify-g*.json
+raw-5.6/verify-g*.err

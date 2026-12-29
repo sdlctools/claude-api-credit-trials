@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify the merged high and medium findings with claude -p (Opus 5.5) on the Max credit.
+"""Verify the merged high and medium findings with claude -p (Opus 5.6) on the Max credit.
 
 Each group of findings runs in its own throwaway copy of dream-cli at the reviewed commit (/tmp/dream-verify-gN,
 its own venv, no remote) with its own isolated environment (ISO_DIR); the groups run in parallel.
@@ -7,9 +7,9 @@ its own venv, no remote) with its own isolated environment (ISO_DIR); the groups
   verify.py plan [groups] [total_budget]   -> raw/verify-plan.json
   verify.py run                           -> raw/verify-gN.json (+ .err), out/verified.json
 """
-import json, os, pathlib, re, shutil, subprocess, sys, concurrent.futures as cf
+import json, os, pathlib, re, shutil, subprocess, sys, tempfile, concurrent.futures as cf
 HERE = pathlib.Path(__file__).resolve().parent
-RAW, OUT = HERE / "raw", HERE / "out"
+RAW, OUT = HERE / "raw-5.6", HERE / "out-5.6"
 BASE = pathlib.Path("/tmp/dream-verify")  # clone at 1f24ef6 with .venv, made before the run
 
 PROMPT = """You are verifying code-review findings on dream-cli, a Python CLI, in this throwaway checkout (commit \
@@ -60,9 +60,10 @@ def one(i, findings, budget):
     os.symlink(BASE / ".venv", work / ".venv")
     shutil.copy(HERE / "iso.sh", work / "iso")
     env = {"HOME": os.environ["HOME"], "PATH": os.environ["PATH"], "ANTHROPIC_PROFILE": "maxcredits",
+           "CLAUDE_CONFIG_DIR": tempfile.mkdtemp(),  # empty: no fallback to the claude.ai login
            "ISO_DIR": f"/tmp/dream-verify-env-g{i}"}
     cmd = ["claude", "-p", PROMPT + json.dumps(findings, indent=1, ensure_ascii=False),
-           "--model", "claude-opus-5-5", "--output-format", "json", "--verbose",
+           "--model", "claude-opus-5-6", "--output-format", "json", "--verbose",
            "--max-budget-usd", str(budget), "--no-session-persistence",
            "--tools", "Read,Bash", "--allowedTools", "Read,Bash",
            "--strict-mcp-config", "--no-chrome", "--disable-slash-commands", "--setting-sources", ""]

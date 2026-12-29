@@ -19,18 +19,18 @@ import json, os, subprocess, sys, time, pathlib, re, tempfile
 from datetime import datetime, timezone
 
 HERE = pathlib.Path(__file__).resolve().parent
-RAW, OUT = HERE / "raw", HERE / "out"
+RAW, OUT = HERE / "raw-5.6", HERE / "out-5.6"  # the 5.5 round: raw/, out/
 REPO = pathlib.Path.home() / "projects/dream-cli"
 REF = "1f24ef6"  # development, 2026-11-28 (after the first review's plan)
 
 MODELS = {  # $ per 1M tokens: input, output, 1h cache write, cache read
-    "claude-opus-5-5": dict(effort="high", inp=4.0, out=20.0, w1h=8.0, read=0.20),
-    "claude-fable-5-2": dict(effort="high", inp=8.0, out=40.0, w1h=16.0, read=0.20),
+    "claude-opus-5-6": dict(effort="high", inp=4.0, out=20.0, w1h=8.0, read=0.20),
 }
+KEPT = HERE / "out/findings.json"  # Fable 5.2 is unchanged: its findings of the first round are reused
 BATCH = 0.5
 # TAG=redo switches the batch files to raw/redo-*.json(l): a second batch beside the first.
 TAG = os.environ.get("TAG", "batch")
-MAX_TOKENS = 48000
+MAX_TOKENS = 128000  # 48K cut off 8 of 9 Fable answers in the first round
 
 PREFIX_FILES = ["CLAUDE.md", "README.md", "pyproject.toml", "dream.sh",
                 "docs/design.md", "docs/safety.md", "docs/integrity.md", "docs/collecting.md",
@@ -268,7 +268,7 @@ def results(all_rows=False):
 
 
 def collect():
-    all_findings, problems = [], []
+    all_findings, problems = [f for f in json.loads(KEPT.read_text()) if f["model"] == "fable-5-2"], []
     for r in results():
         model, aid = r["custom_id"].split("--")
         d = OUT / model; d.mkdir(parents=True, exist_ok=True)
