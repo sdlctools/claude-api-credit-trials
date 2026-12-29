@@ -1,0 +1,10 @@
+[
+ {"say": "This folder holds raw outputs of two API trials, in data/. Look at the file formats and tell me in at most 10 lines what is there and where the cost of a run is recorded. Don't write anything yet."},
+ {"say": "I want a small command, spend.py, standard library only: `python3 spend.py <folder>` prints one line per run (file name and cost in dollars) and the total, for every kind of file you found. Two decisions: a file it can't read or that has no cost is named on stderr and skipped, and the exit code stays 0; when nothing in the folder is readable it exits 3. Give me a short plan, no code."},
+ {"say": "Good. Build it, tests first, with unittest in test_spend.py. Run them."},
+ {"say": "Add --json: it prints one object with `total_usd`, `runs` (a list of `file` and `cost_usd`) and `by_model` (model name to dollars). Test it, then show me by_model for each of the two trials."},
+ {"pause": 360, "say": "I'm back from a break. Remind me in two lines: what did we decide about files it can't read, and is that tested?"},
+ {"say": "Change of mind: when some files were skipped it should still print everything, but exit with 4, so a script notices. Exit 3 stays as it is. Update the tests and run them."},
+ {"say": "Review your own code as a stranger would. Fix real problems only, and tell me what you changed."},
+ {"say": "Write a README.md of at most 10 lines for it and commit everything except data/."}
+]

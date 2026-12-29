@@ -184,9 +184,10 @@ The answers below give the 5.6 models' numbers where a trial was repeated on the
     tokens a second), a long answer arrives 2.4× sooner and the first token ~0.5 s. Every token costs exactly 2×,
     cache included, and the two speeds keep separate caches, so switching mid-session rewrites the context. A long
     answer cost 2.3×, a short `claude -p` fix 2.7×. Not for unattended jobs; Batch can't use it (trial 16).
-18. Can multi-step work be driven by hand, like a Claude Code terminal, on the credit? Interactive Claude Code
-    isn't covered (§1), but `claude -p --resume` turn by turn and an Agent SDK chat loop are. What does a session
-    cost per turn, how does the cache hold up over pauses, and is it convenient enough? Not run yet.
+18. ~~Can multi-step work be driven by hand, like a Claude Code terminal, on the credit?~~ **Yes:** a chat on the Agent SDK that asks
+    before it acts, or `claude -p --resume` for every message. About $0.70 for eight messages of coding on Opus 5.6; a real small app
+    took six messages and $0.72. Resuming costs nothing extra, but a break over five minutes rewrites the conversation ($0.14, or
+    $0.012 with the 1-hour cache, which a person should use) (trial 17).
 
 ## 7. Proposed trials
 

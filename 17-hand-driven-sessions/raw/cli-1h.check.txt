@@ -1,0 +1,10 @@
+ok   unseen data: total
+ok   unseen data: one entry per run
+ok   by_model adds up to the total
+ok   trial 08's format
+ok   a skipped file: exit 4, named on stderr, the rest printed
+ok   nothing readable: exit 3
+ok   its own tests pass
+ok   README of at most 10 lines
+ok   committed, without data/
+9/9 OK []
